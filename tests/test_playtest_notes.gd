@@ -68,6 +68,7 @@ func _run() -> void:
 	var pc := b.perception
 	check(not pc.visible_now.get(hale, false), "Enemy does not see the player")
 	pc.last_known.erase(hale)
+	pc.set("cones_on", false)                 # with HeardCone in the game: as without it, to see that it is noticed
 	await frames(10)
 	Events.emit_noise(hale.global_position, 150.0, hale, hale.team, &"gunshot")
 	await frames(10)
@@ -122,8 +123,25 @@ func _run() -> void:
 	var after: int = notes._events.filter(func(x): return x["kind"] == "input").size()
 	check(open and before == after, "Keys in menus are not kept")
 
+	# --- With HeardCone in the game: the note tells the guess from the truth ---
+	if "cones_on" in pc:
+		pc.set("cones_on", true)
+		b.orig_fsm = null
+		b.orig_fight = null
+		await seconds(1.1)
+		Events.emit_noise(hale.global_position, 150.0, hale, hale.team, &"gunshot")
+		await frames(10)
+		notes.save_note()
+		var c := {}
+		for d in notes.last_note["enemies"]:
+			if d["name"] == String(e.name):
+				c = d.get("cone", {})
+		check(c.get("shots", 0) == 1 and c.get("off_by", 0.0) > 1.5 and c.get("half_angle", 0.0) >= 20.0, "The cone is in the note", str(c))
+		check(has_event(notes.last_note, e.name, "heard your gunshot 20 m away, through something solid: guesses a place"),
+			"The timeline has the real distance and the error")
+
 	var md := FileAccess.get_file_as_string(notes.folder.path_join("notes.md"))
-	check("## Note 1:" in md and "## Note 2:" in md and md.count("**What felt wrong:**") == 2, "notes.md has both notes")
+	check("## Note 1:" in md and "## Note 2:" in md and md.count("**What felt wrong:**") == notes.note_count, "notes.md has both notes")
 	print("COST: %d us for one look at %d enemies" % [notes.scan_us, m.enemies.size()])
 	print("FOLDER: ", ProjectSettings.globalize_path(notes.folder))
 	_finish()

@@ -302,8 +302,13 @@ func _on_enemy_heard(pos: Vector3, kind: StringName, source: Node, e: Soldier) -
 	if _t - float(was["heard"].get(what, -100.0)) < 1.0:
 		return                              # steps and bursts: once a second is enough
 	was["heard"][what] = _t
-	_add(e.name, "heard you" if yours else "heard", "%s %.0f m away%s" % [what, e.global_position.distance_to(pos),
-		", through something solid" if _solid_between(e, pos) else ""])
+	# With HeardCone (another change; the recorder works without it) `pos` is a guess and `heard_at` the real place
+	var p := e.get_node_or_null("Perception") as Perception
+	var guessed = p.get("heard_at") if p else null
+	var at: Vector3 = guessed if guessed is Vector3 and guessed.is_finite() else pos
+	_add(e.name, "heard you" if yours else "heard", "%s %.0f m away%s%s" % [what, e.global_position.distance_to(at),
+		", through something solid" if _solid_between(e, at) else "",
+		": guesses a place %.0f m off" % pos.distance_to(at) if at != pos else ""])
 
 
 func _on_enemy_found_body(c: Soldier, e: Soldier) -> void:
@@ -313,6 +318,18 @@ func _on_enemy_found_body(c: Soldier, e: Soldier) -> void:
 	was["source"] = "found a body"
 	was["source_t"] = _t
 	_add(e.name, "body", "found the body of %s" % (String(c.name) if is_instance_valid(c) else "somebody"))
+
+
+## Where he believes you are from your shots alone (HeardCone); {} without that change or without a shot.
+func _cone(p: Perception) -> Dictionary:
+	var cones = p.get("cones") if p else null
+	var c = cones.get(_active) if cones is Dictionary else null
+	if c == null or c.shots == 0 or not (c.guess as Vector3).is_finite():
+		return {}
+	var now: float = p.get("clock")
+	return {"shots": c.shots, "half_angle": roundf(rad_to_deg(c.angle_at(now))), "from": roundf(c.nearest_at(now)),
+		"to": roundf(c.farthest_at(now)), "guess": _v(c.guess),
+		"off_by": snappedf((c.guess as Vector3).distance_to(_active.global_position), 0.1)}
 
 
 func _solid_between(e: Soldier, pos: Vector3) -> bool:
@@ -411,7 +428,8 @@ func _describe_enemy(e: Soldier) -> Dictionary:
 	var p := b.perception
 	var dist := e.global_position.distance_to(_active.global_position)
 	var known = p.last_known.get(_active) if p else null
-	if dist > NEAR_M and known == null:
+	var cone := _cone(p)
+	if dist > NEAR_M and known == null and cone.is_empty():
 		return {}
 	var was: Dictionary = _seen.get(e.get_instance_id(), {})
 	var step := ""
@@ -429,6 +447,8 @@ func _describe_enemy(e: Soldier) -> Dictionary:
 	if known != null:
 		d["thinks_you_are"] = _v(known)
 		d["off_by"] = snappedf((known as Vector3).distance_to(_active.global_position), 0.1)
+	if not cone.is_empty():
+		d["cone"] = cone
 	if float(was.get("seen_t", -1.0)) >= 0.0:
 		d["last_saw_you"] = snappedf(_t - float(was["seen_t"]), 0.1)
 	if b.has_move_target():
@@ -480,6 +500,10 @@ func _enemy_line(d: Dictionary) -> String:
 	var parts: Array[String] = [d["state"] + (" (%s)" % d["step"] if d["step"] != "" else "")]
 	if d["sees_you"]:
 		parts.append("sees you")
+	elif d.has("cone"):
+		var c: Dictionary = d["cone"]
+		parts.append("doesn't see you and goes by your shots (%d heard): guesses a place %.0f m off, in a cone ±%d° wide and %d to %d m away" % [
+			c["shots"], c["off_by"], c["half_angle"], c["from"], c["to"]])
 	elif d.has("off_by"):
 		var ago := "hasn't seen you for %.1f s" % d["last_saw_you"] if d.has("last_saw_you") else "hasn't seen you"
 		parts.append("%s, but knows where you are %s" % [ago, _off(d["off_by"])] if d["off_by"] < NEAR_M / 4.0
