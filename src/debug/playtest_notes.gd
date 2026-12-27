@@ -449,6 +449,9 @@ func _describe_enemy(e: Soldier) -> Dictionary:
 		d["off_by"] = snappedf((known as Vector3).distance_to(_active.global_position), 0.1)
 	if not cone.is_empty():
 		d["cone"] = cone
+	var urgency = b.get("urgency")          # hit and in a hurry (another change; the recorder works without it)
+	if urgency is float and urgency > 0.0:
+		d["urgency"] = snappedf(urgency, 0.01)
 	if float(was.get("seen_t", -1.0)) >= 0.0:
 		d["last_saw_you"] = snappedf(_t - float(was["seen_t"]), 0.1)
 	if b.has_move_target():
@@ -512,6 +515,8 @@ func _enemy_line(d: Dictionary) -> String:
 		parts.append("doesn't know where you are")
 	if d["stuck_for"] > 1.0 and d.has("way_left"):
 		parts.append("STUCK for %.1f s with %.1f m to go" % [d["stuck_for"], d["way_left"]])
+	if d.has("urgency"):
+		parts.append("was hit, in a hurry (%d %%)" % roundi(d["urgency"] * 100.0))
 	if d["script_control"]:
 		parts.append("under the mission script's control")
 	return "- **%s**, %.0f m away: %s" % [d["name"], d["distance"], "; ".join(parts)]
