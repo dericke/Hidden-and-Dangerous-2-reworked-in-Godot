@@ -322,6 +322,7 @@ func _on_noise(pos: Vector3, radius: float, source: Node, team: int, kind: Strin
 		if max_awareness() < 1.0 and randf() * 0.7 > loud:
 			return
 	var place := pos
+	var goes_by_cone: bool = cones_on and cones.has(source) and last_known.get(source) == cones[source].guess
 	if cones_on and kind == &"gunshot" and team != soldier.team and source is Soldier and not visible_now.get(source, false):
 		place = _cone_of(source).heard(soldier.global_position, pos, clock, soldier.get_world_3d().navigation_map)
 		heard_at = pos
@@ -332,7 +333,16 @@ func _on_noise(pos: Vector3, radius: float, source: Node, team: int, kind: Strin
 			# Nahe Schüsse geben die Richtung des Schützen preis
 			last_known[source] = place if cones_on else (source as Soldier).global_position
 			awareness[source] = maxf(awareness.get(source, 0.0), 0.6)
+		elif goes_by_cone and kind == &"gunshot":
+			last_known[source] = place      # a better guess for one who already goes by one
 		suspicious.emit(place)
+
+
+## Hit by `s`, whom he may not see: where he believes him to be.
+func place_after_hit(s: Soldier) -> Vector3:
+	if visible_now.get(s, false):
+		return s.global_position
+	return _cone_of(s).hit(soldier.global_position, s.global_position, clock, soldier.get_world_3d().navigation_map)
 
 
 func _cone_of(s: Soldier) -> HeardCone:

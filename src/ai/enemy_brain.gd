@@ -22,6 +22,11 @@ var patrol_wait := 0.0
 var home_pos := Vector3.ZERO
 var home_yaw := 0.0
 var alert_level := 0.0            ## 0 ruhig .. 1 alarmiert (bleibt erhöht)
+## Hit by an enemy: 1, fading to 0 in URGENCY_S while he is not fighting. He first takes cover as ever, then searches faster,
+## looks around for a shorter time and gives up later. It does not tell him where the shooter is (Perception.place_after_hit).
+var urgency := 0.0
+const URGENCY_S := 30.0
+const URGENT := 0.3                ## above this he jogs
 var target: Soldier
 var investigate_pos := Vector3.ZERO
 var search_time := 0.0
@@ -801,6 +806,8 @@ func _physics_process(delta: float) -> void:
 		delta = _lod_acc
 	_lod_acc = 0.0
 	_state_time += delta
+	if urgency > 0.0 and state != State.COMBAT:
+		urgency = maxf(urgency - delta / URGENCY_S, 0.0)
 	_shout_cooldown = maxf(_shout_cooldown - delta, 0.0)
 	match state:
 		State.GUARD: _guard(delta)
@@ -846,6 +853,8 @@ func _read_improvements() -> void:
 	perception.cones_on = not Net.is_online and HeardCone.switched_on()
 	if not perception.cones_on:
 		perception.cones.clear()
+	if not hit_rules():
+		urgency = 0.0
 
 
 func set_state(s: int) -> void:
@@ -853,7 +862,7 @@ func set_state(s: int) -> void:
 		return
 	# Original-Skriptereignisse: OnAlarm beim Eintritt in den Kampf, OnAlarmDone bei Beruhigung
 	if s == State.COMBAT:
-		_script_alarm(_stimulus, target.global_position if is_instance_valid(target) else soldier.global_position)
+		_script_alarm(_stimulus, believed_place(target) if is_instance_valid(target) else soldier.global_position)
 	elif (s == State.GUARD or s == State.PATROL) and _alarm_notified:
 		_alarm_done()
 	# Original-Missionsmusik: Action, solange mindestens ein Gegner im Kampf ist (hd2.exe 0x5832F0 -> 0x69E920)
@@ -927,7 +936,8 @@ func _patrol(delta: float) -> void:
 func _investigate(delta: float) -> void:
 	soldier.stance_request = Soldier.Stance.STAND
 	soldier.aiming = true
-	if _state_time < 1.2:
+	_hurry()
+	if _state_time < lerpf(1.2, 0.4, urgency):
 		# erst hinsehen (Reaktion), dann vorsichtig hingehen
 		stop_moving()
 		look_at_point(investigate_pos + Vector3.UP, delta, 3.0)
@@ -1118,6 +1128,8 @@ func _combat(delta: float) -> void:
 			investigate_pos = tpos
 			set_state(State.SEARCH)
 		elif _no_los_time > 14.0:
+			if urgency > 0.0:
+				investigate_pos = tpos
 			set_state(State.SEARCH)
 
 
@@ -1252,11 +1264,12 @@ func _orig_fsm_tick(delta: float) -> void:
 func _search(delta: float) -> void:
 	soldier.stance_request = Soldier.Stance.STAND
 	soldier.aiming = true
+	_hurry()
 	search_time += delta
 	if not has_move_target() or arrived(1.5):
 		_look_timer += delta
-		soldier.look_yaw += delta * 1.5
-		if _look_timer > 3.0:
+		soldier.look_yaw += delta * lerpf(1.5, 3.0, urgency)
+		if _look_timer > lerpf(3.0, 1.0, urgency):
 			_look_timer = 0.0
 			# zufälliger Punkt um die letzte bekannte Position (HUMAN_MoveRandomRadius)
 			var p := investigate_pos + Vector3(randf_range(-10, 10), 0, randf_range(-10, 10))
@@ -1277,10 +1290,31 @@ func _search(delta: float) -> void:
 			_search_limit = randf_range(7.0, 12.0)
 		else:
 			_search_limit = randf_range(20.0, 30.0) if leash_radius() != INF else 40.0
+		_search_limit *= 1.0 + 0.5 * urgency
 	if _state_time > _search_limit:
 		_search_limit = -1.0
 		search_time = 0.0
 		set_state(_calm_state())
+
+
+## Switched in the options (Settings.IMPROVEMENTS) or with `--hit_urgency=0`: off = a hit gives the shooter's exact place away
+## and does not hurry anybody, as in the original. Needs HeardCone.
+func hit_rules() -> bool:
+	return perception.cones_on and Settings.improvement("hit_urgency")
+
+
+## Under way with urgency: jog, with the weapon down (taking aim slows him to less than walking pace).
+func _hurry() -> void:
+	if urgency > URGENT and has_move_target() and not arrived(1.5):
+		soldier.move_mode = Soldier.MoveMode.JOG
+		soldier.aiming = false
+
+
+## Where he believes an enemy to be: the real place if he sees him or has nothing else to go by.
+func believed_place(t: Soldier) -> Vector3:
+	if not hit_rules() or perception.visible_now.get(t, false):
+		return t.global_position
+	return perception.last_known.get(t, t.global_position)
 
 
 ## B-044: Korrekturen gegen Stillstand (nur Originalmissionen offline; `--b044=0` = Stand davor, Messvergleich).
@@ -1435,14 +1469,14 @@ func _on_detected(t: Soldier) -> void:
 	if suspended:
 		if stimuli_registered and arc1_on():
 			target = t
-		_suspended_stimulus(AL_SEE, t.global_position)
+		_suspended_stimulus(AL_SEE, believed_place(t))
 		return
 	if _unregistered():
 		return
 	if script_control:
 		# Zombie-Modus: das Skript entscheidet (OnAlarm), die KI greift nicht selbst ein
 		target = t
-		_script_alarm(AL_SEE, t.global_position)
+		_script_alarm(AL_SEE, believed_place(t))
 		if not (zombie_mode and hear_alarm_fix()):
 			return
 		# AF1-Verteidiger (0.10.3): Modus 0x400 ist im Original ein KI-Modus mit eigener Leine min(Sicht/3; 25) m und
@@ -1453,7 +1487,7 @@ func _on_detected(t: Soldier) -> void:
 		if state != State.COMBAT:
 			set_state(State.COMBAT)
 			alert_level = 1.0
-			_shout(t.global_position)
+			_shout(believed_place(t))
 		return
 	# ARC-7/NO2-4 [B] 0x5900E0: gesperrte Alarmart Sicht → kein OnAlarm, keine Übergabe an die KI, also kein Kampf
 	if _orig_rules() and no2a_on() and (alarm_mask & AL_SEE) == 0 and state != State.COMBAT:
@@ -1465,7 +1499,7 @@ func _on_detected(t: Soldier) -> void:
 		alert_level = 1.0
 		if not (_orig_rules() and no2a_on()):      # ARC-2/NO2-3: Originalmissionen behalten die Skriptsicht (keine eigene Anhebung)
 			perception.sight_range = maxf(_base_sight, 120.0)
-		_shout(t.global_position)
+		_shout(believed_place(t))
 
 
 func _on_suspicious(pos: Vector3) -> void:
@@ -1656,15 +1690,19 @@ func _on_damaged(_amount: float, zone: StringName) -> void:
 	if a and is_instance_valid(a):
 		var same := a.team == soldier.team
 		_stimulus = AL_FRIENDLY if same else AL_HURT
+		var place := a.global_position
+		if hit_rules() and not same:
+			place = perception.place_after_hit(a)
+			urgency = 1.0
 		if suspended and not script_control and arc1_on():
-			_suspended_stimulus(_stimulus, a.global_position)   # ARC-4
+			_suspended_stimulus(_stimulus, place)   # ARC-4
 			return
 		if script_control:
-			_script_alarm(_stimulus, a.global_position)
+			_script_alarm(_stimulus, place)
 		if same:
 			return
 		perception.awareness[a] = 1.0
-		perception.last_known[a] = a.global_position
+		perception.last_known[a] = place
 		if script_control and not zombie_mode and hit1_on() and _orig_rules():
 			if not suspended or stimuli_registered:
 				target = a

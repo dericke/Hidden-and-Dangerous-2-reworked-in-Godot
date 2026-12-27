@@ -92,7 +92,7 @@ const PROFILE_KEYS := {
 	"controls": ["mouse_sensitivity", "invert_y"],
 	"game": ["subtitles", "crosshair", "show_fps", "show_names", "hit_feedback", "hurt_feedback", "kill_cam", "objective_markers", "ragdoll", "fpv_body"],
 	"multiplayer": ["voice_enabled", "voice_volume", "connection_type"],
-	"improvements": ["gunshot_cone"],
+	"improvements": ["gunshot_cone", "hit_urgency"],
 }
 ## Changes to the behaviour of the original game. Each can be switched in the menu; off = as in the original.
 ## A new one needs: a variable of this name, its name in PROFILE_KEYS above, an entry here (it then shows in both options
@@ -101,8 +101,11 @@ const PROFILE_KEYS := {
 const IMPROVEMENTS := {
 	"gunshot_cone": {"label": "SCHÜSSE NUR UNGEFÄHR ORTEN",
 		"hint": "Wer einen Schuss nur hört, kennt Richtung und Entfernung ungefähr. Aus: genaue Stelle, wie im Original."},
+	"hit_urgency": {"label": "TREFFER MACHEN EILIG", "needs": "gunshot_cone",
+		"hint": "Ein Getroffener sucht schneller und länger, weiß aber nicht mehr als zuvor. Aus: Er kennt die genaue Stelle, wie im Original."},
 }
 var gunshot_cone := true      ## src/ai/heard_cone.gd
+var hit_urgency := true       ## EnemyBrain.urgency
 ## Original „MEHRSPIELER-SPIEL-EINSTELLUNGEN“ (T2409): Voice-Chat ermöglichen (T2431, Original-Standard aus),
 ## Voice-Chat-Lautstärke (T2432, Standard 50 %), Verbindungsart (T2875–2879; Standard DSL = Annahme).
 var voice_enabled := false
