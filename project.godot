@@ -27,6 +27,7 @@ Effects="*res://src/combat/effects.gd"
 Ballistics="*res://src/combat/ballistics.gd"
 Net="*res://src/autoload/net.gd"
 Master="*res://src/autoload/master_client.gd"
+PlaytestNotes="*res://src/debug/playtest_notes.gd"
 
 [display]
 
