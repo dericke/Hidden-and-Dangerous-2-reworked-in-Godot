@@ -715,7 +715,9 @@ func setup(s: Soldier) -> void:
 	home_pos = s.global_position
 	home_yaw = s.look_yaw
 	_base_sight = perception.sight_range
-	perception.cones_on = not Net.is_online and HeardCone.switched_on()
+	_read_improvements()
+	if not Settings.changed.is_connected(_read_improvements):
+		Settings.changed.connect(_read_improvements)
 	perception.target_detected.connect(_on_detected)
 	perception.suspicious.connect(_on_suspicious)
 	perception.heard.connect(_on_heard)
@@ -835,6 +837,15 @@ func _lod_interval() -> int:
 	if d2 > 3600.0:
 		return 2
 	return 1
+
+
+## Settings.IMPROVEMENTS; also during a mission, when the options have been changed in the pause menu.
+func _read_improvements() -> void:
+	if perception == null:
+		return
+	perception.cones_on = not Net.is_online and HeardCone.switched_on()
+	if not perception.cones_on:
+		perception.cones.clear()
 
 
 func set_state(s: int) -> void:

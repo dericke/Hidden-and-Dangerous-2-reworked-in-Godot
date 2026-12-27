@@ -11,7 +11,8 @@ extends RefCounted
 ## How wrong he is, and to which side, stays the same while he listens. A new error for each shot would jump about, and
 ## the mean of them would give the place away.
 ##
-## Off with `--gunshot_cone=0`: then every heard shot gives the exact place, as before. Single player alone.
+## Switched in the options (Settings.IMPROVEMENTS) or with `--gunshot_cone=0`: off = every heard shot gives the exact place,
+## as in the original. Single player alone.
 
 const FIRST_ANGLE := deg_to_rad(20.0)       ## to each side, after one shot
 const BEST_ANGLE := deg_to_rad(4.0)
@@ -43,7 +44,7 @@ var _t_shot := -INF
 
 
 static func switched_on() -> bool:
-	return String(Game.cli.get("gunshot_cone", "1")) != "0"
+	return Settings.improvement("gunshot_cone")
 
 
 ## A shot. `now`: seconds of play. Returns the place he now believes in, on the navigation mesh `map` if there is one.
