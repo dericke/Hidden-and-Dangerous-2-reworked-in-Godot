@@ -715,6 +715,7 @@ func setup(s: Soldier) -> void:
 	home_pos = s.global_position
 	home_yaw = s.look_yaw
 	_base_sight = perception.sight_range
+	perception.cones_on = not Net.is_online and HeardCone.switched_on()
 	perception.target_detected.connect(_on_detected)
 	perception.suspicious.connect(_on_suspicious)
 	perception.heard.connect(_on_heard)
@@ -1248,6 +1249,9 @@ func _search(delta: float) -> void:
 			_look_timer = 0.0
 			# zufälliger Punkt um die letzte bekannte Position (HUMAN_MoveRandomRadius)
 			var p := investigate_pos + Vector3(randf_range(-10, 10), 0, randf_range(-10, 10))
+			var cone := perception.cone_at(investigate_pos)
+			if cone:
+				p = cone.any_place(perception.clock)
 			if b044_fix():
 				p = _search_point()
 				if p.is_finite():
@@ -1331,7 +1335,9 @@ var _flee_bad: Array = []
 ## Suche (Zustand „Sucht“): Zufallspunkt um den Suchort; nur erreichbare Punkte, die nicht schon hier liegen (vorher lag der
 ## an die Leine geklemmte Punkt oft auf der eigenen Stelle bzw. hinter einer Netzinsel → Soldat stand 15–40 s). Sonst
 ## Zufallspunkt im Leinengebiet um den Posten (wie 0x557D10 „Wegpunkt im Leinengebiet“ [B Ablauf, E Auswahl]).
+## Nach einem nur gehörten Schuss: Punkte im Kegel (HeardCone) statt 10 m um den Suchort.
 func _search_point() -> Vector3:
+	var cone := perception.cone_at(investigate_pos)
 	# SP-KI: Suchpunkte = Fußwegenetz-Knoten ≤ 10 m um den Suchort und in der Leine (Wegpunktsuche 0x557D10 [B Ablauf],
 	# Auswahl zufällig [E]); ohne Netz wie bisher Navmesh-Stichproben.
 	if walk_route_enabled():
@@ -1340,8 +1346,9 @@ func _search_point() -> Vector3:
 			var cand: Array = []
 			for k in net.base_pos.size():
 				var q: Vector3 = net.base_pos[k]
-				if Vector2(q.x - investigate_pos.x, q.z - investigate_pos.z).length() <= 10.0 and _in_leash(q) \
-						and distance_to(q) > 2.5 and absf(q.y - investigate_pos.y) < 4.0:
+				var near := cone.holds(q, perception.clock) if cone \
+					else Vector2(q.x - investigate_pos.x, q.z - investigate_pos.z).length() <= 10.0
+				if near and _in_leash(q) and distance_to(q) > 2.5 and absf(q.y - investigate_pos.y) < 4.0:
 					cand.append(q)
 			cand.shuffle()
 			for q in cand.slice(0, 4):
@@ -1351,7 +1358,10 @@ func _search_point() -> Vector3:
 	for k in 9:
 		var c := investigate_pos if k < 4 or (k < 6 and _free_search()) else (home_pos if k < 6 else soldier.global_position)
 		var rad := 10.0 if k < 4 else (minf(leash_radius(), 15.0) if k < 6 else 6.0)
-		var p := reachable_point(_leash_clamp(c + Vector3(randf_range(-rad, rad), 0, randf_range(-rad, rad))))
+		var q := c + Vector3(randf_range(-rad, rad), 0, randf_range(-rad, rad))
+		if cone and k < 4:
+			q = cone.any_place(perception.clock)
+		var p := reachable_point(_leash_clamp(q))
 		if p.is_finite() and distance_to(p) > 2.5:
 			return p
 	return Vector3.INF
@@ -1488,7 +1498,8 @@ func _alarm_type_of(kind: StringName, pos: Vector3, source: Node) -> int:
 func _on_heard(pos: Vector3, kind: StringName, source: Node) -> void:
 	if not soldier.alive or state == State.COMBAT or surrendered or captured:
 		return
-	var at := _alarm_type_of(kind, pos, source)
+	# The kind of alarm goes by the real distance: mission scripts wait for it
+	var at := _alarm_type_of(kind, perception.heard_at if perception.heard_at.is_finite() else pos, source)
 	if suspended:
 		if at != 0 and (at != AL_STEPS or (source is Soldier and (source as Soldier).team != soldier.team)):
 			_suspended_stimulus(at, pos)
