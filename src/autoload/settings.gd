@@ -92,7 +92,20 @@ const PROFILE_KEYS := {
 	"controls": ["mouse_sensitivity", "invert_y"],
 	"game": ["subtitles", "crosshair", "show_fps", "show_names", "hit_feedback", "hurt_feedback", "kill_cam", "objective_markers", "ragdoll", "fpv_body"],
 	"multiplayer": ["voice_enabled", "voice_volume", "connection_type"],
+	"improvements": ["gunshot_cone", "hit_urgency"],
 }
+## Changes to the behaviour of the original game. Each can be switched in the menu; off = as in the original.
+## A new one needs: a variable of this name, its name in PROFILE_KEYS above, an entry here (it then shows in both options
+## menus), its texts in locale/ui_texts.csv, and Settings.improvement("<name>") where it takes effect.
+## "needs": works only together with this other one.
+const IMPROVEMENTS := {
+	"gunshot_cone": {"label": "SCHÜSSE NUR UNGEFÄHR ORTEN",
+		"hint": "Wer einen Schuss nur hört, kennt Richtung und Entfernung ungefähr. Aus: genaue Stelle, wie im Original."},
+	"hit_urgency": {"label": "TREFFER MACHEN EILIG", "needs": "gunshot_cone",
+		"hint": "Ein Getroffener sucht schneller und länger, weiß aber nicht mehr als zuvor. Aus: Er kennt die genaue Stelle, wie im Original."},
+}
+var gunshot_cone := true      ## src/ai/heard_cone.gd
+var hit_urgency := true       ## EnemyBrain.urgency
 ## Original „MEHRSPIELER-SPIEL-EINSTELLUNGEN“ (T2409): Voice-Chat ermöglichen (T2431, Original-Standard aus),
 ## Voice-Chat-Lautstärke (T2432, Standard 50 %), Verbindungsart (T2875–2879; Standard DSL = Annahme).
 var voice_enabled := false
@@ -182,6 +195,14 @@ func _ready() -> void:
 	apply()
 
 
+## Is this change to the original on? The command line (`--gunshot_cone=0`) comes before the menu.
+func improvement(key: String) -> bool:
+	var needs := String(IMPROVEMENTS[key].get("needs", ""))
+	if needs != "" and not improvement(needs):
+		return false
+	return String(Game.cli[key]) != "0" if Game.cli.has(key) else bool(get(key))
+
+
 func load_settings() -> void:
 	if _cfg.load(PATH) != OK:
 		return
@@ -207,8 +228,9 @@ func load_from_config(cfg: ConfigFile) -> void:
 	if cfg.has_section_key("setup", "vsync_mode") and not (typeof(cfg.get_value("setup", "vsync_mode")) in [TYPE_INT, TYPE_FLOAT]):
 		cfg.erase_section_key("setup", "vsync_mode")   # ungültiger Typ → Altfeld/aktueller Wert gilt
 	vsync_mode = migrate_vsync(cfg, vsync_mode)
-	for k in PROFILE_KEYS["multiplayer"]:
-		_load_key(cfg, "multiplayer", k)
+	for sec in ["multiplayer", "improvements"]:
+		for k in PROFILE_KEYS[sec]:
+			_load_key(cfg, sec, k)
 	_load_key(cfg, "setup", "language")
 	sanitize()
 
@@ -331,8 +353,9 @@ func save_settings() -> void:
 	for k in ["vsync_mode", "max_fps", "aa_mode", "texture_quality", "anisotropy", "pause_unfocused"]:
 		_cfg.set_value("setup", k, get(k))
 	_cfg.set_value("setup", "language", language)
-	for k in PROFILE_KEYS["multiplayer"]:
-		_cfg.set_value("multiplayer", k, get(k))
+	for sec in ["multiplayer", "improvements"]:
+		for k in PROFILE_KEYS[sec]:
+			_cfg.set_value(sec, k, get(k))
 	_cfg.save(PATH)
 
 

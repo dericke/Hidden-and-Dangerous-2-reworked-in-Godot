@@ -803,6 +803,8 @@ func _options_menu() -> void:
 			_page_display()
 		"game":
 			_page_game()
+		"improvements":
+			_page_improvements()
 		"network":
 			_page_network()
 
@@ -1153,7 +1155,8 @@ func _input(event: InputEvent) -> void:
 
 
 func _page_game() -> void:
-	_label(Rect2(67, 149, 383, 18), text(2461), 16, TEXT_COLOR)
+	_label(Rect2(67, 140, 383, 18), text(2461), 16, TEXT_COLOR)
+	_cycle(Rect2(67, 163, 412, 32), "ÄNDERUNGEN AM ORIGINAL …", func(): options_page = "improvements", true, "bimprovements")
 	_yesno(201, text(2462), Settings.subtitles, func(v: bool): Settings.subtitles = v)
 	# v1.12: der frühere Punkt "Kindersicherung" heißt "FADENKREUZ ZULASSEN" (Text 20212)
 	_yesno(289, text(20212) if texts.has("20212") else "FADENKREUZ ZULASSEN", Settings.crosshair,
@@ -1177,6 +1180,22 @@ func _page_game() -> void:
 	_cycle(Rect2(67, 663, 412, 32), tr("SPRACHE:") + " " + Settings.language_name(), func():
 		Settings.set_language(langs[(maxi(langs.find(Settings.language), 0) + 1) % langs.size()]), langs.size() > 1, "blanguage")
 	_label(Rect2(67, 697, 412, 18), "Sprachausgabe nur in den Sprachen der Installation.", 11, TEXT_COLOR)
+
+
+## Changes to the original game's behaviour, one row each (Settings.IMPROVEMENTS)
+func _page_improvements() -> void:
+	_label(Rect2(67, 149, 412, 18), "Änderungen am Original (Einzelspieler):", 16, TEXT_COLOR)
+	var y := 190.0
+	for key: String in Settings.IMPROVEMENTS:
+		var d: Dictionary = Settings.IMPROVEMENTS[key]
+		var needs := String(d.get("needs", ""))
+		_yesno(y, d["label"], Settings.get(key), func(v: bool): Settings.set(key, v), needs == "" or bool(Settings.get(needs)))
+		for k in [1, 2]:
+			var b := stage.get_child(stage.get_child_count() - k) as Button
+			b.name = "%s_%s" % [key, "on" if k == 1 else "off"]
+		_label(Rect2(67, y + 34, 412, 54), d["hint"], 12, TEXT_COLOR)     # three lines
+		y += 92.0
+	_cycle(Rect2(67, 670, 412, 33), text(2410), func(): options_page = "game")
 
 
 # --- Profile (Original change_profile.4ds) ---------------------------------------

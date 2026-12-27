@@ -25,6 +25,7 @@ func _ready() -> void:
 	tabs.add_child(_display_tab())
 	tabs.add_child(_controls_tab())
 	tabs.add_child(_keys_tab())
+	tabs.add_child(_improvements_tab())
 	var row := HBoxContainer.new()
 	row.alignment = BoxContainer.ALIGNMENT_CENTER
 	v.add_child(row)
@@ -88,6 +89,27 @@ func _controls_tab() -> Control:
 	g.add_child(_slider(0.02, 0.4, 0.01, Settings.mouse_sensitivity, func(v): Settings.mouse_sensitivity = v, "%.2f"))
 	_add_label(g, "Maus invertieren")
 	g.add_child(_check(Settings.invert_y, func(on): Settings.invert_y = on))
+	return g
+
+
+## Changes to the original game's behaviour (Settings.IMPROVEMENTS); they take effect when the menu closes
+func _improvements_tab() -> Control:
+	var g := _grid("Änderungen am Original")
+	var boxes := {}
+	for key: String in Settings.IMPROVEMENTS:
+		var d: Dictionary = Settings.IMPROVEMENTS[key]
+		_add_label(g, d["label"])
+		var c := _check(Settings.get(key), func(on):
+			Settings.set(key, on)
+			for k: String in boxes:
+				var n := String(Settings.IMPROVEMENTS[k].get("needs", ""))
+				boxes[k].disabled = n != "" and not Settings.get(n))
+		c.name = key
+		c.tooltip_text = d["hint"]
+		var needs := String(d.get("needs", ""))
+		c.disabled = needs != "" and not Settings.get(needs)
+		boxes[key] = c
+		g.add_child(c)
 	return g
 
 

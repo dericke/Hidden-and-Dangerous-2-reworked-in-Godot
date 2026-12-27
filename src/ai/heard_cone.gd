@@ -11,7 +11,8 @@ extends RefCounted
 ## How wrong he is, and to which side, stays the same while he listens. A new error for each shot would jump about, and
 ## the mean of them would give the place away.
 ##
-## Off with `--gunshot_cone=0`: then every heard shot gives the exact place, as before. Single player alone.
+## Switched in the options (Settings.IMPROVEMENTS) or with `--gunshot_cone=0`: off = every heard shot gives the exact place,
+## as in the original. Single player alone.
 
 const FIRST_ANGLE := deg_to_rad(20.0)       ## to each side, after one shot
 const BEST_ANGLE := deg_to_rad(4.0)
@@ -43,7 +44,7 @@ var _t_shot := -INF
 
 
 static func switched_on() -> bool:
-	return String(Game.cli.get("gunshot_cone", "1")) != "0"
+	return Settings.improvement("gunshot_cone")
 
 
 ## A shot. `now`: seconds of play. Returns the place he now believes in, on the navigation mesh `map` if there is one.
@@ -80,6 +81,14 @@ func heard(from: Vector3, at: Vector3, now: float, map := RID()) -> Vector3:
 	_t = now
 	_t_shot = now
 	return guess
+
+
+## Hit by the shooter without seeing him. That hurts, but tells no more than he knew: the guess and the cone stay as they
+## are. Only one who has no idea yet, or an outdated one, gets a new cone, as wide as after one shot.
+func hit(from: Vector3, at: Vector3, now: float, map := RID()) -> Vector3:
+	if guess.is_finite() and _real.distance_to(at) <= MOVED_M:
+		return guess
+	return heard(from, at, now, map)
 
 
 ## He sees the shooter: what he hears next is about there, unless the shooter has moved.

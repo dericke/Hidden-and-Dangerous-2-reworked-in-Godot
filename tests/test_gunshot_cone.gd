@@ -145,3 +145,19 @@ func _in_game(m: Mission, on: bool) -> void:
 	var before := nb.perception.cones.size()
 	Events.emit_noise(far.global_position, 80.0, far, far.team, &"gunshot")
 	check(nb.perception.cones.size() == before, "Shots of his own side give no cone")
+
+	# --- Switched in the menu during the mission ---
+	nb.perception.sight_range = 0.1
+	near.look_yaw = 0.0
+	near.global_position = hale.global_position + Vector3(6, 0.5, -24)
+	await frames(10)
+	if not Game.cli.has("gunshot_cone"):
+		Settings.gunshot_cone = false
+		Settings.apply()
+		Events.emit_noise(hale.global_position, 80.0, hale, hale.team, &"gunshot")
+		check(nb.perception.cones.is_empty() and nb.perception.last_known[hale].distance_to(hale.global_position) < 0.1,
+			"Switched off during the mission: the exact place")
+		Settings.gunshot_cone = true
+		Settings.apply()
+		Events.emit_noise(hale.global_position, 80.0, hale, hale.team, &"gunshot")
+		check(nb.perception.last_known[hale].distance_to(hale.global_position) > EXACT, "And on again: a cone")
