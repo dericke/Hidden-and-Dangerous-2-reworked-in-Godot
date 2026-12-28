@@ -20,6 +20,9 @@ func _run() -> void:
 	for i in ["_", "_2", "_3", "_4"]:
 		var pack: Node3D = rt.find_frame("d_padak%s.padak" % i)
 		var man := mission().find_child("CSC__PLAYER_cuts_sasik%s" % (i.trim_prefix("_") if i != "_" else "1"), true, false) as Node3D
+		# wird der Schirm mitgeführt (cutscene-riders), hängt er beim Darsteller und heißt nur noch „padak“
+		if pack == null and man:
+			pack = man.find_child("padak", true, false) as Node3D
 		var d := pack.global_position.distance_to(man.global_position) if pack and man else -1.0
 		check(d >= 0.0 and d < 2.5, "Fallschirm d_padak%s.padak beim Darsteller" % i, "%.1f m" % d)
 	_finish()
