@@ -96,6 +96,7 @@ func _in_game(m: Mission, on: bool) -> void:
 	var text := "believes %.1f m, near one goes to %.1f m, far one to %.1f m" % off
 	if not on:
 		check(off.max() < EXACT and nb.perception.cones.is_empty(), "Switched off: the exact place, as before", text)
+		_hits(nb, hale)
 		return
 	check(off.min() > EXACT, "One shot does not give the place away", text)
 	check(nb.state != EnemyBrain.State.GUARD and fb.state != EnemyBrain.State.GUARD, "Both go and look all the same")
@@ -145,6 +146,7 @@ func _in_game(m: Mission, on: bool) -> void:
 	var before := nb.perception.cones.size()
 	Events.emit_noise(far.global_position, 80.0, far, far.team, &"gunshot")
 	check(nb.perception.cones.size() == before, "Shots of his own side give no cone")
+	_hits(nb, hale)
 
 	# --- Switched in the menu during the mission ---
 	nb.perception.sight_range = 0.1
@@ -161,3 +163,26 @@ func _in_game(m: Mission, on: bool) -> void:
 		Settings.apply()
 		Events.emit_noise(hale.global_position, 80.0, hale, hale.team, &"gunshot")
 		check(nb.perception.last_known[hale].distance_to(hale.global_position) > EXACT, "And on again: a cone")
+
+
+## A hit tells him no more than a shot that misses
+func _hits(nb: EnemyBrain, hale: Soldier) -> void:
+	var e := nb.soldier
+	var on: bool = nb.perception.cones_on
+	var hit := func() -> void:
+		e.health = e.max_health
+		nb.perception.awareness.clear()
+		e.apply_hit(5.0, &"torso", hale, Vector3.FORWARD)
+	var off := func() -> float:
+		return (nb.perception.last_known.get(hale, Vector3.INF) as Vector3).distance_to(hale.global_position)
+	nb.perception.cones.clear()
+	nb.perception.last_known.clear()
+	nb.perception.visible_now.clear()
+	hit.call()
+	if not on:
+		check(off.call() < EXACT, "Switched off: a hit gives the exact place, as before", "%.1f m" % off.call())
+		return
+	var first: float = off.call()
+	check(first > EXACT, "Hit without a sound: only a rough place", "%.1f m off" % first)
+	hit.call()
+	check(off.call() == first, "More hits tell him no more", "%.1f m off" % off.call())

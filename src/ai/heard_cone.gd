@@ -83,6 +83,14 @@ func heard(from: Vector3, at: Vector3, now: float, map := RID()) -> Vector3:
 	return guess
 
 
+## Hit by the shooter without seeing him. That hurts, but tells no more than he knew: the guess and the cone stay as they
+## are. Only one who has no idea yet, or an outdated one, gets a new cone, as wide as after one shot.
+func hit(from: Vector3, at: Vector3, now: float, map := RID()) -> Vector3:
+	if guess.is_finite() and _real.distance_to(at) <= MOVED_M:
+		return guess
+	return heard(from, at, now, map)
+
+
 ## He sees the shooter: what he hears next is about there, unless the shooter has moved.
 func saw(from: Vector3, at: Vector3, now: float) -> void:
 	if not _real.is_finite():
@@ -135,7 +143,9 @@ func _place(from: Vector3, at: Vector3, map: RID) -> void:
 	reach = _flat(at - from) * (1.0 + _error_depth * _depth)
 	guess = Vector3(from.x + sin(bearing) * reach, at.y, from.z + cos(bearing) * reach)
 	if map.is_valid() and NavigationServer3D.map_get_iteration_id(map) > 0:
-		guess = NavigationServer3D.map_get_closest_point(map, guess)
+		var on_mesh := NavigationServer3D.map_get_closest_point(map, guess)
+		if on_mesh != Vector3.ZERO:      # a map without polygons yet (mission start) answers with the origin
+			guess = on_mesh
 
 
 ## How far the mesh has pulled the guess away from the middle of the cone.
