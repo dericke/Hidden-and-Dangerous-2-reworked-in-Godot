@@ -126,6 +126,7 @@ static func _eligible(mi: MeshInstance3D) -> bool:
 static func _protected_tokens(dir: String) -> Dictionary:
 	var out := {}
 	var texts: Array = []
+	var names: Array = []      # whole frame names: they may contain spaces ("dvere hor01")
 	var sd := dir + "/scripts"
 	if DirAccess.dir_exists_absolute(sd):
 		for f in DirAccess.get_files_at(sd):
@@ -141,14 +142,24 @@ static func _protected_tokens(dir: String) -> Dictionary:
 		var d = JSON.parse_string(fs.get_as_text())
 		if d is Dictionary:
 			for k in (d as Dictionary).get("scripts", {}):
-				texts.append(String(k))
+				names.append(String(k))
 			for a in (d as Dictionary).get("actors", []):
-				texts.append(String((a as Dictionary).get("name", "")))
+				names.append(String((a as Dictionary).get("name", "")))
 	var re := RegEx.new()
 	re.compile("[A-Za-z0-9_#%\\-]+")
 	for t in texts:
 		for mt in re.search_all(String(t)):
 			out[mt.get_string().to_upper()] = true
+	# Scripts and data files name frames in quotes; the word pattern above splits those at spaces.
+	var quoted := RegEx.new()
+	quoted.compile("\"([^\"\\r\\n]+)\"")
+	for t in texts:
+		for mt in quoted.search_all(String(t)):
+			names.append(mt.get_string(1))
+	for nm in names:
+		# Data files also name the sector an object is in: protecting a sector would exempt a whole building.
+		if not String(nm).to_lower().begins_with("sector "):
+			out[String(nm).to_upper()] = true
 	return out
 
 
