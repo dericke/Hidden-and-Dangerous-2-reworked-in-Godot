@@ -447,6 +447,7 @@ function General-Steps {
     @{ K = "dabing"; T = (L "Gesichtsdaten der Sprache" "Lip-sync face data"); S = "fmt_dabing.py"; A = @() },   # B-052
     @{ K = "characters_morph"; T = (L "Alle Figuren mit Gesichtsanimation" "All characters with facial animation"); S = "export_characters.py"; A = @("--all") },   # B-052, nach den Missionen
     @{ K = "blood"; T = (L "Bluttexturen" "Blood textures"); S = "fmt_blood.py"; A = @($Cfg.Orig, $c) },
+    @{ K = "particles"; T = (L "Partikeleffekte" "Particle effects"); S = "fmt_particles.py"; A = @() },
     @{ K = "humanzones"; T = (L "Trefferzonen" "Hit zones"); S = "fmt_humanzones.py"; A = @() },
     @{ K = "gamedata"; T = (L "Missionsdatenbank" "Mission database"); S = "fmt_gamedata.py"; A = @() },
     @{ K = "roster"; T = (L "Soldaten und Ausrüstung" "Soldiers and equipment"); S = "fmt_roster.py"; A = @() },
