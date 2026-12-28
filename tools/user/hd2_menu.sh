@@ -468,6 +468,11 @@ General_Steps() {
   printf '%s\t%s\t%s\n' humanzones "$(L "Trefferzonen" "Hit zones")" fmt_humanzones.py
   printf '%s\t%s\t%s\n' gamedata "$(L "Missionsdatenbank" "Mission database")" fmt_gamedata.py
   printf '%s\t%s\t%s\n' roster "$(L "Soldaten und Ausrüstung" "Soldiers and equipment")" fmt_roster.py
+  printf '%s\t%s\t%s\n' faces "$(L "Skript-Gesichter" "Script faces")" fmt_faces.py
+  printf '%s\t%s\t%s\n' heads "$(L "Helme und Mützen" "Helmets and caps")" export_head_items.py
+  printf '%s\t%s\t%s\n' glows "$(L "Lichthöfe" "Light glows")" fmt_glows.py
+  printf '%s\t%s\t%s\n' lightmaps "$(L "Schaltbare Beleuchtung" "Switchable lighting")" fmt_lightmaps.py
+  printf '%s\t%s\t%s\n' fauna "$(L "Vögel und Fische" "Birds and fish")" fmt_fauna.py
   printf '%s\t%s\t%s\n' hud "HUD" export_hud.py
   printf '%s\t%s\t%s\n' menu "$(L "Menüs" "Menus")" _menu_export.py
   printf '%s\t%s\t%s\n' menu_inv "$(L "Inventar-Bildschirm" "Inventory screen")" _menu_export_ingame_inv.py
