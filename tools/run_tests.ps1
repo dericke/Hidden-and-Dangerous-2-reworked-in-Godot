@@ -113,6 +113,7 @@ $suites = @(
   @{ name = "test_fix0103_bu2"; args = "--headless -- --mission=bu2_bergkoenig --autoplay=probe_gap_drive --strict=1 --veh=Sherman --goals=Sherman08,Sherman09,Sherman13,Sherman18 --godlike=BU2_Allied02 --dur=420 --speed=2 --test_timeout=1500"; timeout = 1800 },   # Sherman am 23°-Hang
   @{ name = "test_fix0103_no2"; args = "--headless -- --mission=no2_schwerttaenzer --autoplay=probe_gap_drive --strict=1 --goal_r=3.5 --veh=Hakl --goals=Hakl_4,Hakl_5 --sig=r_n2_wave2_1:1@3;r_n2_wave2_1:10@6 --dur=90 --speed=1 --test_timeout=900"; timeout = 1200 },   # Halbkette bis Hakl_5
   @{ name = "test_commands"; args = "--headless -- --mission=m01_funkfeuer --autoplay=test_commands" },
+  @{ name = "test_squad_cards"; args = "--headless -- --mission=a1_blizzard --autoplay=test_squad_cards" },
   @{ name = "test_follow_spacing"; args = "--headless -- --mission=m01_funkfeuer --autoplay=test_follow_spacing" },
   @{ name = "test_no2_squad"; args = "--headless -- --mission=no2_schwerttaenzer --autoplay=test_no2_squad" },
   @{ name = "test_af4u_use"; args = "--headless -- --mission=af4_karawane --autoplay=test_af4u_use" },
