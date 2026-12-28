@@ -224,4 +224,4 @@ func _on_tick(_delta: float) -> void:
 			complete_objective(&"extract")
 			if objective(&"stealth").state == Objective.State.ACTIVE:
 				complete_objective(&"stealth")
-			finish(true, "Flak ausgeschaltet, Pläne gesichert. %d von %d Männern zurück." % [alive.size(), squad.members.size()])
+			finish(true, tr("Flak ausgeschaltet, Pläne gesichert. %d von %d Männern zurück.") % [alive.size(), squad.members.size()])

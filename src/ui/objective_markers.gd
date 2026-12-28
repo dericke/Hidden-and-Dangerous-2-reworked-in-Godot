@@ -115,7 +115,7 @@ func _add(pos: Vector3, label: String, kind: String) -> void:
 	for t in targets:
 		if (t["pos"] as Vector3).distance_to(pos) < 1.0:
 			return
-	targets.append({"pos": pos, "label": label, "kind": kind, "screen": Vector2.ZERO, "on_screen": false, "dist": 0.0})
+	targets.append({"pos": pos, "label": tr(label), "kind": kind, "screen": Vector2.ZERO, "on_screen": false, "dist": 0.0})
 
 
 func _eye() -> Vector3:

@@ -92,6 +92,16 @@ func _run() -> void:
 			var lb := menu.find_child("blanguage", true, false) as Button
 			check(lb != null and lb.text == "JAZYK: Čeština", "Tschechisch: Sprachknopf", lb.text if lb else "")
 
+	# --- zusammengesetzte Texte: Englisch übersetzt, ohne Übersetzung nie leer ---
+	Settings.set_language("english" if avail.has("english") else "german")
+	if Settings.language == "english":
+		check(tr("Ziel erfüllt: %s") == "Objective complete: %s", "Englisch: Formatvorlage", tr("Ziel erfüllt: %s"))
+		check(InputSetup.display_name("move_forward") == "Forward", "Englisch: Tastenname", InputSetup.display_name("move_forward"))
+	for l in ["french", "italian", "spanish", "czech"]:
+		if avail.has(l):
+			Settings.set_language(l)
+			check(tr("Ziel erfüllt: %s").contains("%s"), "%s: fehlende Übersetzung bleibt lesbar" % l, tr("Ziel erfüllt: %s"))
+
 	# --- Missionsziele und _IsLanguageVersion in der Mission ---
 	if have_orig and DirAccess.dir_exists_absolute(OrigLevel.cache_root() + "/arctic1"):
 		Settings.set_language("english")

@@ -47,7 +47,7 @@ const HP_SCALE := 0.1
 func _build_world() -> void:
 	orig = OrigLevel.new(orig_mission, static_root)
 	if not orig.build():
-		Events.say("Originaldaten fehlen: tools/convert_mission.py %s ausführen." % orig_mission, 10.0)
+		Events.say(tr("Originaldaten fehlen: tools/convert_mission.py %s ausführen.") % orig_mission, 10.0)
 		return
 	orig.apply_grass_setting()
 	Settings.changed.connect(orig.apply_grass_setting)

@@ -1863,7 +1863,7 @@ func surrender(by: Soldier = null) -> void:
 	# Ruf beim Ergeben: Satz „I Don't Have A Gun“ (speech.set Ereignis 114) – Zuordnung ANNAHME
 	OrigAudio.speak_event(soldier, OrigAudio.EV_E_NO_WEAPON, 3.0)
 	if by and by.is_player_controlled:
-		Events.say("%s ergibt sich." % soldier.soldier_name, 2.5)
+		Events.say(tr("%s ergibt sich.") % soldier.soldier_name, 2.5)
 
 
 func _set_team(t: int) -> void:
@@ -1907,7 +1907,7 @@ func capture(by: Soldier) -> void:
 			soldier.set_meta("surrendered_weapons", soldier.get_meta("surrendered_weapons", []) + [w])
 			soldier.weapons[i] = null
 	soldier._on_weapon_switched()
-	Events.say("%s ist gefangen." % soldier.soldier_name, 2.5)
+	Events.say(tr("%s ist gefangen.") % soldier.soldier_name, 2.5)
 	# Gefangener zählt für Skripte als ausgeschaltet (_ACTOR_GetState 0) -> auch OnDeath (Zähler wie CZECH3
 	# „dummy_reinforcement“ brauchen sonst jeden Toten). ANNAHME: Original-Ereignis bei Gefangennahme nicht dekodiert.
 	if runtime and is_instance_valid(runtime) and not soldier.has_meta("death_notified"):
@@ -1933,9 +1933,9 @@ func search(by: Soldier) -> String:
 	soldier.set_meta("orig_loot", [])
 	var parts: Array[String] = []
 	if total > 0:
-		parts.append("%d Schuss" % total)
+		parts.append(tr("%d Schuss") % total)
 	parts.append_array(taken)
-	return ", ".join(parts) if not parts.is_empty() else "nichts Brauchbares"
+	return ", ".join(parts) if not parts.is_empty() else tr("nichts Brauchbares")
 
 
 ## Nichtkämpfer (actors.bin Mensch +0x1A5, `noncombatant_flag`): „Uniform benutzen“ (T7044) bleibt grau [B]
@@ -2005,9 +2005,9 @@ class CaptureAction extends Interactable:
 			brain.capture(s)
 		elif not searched:
 			searched = true
-			Events.say("Durchsucht: %s" % brain.search(s), 2.5)
+			Events.say(tr("Durchsucht: %s") % brain.search(s), 2.5)
 		elif brain.give_uniform(s):
-			Events.say("%s trägt jetzt eine feindliche Uniform. Nicht schießen, Abstand halten!" % s.soldier_name, 4.0)
+			Events.say(tr("%s trägt jetzt eine feindliche Uniform. Nicht schießen, Abstand halten!") % s.soldier_name, 4.0)
 		super.interact(s)
 
 

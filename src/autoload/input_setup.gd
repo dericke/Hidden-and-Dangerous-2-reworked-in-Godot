@@ -172,7 +172,7 @@ func spec_from_event(ev: InputEvent):
 
 
 func display_name(action: String) -> String:
-	return ACTIONS[action][0] if ACTIONS.has(action) else action
+	return tr(ACTIONS[action][0]) if ACTIONS.has(action) else action
 
 
 ## Lesbarer Name der aktuellen Belegung, z. B. "F" oder "Maus 1".
@@ -188,7 +188,7 @@ func binding_text(action: String) -> String:
 				MOUSE_BUTTON_MIDDLE: return "MMT"
 				MOUSE_BUTTON_WHEEL_UP: return "Rad hoch"
 				MOUSE_BUTTON_WHEEL_DOWN: return "Rad runter"
-				_: return "Maus %d" % ev.button_index
+				_: return tr("Maus %d") % ev.button_index
 	return "—"
 
 

@@ -1310,7 +1310,7 @@ func _check_pck_version() -> String:
 	var have := str(ProjectSettings.get_setting("application/config/version", ""))
 	if want == "" or want == have:
 		return ""
-	var msg := "Spieldaten (DangerousHidden2.pck, v%s) passen nicht zur EXE (version.txt v%s).\nBitte EXE und .pck aus demselben Paket verwenden." % [have, want]
+	var msg := tr("Spieldaten (DangerousHidden2.pck, v%s) passen nicht zur EXE (version.txt v%s).\nBitte EXE und .pck aus demselben Paket verwenden.") % [have, want]
 	push_error(msg)
 	if DisplayServer.get_name() != "headless":
 		OS.alert(msg, "Dangerous Hidden 2 – Versionskonflikt")
@@ -1669,7 +1669,7 @@ func read_save(slot: String, repair: bool = true) -> Dictionary:
 				if DirAccess.copy_absolute(f, p) != OK or FileAccess.get_file_as_string(p) != txt:
 					push_warning("Spielstand %s: Reparatur der Hauptdatei fehlgeschlagen" % slot)
 		return {"data": data, "source": pair[0], "error": ""}
-	return {"data": {}, "source": "", "error": first_err if first_err != "" else "kein Spielstand vorhanden"}
+	return {"data": {}, "source": "", "error": first_err if first_err != "" else tr("kein Spielstand vorhanden")}
 
 
 ## Spielstandliste des Profils (neueste zuerst): [{slot, title, mode_title, timestamp, mission}]
@@ -1722,7 +1722,7 @@ func load_game(slot: String = "quick") -> bool:
 		# F-013: kontrollierter Ladefehler, Spielstand und laufendes Spiel bleiben unangetastet
 		push_warning("Spielstand %s beschädigt: %s" % [slot, why])
 		last_load_error = why
-		Events.say("Spielstand beschädigt (%s)." % why, 3.0)
+		Events.say(tr("Spielstand beschädigt (%s).") % why, 3.0)
 		return false
 	last_load_error = ""
 	# Spielmodus des Spielstands herstellen (Modus-Slot)
@@ -1753,7 +1753,7 @@ func validate_save_data(data) -> String:
 		return "Feld 'mission' fehlt oder ist kein Text"
 	data["mission"] = canonical_map_id(String(data["mission"]))   # 0.10.8: alte Karten-IDs
 	if not MISSIONS.has(String(data["mission"])):
-		return "unbekannte Mission '%s'" % data["mission"]
+		return tr("unbekannte Mission '%s'") % data["mission"]
 	if not data.has("state") or typeof(data["state"]) != TYPE_DICTIONARY:
 		return "Feld 'state' fehlt oder ist kein Objekt"
 	if data.has("mode") and not (typeof(data["mode"]) in [TYPE_INT, TYPE_FLOAT]):
@@ -1765,13 +1765,13 @@ func validate_save_data(data) -> String:
 	# M-022: Version prüfen (fehlend = 1), neuere ablehnen, ältere migrieren
 	var ver := int(data.get("version", 1))
 	if ver > SAVE_VERSION:
-		return "neuere Spielstandversion %d (unterstützt bis %d)" % [ver, SAVE_VERSION]
+		return tr("neuere Spielstandversion %d (unterstützt bis %d)") % [ver, SAVE_VERSION]
 	if ver < 1:
-		return "ungültige Spielstandversion %d" % ver
+		return tr("ungültige Spielstandversion %d") % ver
 	var st: Dictionary = data["state"]
 	for k in ["_saves_used"]:
 		if st.has(k) and not (typeof(st[k]) in [TYPE_INT, TYPE_FLOAT]):
-			return "Feld 'state.%s' ist keine Zahl" % k
+			return tr("Feld 'state.%s' ist keine Zahl") % k
 	if st.has("_diary") and typeof(st["_diary"]) != TYPE_ARRAY:
 		return "Feld 'state._diary' ist keine Liste"
 	if ver < SAVE_VERSION:
@@ -1811,22 +1811,22 @@ func migrate_save_data(data: Dictionary, from_version: int) -> void:
 func _validate_state(st: Dictionary) -> String:
 	for k in ["squad", "enemies", "interactables", "objectives"]:
 		if not st.has(k):
-			return "Feld 'state.%s' fehlt" % k
+			return tr("Feld 'state.%s' fehlt") % k
 	for k in _STATE_DICTS:
 		if st.has(k) and typeof(st[k]) != TYPE_DICTIONARY:
-			return "Feld 'state.%s' ist kein Objekt" % k
+			return tr("Feld 'state.%s' ist kein Objekt") % k
 	for k in ["squad", "enemies", "interactables"]:
 		for id in st[k]:
 			if typeof(st[k][id]) != TYPE_DICTIONARY:
-				return "Eintrag 'state.%s.%s' ist kein Objekt" % [k, id]
+				return tr("Eintrag 'state.%s.%s' ist kein Objekt") % [k, id]
 			if st[k][id].has("brain") and typeof(st[k][id]["brain"]) != TYPE_DICTIONARY:
-				return "Eintrag 'state.%s.%s.brain' ist kein Objekt" % [k, id]
+				return tr("Eintrag 'state.%s.%s.brain' ist kein Objekt") % [k, id]
 	for id in st["objectives"]:
 		if not (typeof(st["objectives"][id]) in [TYPE_INT, TYPE_FLOAT]):
-			return "Ziel 'state.objectives.%s' ist keine Zahl" % id
+			return tr("Ziel 'state.objectives.%s' ist keine Zahl") % id
 	for k in ["active", "formation", "spacing_level", "elapsed"]:
 		if st.has(k) and not (typeof(st[k]) in [TYPE_INT, TYPE_FLOAT]):
-			return "Feld 'state.%s' ist keine Zahl" % k
+			return tr("Feld 'state.%s' ist keine Zahl") % k
 	if st.has("alarm") and typeof(st["alarm"]) != TYPE_BOOL:
 		return "Feld 'state.alarm' ist kein Wahrheitswert"
 	return ""

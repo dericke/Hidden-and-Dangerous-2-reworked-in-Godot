@@ -95,9 +95,9 @@ func _objectives_text() -> String:
 		if st == Objective.State.INACTIVE:
 			continue
 		var tid: int = {Objective.State.DONE: 2915, Objective.State.FAILED: 2916}.get(st, 2917)
-		lines.append("%s%s%s" % [String(o[0]), " (optional)" if bool(o[2]) else "", _t(tid, "")])
+		lines.append("%s%s%s" % [tr(String(o[0])), " (optional)" if bool(o[2]) else "", _t(tid, "")])
 	if lines.is_empty() and reason != "":
-		lines.append(reason)
+		lines.append(tr(reason))
 	return "\n".join(lines)
 
 
