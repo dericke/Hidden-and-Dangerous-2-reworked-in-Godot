@@ -17,7 +17,7 @@ var _planter: Soldier
 
 func _ready() -> void:
 	super._ready()
-	prompt = "Sprengladung anbringen (%s)" % target_name
+	prompt = tr("Sprengladung anbringen (%s)") % target_name
 
 
 func can_interact(_s: Soldier) -> bool:
@@ -29,7 +29,7 @@ func interact(s: Soldier) -> void:
 		return
 	_planter = s
 	arm(fuse)
-	Events.say("Sprengladung scharf: %d Sekunden! In Deckung!" % int(fuse), 4.0)
+	Events.say(tr("Sprengladung scharf: %d Sekunden! In Deckung!") % int(fuse), 4.0)
 	super.interact(s)
 
 

@@ -239,3 +239,600 @@ SCHÜSSE NUR UNGEFÄHR ORTEN,SCHÜSSE NUR UNGEFÄHR ORTEN,GUNSHOTS HEARD ONLY RO
 "Wer einen Schuss nur hört, kennt Richtung und Entfernung ungefähr. Aus: genaue Stelle, wie im Original.","Wer einen Schuss nur hört, kennt Richtung und Entfernung ungefähr. Aus: genaue Stelle, wie im Original.","Enemies who only hear a shot know its direction and distance roughly. Off: the exact place, as in the original.","Un tir seulement entendu donne une direction et une distance vagues. Désactivé : l'endroit exact, comme dans l'original.","Chi sente solo uno sparo ne conosce direzione e distanza in modo approssimativo. Disattivato: il punto esatto, come nell'originale.","Quien solo oye un disparo conoce su dirección y distancia aproximadas. Desactivado: el lugar exacto, como en el original.","Kdo výstřel jen slyší, zná směr a vzdálenost jen přibližně. Vypnuto: přesné místo, jako v originálu."
 TREFFER MACHEN EILIG,TREFFER MACHEN EILIG,HITS MAKE THEM HURRY,UN TIR REÇU LES PRESSE,CHI È COLPITO SI AFFRETTA,LOS IMPACTOS LES DAN PRISA,ZÁSAH JE POPOŽENE
 "Ein Getroffener sucht schneller und länger, weiß aber nicht mehr als zuvor. Aus: Er kennt die genaue Stelle, wie im Original.","Ein Getroffener sucht schneller und länger, weiß aber nicht mehr als zuvor. Aus: Er kennt die genaue Stelle, wie im Original.","An enemy who is hit searches faster and longer, but knows no more than before. Off: he knows the exact place, as in the original.","Un ennemi touché cherche plus vite et plus longtemps, sans en savoir plus. Désactivé : il connaît l'endroit exact, comme dans l'original.","Chi è colpito cerca più in fretta e più a lungo, ma non ne sa di più. Disattivato: conosce il punto esatto, come nell'originale.","El herido busca más rápido y más tiempo, pero no sabe más. Desactivado: conoce el lugar exacto, como en el original.","Zasažený hledá rychleji a déle, ale neví víc než předtím. Vypnuto: zná přesné místo, jako v originálu."
+Soldat,Soldat,Soldier,,,,
+Primärwaffe,Primärwaffe,Primary weapon,,,,
+%s ist unverletzt.,%s ist unverletzt.,%s is unhurt.,,,,
+Niemand in Reichweite ist verwundet.,Niemand in Reichweite ist verwundet.,Nobody in reach is wounded.,,,,
+Sprengstoff,Sprengstoff,Explosives,,,,
+Mine,Mine,Mine,,,,
+Erste Hilfe,Erste Hilfe,First aid,,,,
+Fernglas,Fernglas,Binoculars,,,,
+Kein Verbandskasten mehr.,Kein Verbandskasten mehr.,No first aid kit left.,,,,
+Bringt Sprengstoff an,Bringt Sprengstoff an,Planting explosives,,,,
+%s: Sprengladung gelegt – 10 s!,%s: Sprengladung gelegt – 10 s!,%s: Charge placed – 10 s!,,,,
+%s: Mine gelegt.,%s: Mine gelegt.,%s: Mine placed.,,,,
+sich selbst,sich selbst,themself,,,,
+%s ist gefangen.,%s ist gefangen.,%s is captured.,,,,
+%d Schuss,%d Schuss,%d rounds,,,,
+"%s trägt jetzt eine feindliche Uniform. Nicht schießen, Abstand halten!","%s trägt jetzt eine feindliche Uniform. Nicht schießen, Abstand halten!",%s is now wearing an enemy uniform. Hold fire and keep your distance!,,,,
+Gefangen,Gefangen,Captured,,,,
+Ergeben,Ergeben,Surrendering,,,,
+%s ergibt sich.,%s ergibt sich.,%s surrenders.,,,,
+nichts Brauchbares,nichts Brauchbares,nothing useful,,,,
+Uniform benutzen,Uniform benutzen,Use uniform,,,,
+Suchen & Mun. sammeln,Suchen & Mun. sammeln,Search & take ammo,,,,
+Gefangennehmen,Gefangennehmen,Take prisoner,,,,
+Durchsucht: %s,Durchsucht: %s,Searched: %s,,,,
+"%s: ""Danke! Ich folge Ihnen.""","%s: ""Danke! Ich folge Ihnen.""","%s: ""Thank you! I will follow you.""",,,,
+"%s: ""Kein Platz – ich halte hier.""","%s: ""Kein Platz – ich halte hier.""","%s: ""No room – I will hold here.""",,,,
+"%s: ""Kein Wurf möglich!""","%s: ""Kein Wurf möglich!""","%s: ""Cannot throw from here!""",,,,
+"%s: Feind gesichtet, %d°, %d m!","%s: Feind gesichtet, %d°, %d m!","%s: Enemy sighted, %d°, %d m!",,,,
+Folgen,Folgen,Follow,,,,
+Halten,Halten,Hold,,,,
+%s ist gefallen!,%s ist gefallen!,%s is down!,,,,
+"Normandie-Hinterland, Mai 1944.
+
+Die Wehrmacht betreibt auf einem Gehöft eine Funkstation, die alliierte Bomberverbände meldet. Ihr Trupp ist in der Abenddämmerung per Fallschirm südlich des Waldes gelandet.
+
+AUFTRAG
+1. Sprengen Sie den Funksender im Gehöft.
+2. Sichern Sie das Codebuch aus dem Stabsgebäude.
+3. Erreichen Sie den Abholpunkt am Weiher im Norden.
+
+Optional: Lösen Sie keinen Alarm aus. Ein ausgelöster Alarm alarmiert die gesamte Garnison.","Normandie-Hinterland, Mai 1944.
+
+Die Wehrmacht betreibt auf einem Gehöft eine Funkstation, die alliierte Bomberverbände meldet. Ihr Trupp ist in der Abenddämmerung per Fallschirm südlich des Waldes gelandet.
+
+AUFTRAG
+1. Sprengen Sie den Funksender im Gehöft.
+2. Sichern Sie das Codebuch aus dem Stabsgebäude.
+3. Erreichen Sie den Abholpunkt am Weiher im Norden.
+
+Optional: Lösen Sie keinen Alarm aus. Ein ausgelöster Alarm alarmiert die gesamte Garnison.","Normandy hinterland, May 1944.
+
+The Wehrmacht runs a radio station on a farmstead that reports Allied bomber formations. Your squad parachuted in at dusk south of the forest.
+
+MISSION
+1. Blow up the radio transmitter at the farmstead.
+2. Secure the codebook from the staff building.
+3. Reach the pick-up point at the pond to the north.
+
+Optional: Do not raise the alarm. A raised alarm alerts the whole garrison.",,,,
+"Norwegen, Fjordküste, Januar 1943. Nacht.
+
+Die Kriegsmarine versorgt ihre U-Boote aus einem Treibstofflager am Fjord. Im Wachgebäude des Lagers wird Olav Brekke festgehalten, unser wichtigster Kontakt im Widerstand.
+
+AUFTRAG
+1. Sprengen Sie beide Tanklager (West und Ost).
+2. Befreien Sie Brekke aus dem Wachgebäude im Osten des Lagers.
+3. Bringen Sie Brekke lebend zum Boot am Ufer im Norden.
+
+HINWEISE
+Zwei Suchscheinwerfer bestreichen das Gelände. Wer im Lichtkegel steht, wird sofort gesehen; die Scheinwerfer lassen sich ausschießen, das ist aber hörbar. Der Stacheldraht ist im Westen an einer Stelle durchtrennt. Laternen erhellen die Wege.
+
+Stirbt Brekke, ist der Einsatz gescheitert.","Norwegen, Fjordküste, Januar 1943. Nacht.
+
+Die Kriegsmarine versorgt ihre U-Boote aus einem Treibstofflager am Fjord. Im Wachgebäude des Lagers wird Olav Brekke festgehalten, unser wichtigster Kontakt im Widerstand.
+
+AUFTRAG
+1. Sprengen Sie beide Tanklager (West und Ost).
+2. Befreien Sie Brekke aus dem Wachgebäude im Osten des Lagers.
+3. Bringen Sie Brekke lebend zum Boot am Ufer im Norden.
+
+HINWEISE
+Zwei Suchscheinwerfer bestreichen das Gelände. Wer im Lichtkegel steht, wird sofort gesehen; die Scheinwerfer lassen sich ausschießen, das ist aber hörbar. Der Stacheldraht ist im Westen an einer Stelle durchtrennt. Laternen erhellen die Wege.
+
+Stirbt Brekke, ist der Einsatz gescheitert.","Norway, fjord coast, January 1943. Night.
+
+The German navy supplies its U-boats from a fuel depot on the fjord. Olav Brekke, our most important contact in the resistance, is held in the depot's guardhouse.
+
+MISSION
+1. Blow up both tank farms (west and east).
+2. Free Brekke from the guardhouse in the east of the depot.
+3. Bring Brekke alive to the boat on the northern shore.
+
+NOTES
+Two searchlights sweep the grounds. Anyone standing in a beam is seen at once; the searchlights can be shot out, but that is heard. The barbed wire is cut at one point in the west. Lanterns light the paths.
+
+If Brekke dies, the mission has failed.",,,,
+"Libysche Wüste, Oktober 1942. Mittag.
+
+In einer Oase hat das Afrikakorps einen Stab eingerichtet. Drei 8,8-cm-Flak schützen den Platz gegen unsere Luftaufklärung.
+
+AUFTRAG
+1. Sprengen Sie alle drei Flak-Stellungen (Ost, West, Nord).
+2. Sichern Sie die Lagepläne aus dem Stabsquartier (größter Lehmbau).
+3. Erreichen Sie den Sammelpunkt in der Wüste im Südwesten.
+
+HINWEISE
+Bei Tageslicht sieht man Sie in der offenen Wüste weit. Ein einzelner Vorposten liegt auf der Düne westlich Ihres Startpunkts: Wer die Uniform eines Gefallenen anzieht (Leiche durchsuchen, dann erneut benutzen), wird auf Abstand nicht erkannt – solange er nicht schießt und sich nicht zu nah heranwagt. Ihre übrigen Männer tragen weiter Khaki-Drillich der Briten: Lassen Sie sie zurück, wenn Sie sich getarnt einschleichen.
+
+Im Fuhrpark stehen zwei Kübelwagen. Der Sammelpunkt liegt über 150 m von der Oase entfernt.","Libysche Wüste, Oktober 1942. Mittag.
+
+In einer Oase hat das Afrikakorps einen Stab eingerichtet. Drei 8,8-cm-Flak schützen den Platz gegen unsere Luftaufklärung.
+
+AUFTRAG
+1. Sprengen Sie alle drei Flak-Stellungen (Ost, West, Nord).
+2. Sichern Sie die Lagepläne aus dem Stabsquartier (größter Lehmbau).
+3. Erreichen Sie den Sammelpunkt in der Wüste im Südwesten.
+
+HINWEISE
+Bei Tageslicht sieht man Sie in der offenen Wüste weit. Ein einzelner Vorposten liegt auf der Düne westlich Ihres Startpunkts: Wer die Uniform eines Gefallenen anzieht (Leiche durchsuchen, dann erneut benutzen), wird auf Abstand nicht erkannt – solange er nicht schießt und sich nicht zu nah heranwagt. Ihre übrigen Männer tragen weiter Khaki-Drillich der Briten: Lassen Sie sie zurück, wenn Sie sich getarnt einschleichen.
+
+Im Fuhrpark stehen zwei Kübelwagen. Der Sammelpunkt liegt über 150 m von der Oase entfernt.","Libyan desert, October 1942. Noon.
+
+The Afrika Korps has set up a headquarters in an oasis. Three 8.8 cm Flak guns protect the site against our air reconnaissance.
+
+MISSION
+1. Blow up all three Flak positions (east, west, north).
+2. Secure the site plans from the headquarters (the largest mud-brick building).
+3. Reach the rally point in the desert to the south-west.
+
+NOTES
+In daylight you are seen from far off in the open desert. A lone outpost sits on the dune west of your starting point. A man wearing a fallen soldier's uniform (search the body, then use it again) is not recognised at a distance, as long as he does not shoot or go too close. Your other men still wear British khaki drill: leave them behind when you sneak in disguised.
+
+Two Kübelwagen stand in the motor pool. The rally point is more than 150 m from the oasis.",,,,
+"Bayern, Frühjahr 1945. Testkarte.
+Gehöfte am Dorfrand, zwei Häuserzeilen und eine große Wiese mit Baumsaum. Intakte Gebäude und Kriegsruinen bieten unterschiedliche Wege und Deckung.
+Die Umzäunung markiert die Kartengrenze. Freie Besichtigung ohne Missionsziele. Mehrspieler: Deathmatch, Team-Deathmatch und Eroberung.","Bayern, Frühjahr 1945. Testkarte.
+Gehöfte am Dorfrand, zwei Häuserzeilen und eine große Wiese mit Baumsaum. Intakte Gebäude und Kriegsruinen bieten unterschiedliche Wege und Deckung.
+Die Umzäunung markiert die Kartengrenze. Freie Besichtigung ohne Missionsziele. Mehrspieler: Deathmatch, Team-Deathmatch und Eroberung.","Bavaria, spring 1945. Test map.
+Farmsteads at the edge of a village, two rows of houses and a large meadow lined with trees. Intact buildings and war ruins offer different routes and cover.
+The fence marks the edge of the map. Free exploration without objectives. Multiplayer: Deathmatch, Team Deathmatch and Conquest.",,,,
+"Bayern, Frühjahr 1945. Testkarte.
+Erobert und haltet fünf Zonen: Dorfrand, Südgarten, Wiese, Obstgarten und Häuserzeile. Einnahme, Wertung und Wiedereinstieg folgen dem bestehenden Spielmodus BESETZUNG.","Bayern, Frühjahr 1945. Testkarte.
+Erobert und haltet fünf Zonen: Dorfrand, Südgarten, Wiese, Obstgarten und Häuserzeile. Einnahme, Wertung und Wiedereinstieg folgen dem bestehenden Spielmodus BESETZUNG.","Bavaria, spring 1945. Test map.
+Capture and hold five zones: village edge, south garden, meadow, orchard and house row. Capture, scoring and respawn follow the existing OCCUPATION mode.",,,,
+"Bayern, Frühjahr 1945. Testkarte.
+Team-Deathmatch: Alliierte starten auf der Dorfrand-Seite, die Achse auf der Seite der Häuserzeile. Abschüsse zählen für das eigene Team.","Bayern, Frühjahr 1945. Testkarte.
+Team-Deathmatch: Alliierte starten auf der Dorfrand-Seite, die Achse auf der Seite der Häuserzeile. Abschüsse zählen für das eigene Team.","Bavaria, spring 1945. Test map.
+Team Deathmatch: the Allies start on the village-edge side, the Axis on the house-row side. Kills count for your own team.",,,,
+"Testkarte Castle.
+Burganlage auf einem Höhenrücken: Hauptburg und fünf Vorhöfe hintereinander, verbunden durch Tortürme und Grabenbrücken. Gekämpft wird in der Hauptburg und den beiden angrenzenden Vorhöfen (F, E, D) – Mauern, Wehrgänge und Türme bieten erhöhte Stellungen. Das Tor zum dritten Vorhof ist verrammelt, die Ringmauer bildet die Kartengrenze.","Testkarte Castle.
+Burganlage auf einem Höhenrücken: Hauptburg und fünf Vorhöfe hintereinander, verbunden durch Tortürme und Grabenbrücken. Gekämpft wird in der Hauptburg und den beiden angrenzenden Vorhöfen (F, E, D) – Mauern, Wehrgänge und Türme bieten erhöhte Stellungen. Das Tor zum dritten Vorhof ist verrammelt, die Ringmauer bildet die Kartengrenze.","Castle test map.
+A castle on a ridge: the main keep and five outer courts in a row, linked by gate towers and moat bridges. Fighting takes place in the keep and the two adjoining courts (F, E, D). Walls, wall walks and towers offer raised positions. The gate to the third court is barricaded, and the curtain wall is the edge of the map.",,,,
+"Testkarte Castle.
+Burganlage auf einem Höhenrücken: Hauptburg und fünf Vorhöfe. In jedem Hof liegt eine Zone (A–F, von Norden nach Süden). Frontlinie: Einnehmen lässt sich nur eine Zone neben einer eigenen. Die Alliierten halten den nördlichsten Vorhof A, die Achse die Hauptburg F, dazwischen ist alles neutral. Wiedereinstieg an der eigenen Zone nächst der Front.","Testkarte Castle.
+Burganlage auf einem Höhenrücken: Hauptburg und fünf Vorhöfe. In jedem Hof liegt eine Zone (A–F, von Norden nach Süden). Frontlinie: Einnehmen lässt sich nur eine Zone neben einer eigenen. Die Alliierten halten den nördlichsten Vorhof A, die Achse die Hauptburg F, dazwischen ist alles neutral. Wiedereinstieg an der eigenen Zone nächst der Front.","Castle test map.
+A castle on a ridge: the main keep and five outer courts. Each court holds one zone (A–F, north to south). Front line: you can only capture a zone next to one of your own. The Allies hold the northernmost court A, the Axis the keep F, and everything between is neutral. You respawn at your own zone nearest the front.",,,,
+"Testkarte Castle.
+Burganlage auf einem Höhenrücken. Team-Deathmatch in der Hauptburg und den beiden angrenzenden Vorhöfen: Die Alliierten beginnen im zweiten Vorhof (D), die Achse in der Hauptburg (F); dazwischen liegt der Torhof (E). Das Tor zum dritten Vorhof ist verrammelt.","Testkarte Castle.
+Burganlage auf einem Höhenrücken. Team-Deathmatch in der Hauptburg und den beiden angrenzenden Vorhöfen: Die Alliierten beginnen im zweiten Vorhof (D), die Achse in der Hauptburg (F); dazwischen liegt der Torhof (E). Das Tor zum dritten Vorhof ist verrammelt.","Castle test map.
+A castle on a ridge. Team Deathmatch in the keep and the two adjoining courts: the Allies start in the second court (D), the Axis in the keep (F), with the gate court (E) between them. The gate to the third court is barricaded.",,,,
+Schießstand (Test),Schießstand (Test),Shooting range (test),,,,
+"Schießstand mit Bahnen auf 3, 7, 10, 25, 50, 100, 200 und 300 m. Auf jeder Bahn steht ein unverwundbarer Dummy (echte Soldatenfigur mit allen Trefferzonen); Treffer werden nur protokolliert. Keine Missionsziele.","Schießstand mit Bahnen auf 3, 7, 10, 25, 50, 100, 200 und 300 m. Auf jeder Bahn steht ein unverwundbarer Dummy (echte Soldatenfigur mit allen Trefferzonen); Treffer werden nur protokolliert. Keine Missionsziele.","Shooting range with lanes at 3, 7, 10, 25, 50, 100, 200 and 300 m. Each lane has an invulnerable dummy (a real soldier figure with all hit zones); hits are only logged. No objectives.",,,,
+Unternehmen Funkfeuer,Unternehmen Funkfeuer,Operation Radio Beacon,,,,
+Unternehmen Nordlicht,Unternehmen Nordlicht,Operation Northern Lights,,,,
+Unternehmen Sandsturm,Unternehmen Sandsturm,Operation Sandstorm,,,,
+"Bavaria (Test, Eroberung)","Bavaria (Test, Eroberung)","Bavaria (test, Conquest)",,,,
+"Castle (Test, Eroberung)","Castle (Test, Eroberung)","Castle (test, Conquest)",,,,
+(Originaltexte fehlen: tools/convert_mission.py ausführen),(Originaltexte fehlen: tools/convert_mission.py ausführen),(Original texts missing: run tools/convert_mission.py),,,,
+"Spieldaten (DangerousHidden2.pck, v%s) passen nicht zur EXE (version.txt v%s).
+Bitte EXE und .pck aus demselben Paket verwenden.","Spieldaten (DangerousHidden2.pck, v%s) passen nicht zur EXE (version.txt v%s).
+Bitte EXE und .pck aus demselben Paket verwenden.","Game data (DangerousHidden2.pck, v%s) does not match the EXE (version.txt v%s).
+Please use the EXE and .pck from the same package.",,,,
+Speichern eines Spielstands ist in diesem Spielmodus nicht möglich,Speichern eines Spielstands ist in diesem Spielmodus nicht möglich,You cannot save the game in this game mode,,,,
+Speichern abgeschlossen.,Speichern abgeschlossen.,Game saved.,,,,
+kein Spielstand vorhanden,kein Spielstand vorhanden,no saved game found,,,,
+Kein Spielstand vorhanden.,Kein Spielstand vorhanden.,No saved game found.,,,,
+Spielstand beschädigt (%s).,Spielstand beschädigt (%s).,Saved game is damaged (%s).,,,,
+Spielstand geladen.,Spielstand geladen.,Game loaded.,,,,
+Laden abgeschlossen.,Laden abgeschlossen.,Loading complete.,,,,
+keine JSON-Wurzel (Objekt erwartet),keine JSON-Wurzel (Objekt erwartet),no JSON root (object expected),,,,
+Feld 'mission' fehlt oder ist kein Text,Feld 'mission' fehlt oder ist kein Text,field 'mission' is missing or not text,,,,
+unbekannte Mission '%s',unbekannte Mission '%s',unknown mission '%s',,,,
+Feld 'state' fehlt oder ist kein Objekt,Feld 'state' fehlt oder ist kein Objekt,field 'state' is missing or not an object,,,,
+Feld 'mode' ist keine Zahl,Feld 'mode' ist keine Zahl,field 'mode' is not a number,,,,
+Feld 'single' ist kein Wahrheitswert,Feld 'single' ist kein Wahrheitswert,field 'single' is not a boolean,,,,
+Feld 'version' ist keine Zahl,Feld 'version' ist keine Zahl,field 'version' is not a number,,,,
+neuere Spielstandversion %d (unterstützt bis %d),neuere Spielstandversion %d (unterstützt bis %d),newer save version %d (supported up to %d),,,,
+ungültige Spielstandversion %d,ungültige Spielstandversion %d,invalid save version %d,,,,
+Feld 'state.%s' ist keine Zahl,Feld 'state.%s' ist keine Zahl,field 'state.%s' is not a number,,,,
+Feld 'state._diary' ist keine Liste,Feld 'state._diary' ist keine Liste,field 'state._diary' is not a list,,,,
+Feld 'state.%s' ist kein Objekt,Feld 'state.%s' ist kein Objekt,field 'state.%s' is not an object,,,,
+Feld 'state.%s' fehlt,Feld 'state.%s' fehlt,field 'state.%s' is missing,,,,
+Eintrag 'state.%s.%s' ist kein Objekt,Eintrag 'state.%s.%s' ist kein Objekt,entry 'state.%s.%s' is not an object,,,,
+Eintrag 'state.%s.%s.brain' ist kein Objekt,Eintrag 'state.%s.%s.brain' ist kein Objekt,entry 'state.%s.%s.brain' is not an object,,,,
+Ziel 'state.objectives.%s' ist keine Zahl,Ziel 'state.objectives.%s' ist keine Zahl,objective 'state.objectives.%s' is not a number,,,,
+Feld 'state.alarm' ist kein Wahrheitswert,Feld 'state.alarm' ist kein Wahrheitswert,field 'state.alarm' is not a boolean,,,,
+Vorwärts,Vorwärts,Forward,,,,
+Rückwärts,Rückwärts,Backward,,,,
+Hocken / Schleichen,Hocken / Schleichen,Crouch / Sneak,,,,
+Waffe 1 (Primär),Waffe 1 (Primär),Weapon 1 (primary),,,,
+Waffe 2 (Pistole),Waffe 2 (Pistole),Weapon 2 (pistol),,,,
+Waffe 3 (Raketenwerfer),Waffe 3 (Raketenwerfer),Weapon 3 (rocket launcher),,,,
+Ausrüstung 4 (Messer),Ausrüstung 4 (Messer),Item 4 (knife),,,,
+Ausrüstung 5 (Granate),Ausrüstung 5 (Granate),Item 5 (grenade),,,,
+Ausrüstung 6 (Sprengstoff),Ausrüstung 6 (Sprengstoff),Item 6 (explosives),,,,
+Ausrüstung 7 (Mine),Ausrüstung 7 (Mine),Item 7 (mine),,,,
+Ausrüstung 8 (Verbandskasten),Ausrüstung 8 (Verbandskasten),Item 8 (first aid kit),,,,
+Auswahl zurück (Waffen / Sitzplatz),Auswahl zurück (Waffen / Sitzplatz),Previous selection (weapons / seat),,,,
+Soldat 1 übernehmen (direkt),Soldat 1 übernehmen (direkt),Take control of soldier 1 (direct),,,,
+Soldat 2 übernehmen (direkt),Soldat 2 übernehmen (direkt),Take control of soldier 2 (direct),,,,
+Soldat 3 übernehmen (direkt),Soldat 3 übernehmen (direkt),Take control of soldier 3 (direct),,,,
+Soldat 4 übernehmen (direkt),Soldat 4 übernehmen (direkt),Take control of soldier 4 (direct),,,,
+Nächster Soldat,Nächster Soldat,Next soldier,,,,
+"Soldat 1 wählen (1× markieren, 2× übernehmen)","Soldat 1 wählen (1× markieren, 2× übernehmen)","Choose soldier 1 (1× select, 2× take control)",,,,
+"Soldat 2 wählen (1× markieren, 2× übernehmen)","Soldat 2 wählen (1× markieren, 2× übernehmen)","Choose soldier 2 (1× select, 2× take control)",,,,
+"Soldat 3 wählen (1× markieren, 2× übernehmen)","Soldat 3 wählen (1× markieren, 2× übernehmen)","Choose soldier 3 (1× select, 2× take control)",,,,
+"Soldat 4 wählen (1× markieren, 2× übernehmen)","Soldat 4 wählen (1× markieren, 2× übernehmen)","Choose soldier 4 (1× select, 2× take control)",,,,
+Befehl: Dorthin bewegen,Befehl: Dorthin bewegen,Order: Move there,,,,
+Befehl: Folgen,Befehl: Folgen,Order: Follow,,,,
+Befehl: Position halten,Befehl: Position halten,Order: Hold position,,,,
+Befehl: Feuer frei / Feuer halten,Befehl: Feuer frei / Feuer halten,Order: Fire at will / Hold fire,,,,
+Befehl: Formation wechseln,Befehl: Formation wechseln,Order: Change formation,,,,
+Befehl: Haltung wie Anführer,Befehl: Haltung wie Anführer,Order: Same stance as leader,,,,
+Befehl: Granate dorthin werfen,Befehl: Granate dorthin werfen,Order: Throw a grenade there,,,,
+Befehl an alle,Befehl an alle,Order to all,,,,
+Befehl an 1,Befehl an 1,Order to 1,,,,
+Befehl an 2,Befehl an 2,Order to 2,,,,
+Befehl an 3,Befehl an 3,Order to 3,,,,
+Befehl an 4,Befehl an 4,Order to 4,,,,
+Befehl an 5,Befehl an 5,Order to 5,,,,
+Befehl an 6,Befehl an 6,Order to 6,,,,
+Pause / Menü,Pause / Menü,Pause / Menu,,,,
+Aktionsmenü (Befehl an alle: Aktion),Aktionsmenü (Befehl an alle: Aktion),Action menu (order to all: action),,,,
+Spiel-Info (Missionsziele),Spiel-Info (Missionsziele),Game info (objectives),,,,
+Interface-Modus (Anzeige ein/aus),Interface-Modus (Anzeige ein/aus),Interface mode (HUD on/off),,,,
+Spieler-Bildschirm anzeigen (halten),Spieler-Bildschirm anzeigen (halten),Show player screen (hold),,,,
+Taktik: Stehen,Taktik: Stehen,Tactics: Stand,,,,
+Taktik: Liegen,Taktik: Liegen,Tactics: Prone,,,,
+Taktik: Löschen,Taktik: Löschen,Tactics: Delete,,,,
+Taktik: Alle löschen,Taktik: Alle löschen,Tactics: Delete all,,,,
+Taktik: Karte zurück,Taktik: Karte zurück,Tactics: Map back,,,,
+Taktik: Kamera nach unten (näher),Taktik: Kamera nach unten (näher),Tactics: Camera down (closer),,,,
+Maus %d,Maus %d,Mouse %d,,,,
+Niedrig,Niedrig,Low,,,,
+Mittel,Mittel,Medium,,,,
+Hoch,Hoch,High,,,,
+Gegenstand nicht vorhanden,Gegenstand nicht vorhanden,Item not available,,,,
+Gegenstand passt nicht auf diesen Platz,Gegenstand passt nicht auf diesen Platz,Item does not fit in this slot,,,,
+: nur von Gefangenen,: nur von Gefangenen,: from prisoners only,,,,
+: nur auf den eigenen Uniformplatz,: nur auf den eigenen Uniformplatz,: only into your own uniform slot,,,,
+%s: Inhalt passt nicht in die Taschen,%s: Inhalt passt nicht in die Taschen,%s: Contents do not fit in the pockets,,,,
+: nicht möglich,: nicht möglich,: not possible,,,,
+Kein Platz (Taschen + Rucksack),Kein Platz (Taschen + Rucksack),No room (pockets + backpack),,,,
+Nehmen,Nehmen,Take,,,,
+Leer %d,Leer %d,Empty %d,,,,
+Soldat %d,Soldat %d,Soldier %d,,,,
+%s: %s entschärft.,%s: %s entschärft.,%s: %s defused.,,,,
+Sprengladung,Sprengladung,Explosive charge,,,,
+Entschärfen,Entschärfen,Defuse,,,,
+Entschärft,Entschärft,Defusing,,,,
+Entschärfen abgebrochen (%s).,Entschärfen abgebrochen (%s).,Defusing cancelled (%s).,,,,
+Funk-Unterstützung: Funkgerät wird in %d min abgeworfen.,Funk-Unterstützung: Funkgerät wird in %d min abgeworfen.,Radio support: a radio will be dropped in %d min.,,,,
+Funk-Unterstützung auf dieser Karte nicht verfügbar (kein offenes Gelände).,Funk-Unterstützung auf dieser Karte nicht verfügbar (kein offenes Gelände).,Radio support is not available on this map (no open ground).,,,,
+Funkgerät (%s) abgeworfen.,Funkgerät (%s) abgeworfen.,Radio (%s) dropped.,,,,
+Funkgerät (%s) in der Kartenmitte abgeworfen.,Funkgerät (%s) in der Kartenmitte abgeworfen.,Radio (%s) dropped in the middle of the map.,,,,
+Unterstützung auf diesem Server nicht erlaubt.,Unterstützung auf diesem Server nicht erlaubt.,Support is not allowed on this server.,,,,
+Kein passendes Funkgerät.,Kein passendes Funkgerät.,No suitable radio.,,,,
+Ziel außer Reichweite.,Ziel außer Reichweite.,Target out of range.,,,,
+Kein freier Himmel über dem Ziel.,Kein freier Himmel über dem Ziel.,No open sky above the target.,,,,
+%s von %s angefordert!,%s von %s angefordert!,%s requested by %s!,,,,
+Funkgerät,Funkgerät,Radio,,,,
+Abbrechen,Abbrechen,Cancel,,,,
+"%s: Ziel anvisieren – Linksklick bestätigt, Rechtsklick bricht ab","%s: Ziel anvisieren – Linksklick bestätigt, Rechtsklick bricht ab","%s: Aim at the target – left click confirms, right click cancels",,,,
+%s aufgenommen – Ziffernblock 0: %s,%s aufgenommen – Ziffernblock 0: %s,%s picked up – numpad 0: %s,,,,
+%s – Ziffernblock 0: %s,%s – Ziffernblock 0: %s,%s – numpad 0: %s,,,,
+%s: Aufheben,%s: Aufheben,%s: Pick up,,,,
+Karabiner 98k (Schalldämpfer),Karabiner 98k (Schalldämpfer),Karabiner 98k (suppressed),,,,
+MP 40 (Schalldämpfer),MP 40 (Schalldämpfer),MP 40 (suppressed),,,,
+Panzerfaust-Rakete,Panzerfaust-Rakete,Panzerfaust rocket,,,,
+Mills-Granate No. 36,Mills-Granate No. 36,Mills bomb No. 36,,,,
+Granate No. 69,Granate No. 69,Grenade No. 69,,,,
+Kampfmesser,Kampfmesser,Combat knife,,,,
+Stielhandgranate 24,Stielhandgranate 24,Stick grenade 24,,,,
+Pistole 08,Pistole 08,Pistol 08,,,,
+Repetierer,Repetierer,Bolt action,,,,
+Wurf,Wurf,Throw,,,,
+Dauerfeuer,Dauerfeuer,Automatic,,,,
+Einzelfeuer,Einzelfeuer,Semi-automatic,,,,
+Kübelwagen,Kübelwagen,Kübelwagen,,,,
+Spalt zu schmal (%.2f m),Spalt zu schmal (%.2f m),Gap too narrow (%.2f m),,,,
+Offizier,Offizier,Officer,,,,
+Ziel erfüllt: %s,Ziel erfüllt: %s,Objective complete: %s,,,,
+Ziel verfehlt: %s,Ziel verfehlt: %s,Objective failed: %s,,,,
+Alle Einsatzziele erfüllt.,Alle Einsatzziele erfüllt.,All mission objectives complete.,,,,
+ALARM! Die Garnison ist alarmiert.,ALARM! Die Garnison ist alarmiert.,ALARM! The garrison is alerted.,,,,
+Der gesamte Trupp ist gefallen.,Der gesamte Trupp ist gefallen.,The whole squad has fallen.,,,,
+Mission wird geladen,Mission wird geladen,Loading mission,,,,
+Spiel läuft,Spiel läuft,Game running,,,,
+Jäger abgeschossen!,Jäger abgeschossen!,Fighter shot down!,,,,
+Die Ju 88 stürzt ab!,Die Ju 88 stürzt ab!,The Ju 88 is going down!,,,,
+Funksender im Gehöft sprengen,Funksender im Gehöft sprengen,Blow up the radio transmitter at the farmstead,,,,
+Codebuch aus dem Stabsgebäude sichern,Codebuch aus dem Stabsgebäude sichern,Secure the codebook from the staff building,,,,
+Abholpunkt am Weiher im Norden erreichen,Abholpunkt am Weiher im Norden erreichen,Reach the pick-up point at the northern pond,,,,
+Keinen Alarm auslösen,Keinen Alarm auslösen,Do not raise the alarm,,,,
+Hauptziele erfüllt — zum Abholpunkt am Weiher (Norden)!,Hauptziele erfüllt — zum Abholpunkt am Weiher (Norden)!,Main objectives complete — get to the pick-up point at the pond (north)!,,,,
+Auftrag ausgeführt. %d von %d Männern zurück.,Auftrag ausgeführt. %d von %d Männern zurück.,Mission accomplished. %d of %d men returned.,,,,
+Funksender,Funksender,Radio transmitter,,,,
+Codebuch,Codebuch,Codebook,,,,
+Abholpunkt,Abholpunkt,Pick-up point,,,,
+Der Gefangene ist tot.,Der Gefangene ist tot.,The prisoner is dead.,,,,
+Gefangenen aus dem Wachgebäude befreien,Gefangenen aus dem Wachgebäude befreien,Free the prisoner from the guardhouse,,,,
+Mit dem Gefangenen das Boot am Ufer erreichen,Mit dem Gefangenen das Boot am Ufer erreichen,Reach the boat on the shore with the prisoner,,,,
+Gefangenen befreien,Gefangenen befreien,Free the prisoner,,,,
+Alle Ziele erfüllt — zum Boot am Ufer (Norden)!,Alle Ziele erfüllt — zum Boot am Ufer (Norden)!,All objectives complete — get to the boat on the shore (north)!,,,,
+"Lager zerstört, Brekke in Sicherheit. %d von %d Männern zurück.","Lager zerstört, Brekke in Sicherheit. %d von %d Männern zurück.","Depot destroyed, Brekke safe. %d of %d men returned.",,,,
+Lagepläne,Lagepläne,Site plans,,,,
+Lagepläne aus dem Stabsquartier sichern,Lagepläne aus dem Stabsquartier sichern,Secure the site plans from the headquarters,,,,
+Sammelpunkt in der Wüste (Südwest) erreichen,Sammelpunkt in der Wüste (Südwest) erreichen,Reach the rally point in the desert (south-west),,,,
+Ziele erfüllt — zum Sammelpunkt im Südwesten! Die Kübelwagen stehen im Fuhrpark.,Ziele erfüllt — zum Sammelpunkt im Südwesten! Die Kübelwagen stehen im Fuhrpark.,Objectives complete — get to the rally point in the south-west! The Kübelwagen are in the motor pool.,,,,
+"Flak ausgeschaltet, Pläne gesichert. %d von %d Männern zurück.","Flak ausgeschaltet, Pläne gesichert. %d von %d Männern zurück.","Flak knocked out, plans secured. %d of %d men returned.",,,,
+Flak Ost,Flak Ost,Flak East,,,,
+Flak West,Flak West,Flak West,,,,
+Flak Nord,Flak Nord,Flak North,,,,
+Originaldaten fehlen: tools/convert_mission.py %s ausführen.,Originaldaten fehlen: tools/convert_mission.py %s ausführen.,Original data missing: run tools/convert_mission.py %s.,,,,
+Hinweis: älterer Spielstand ohne Skriptzustand – Missionsablauf beginnt neu.,Hinweis: älterer Spielstand ohne Skriptzustand – Missionsablauf beginnt neu.,Note: older save without script state – the mission sequence starts again.,,,,
+Halbkettenfahrzeug,Halbkettenfahrzeug,Half-track,,,,
+Kleinst-U-Boot,Kleinst-U-Boot,Midget submarine,,,,
+Leertaste: Zwischensequenz überspringen,Leertaste: Zwischensequenz überspringen,Space: skip cutscene,,,,
+Zwischensequenz %d beim Laden übersprungen,Zwischensequenz %d beim Laden übersprungen,Cutscene %d skipped while loading,,,,
+Ihr Team hat das Einsatzgebiet verlassen. MISSION GESCHEITERT,Ihr Team hat das Einsatzgebiet verlassen. MISSION GESCHEITERT,Your team has left the mission area. MISSION FAILED,,,,
+Ihr Team verlässt das Einsatzgebiet! Kehren Sie um!,Ihr Team verlässt das Einsatzgebiet! Kehren Sie um!,Your team is leaving the mission area! Turn back!,,,,
+Drahtschere fehlt im Trupp – Zaun wird trotzdem geöffnet.,Drahtschere fehlt im Trupp – Zaun wird trotzdem geöffnet.,No wire cutters in the squad – the fence opens anyway.,,,,
+Keine Drahtschere.,Keine Drahtschere.,No wire cutters.,,,,
+Benutze Drahtschneider,Benutze Drahtschneider,Use wire cutters,,,,
+Tür,Tür,Door,,,,
+Schranke,Schranke,Barrier,,,,
+Aufschließen,Aufschließen,Unlock,,,,
+Schließen,Schließen,Close,,,,
+Öffnen,Öffnen,Open,,,,
+Knackt Schloss,Knackt Schloss,Picking lock,,,,
+Schloss geknackt.,Schloss geknackt.,Lock picked.,,,,
+%s ist verschlossen.,%s ist verschlossen.,%s is locked.,,,,
+Leiter,Leiter,Ladder,,,,
+Schalter,Schalter,Switch,,,,
+Benutzen,Benutzen,Use,,,,
+Funkspruch abgesetzt.,Funkspruch abgesetzt.,Radio message sent.,,,,
+Sprengplatz,Sprengplatz,Demolition point,,,,
+%s: Ladung angebracht%s.,%s: Ladung angebracht%s.,%s: Charge planted%s.,,,,
+Sprengstoff anbringen,Sprengstoff anbringen,Plant explosives,,,,
+Ausrüstung entnommen.,Ausrüstung entnommen.,Equipment taken.,,,,
+Munition entnommen (%d Schuss)%s.,Munition entnommen (%d Schuss)%s.,Ammunition taken (%d rounds)%s.,,,,
+Ziel,Ziel,Target,,,,
+Kiste,Kiste,Crate,,,,
+Munition nehmen,Munition nehmen,Take ammunition,,,,
+Dokumente platzieren,Dokumente platzieren,Plant documents,,,,
+Foto machen,Foto machen,Take photo,,,,
+Erledigt: %s,Erledigt: %s,Done: %s,,,,
+Gegenstand,Gegenstand,Item,,,,
+Aufheben,Aufheben,Pick up,,,,
+ (du), (du), (you),,,,
+Ausrüstung,Ausrüstung,Equipment,,,,
+Sitzplatz,Sitzplatz,Seat,,,,
+Hier kann man nicht klettern.,Hier kann man nicht klettern.,You cannot climb here.,,,,
+Keine Granate.,Keine Granate.,No grenade.,,,,
+Feuermodus: %s,Feuermodus: %s,Fire mode: %s,,,,
+Ausgestiegen.,Ausgestiegen.,Got out.,,,,
+Befehl: Dorthin bewegen (%d m),Befehl: Dorthin bewegen (%d m),Order: Move there (%d m),,,,
+"Befehl: %s, Granate dorthin (%d m)","Befehl: %s, Granate dorthin (%d m)","Order: %s, grenade there (%d m)",,,,
+Niemand im Trupp hat noch Granaten.,Niemand im Trupp hat noch Granaten.,Nobody in the squad has any grenades left.,,,,
+Befehl: Mir folgen,Befehl: Mir folgen,Order: Follow me,,,,
+Befehl: %s,Befehl: %s,Order: %s,,,,
+Feuer frei,Feuer frei,Fire at will,,,,
+Feuer halten,Feuer halten,Hold fire,,,,
+Befehl: Haltung %s,Befehl: Haltung %s,Order: Stance %s,,,,
+Stehen,Stehen,Standing,,,,
+Hocken,Hocken,Crouching,,,,
+Liegen,Liegen,Prone,,,,
+Formation: %s,Formation: %s,Formation: %s,,,,
+Gangart: %s,Gangart: %s,Gait: %s,,,,
+Übernommen: %s,Übernommen: %s,Now controlling: %s,,,,
+markiert,markiert,selected,,,,
+nicht mehr markiert,nicht mehr markiert,no longer selected,,,,
+Nicht vorhanden.,Nicht vorhanden.,Not available.,,,,
+Krad mit Beiwagen,Krad mit Beiwagen,Motorcycle with sidecar,,,,
+Kübelwagen-Standard,Kübelwagen-Standard,Kübelwagen standard,,,,
+Straße,Straße,Road,,,,
+Schnee/Wasser,Schnee/Wasser,Snow/water,,,,
+Sand/Schlamm,Sand/Schlamm,Sand/mud,,,,
+Gras,Gras,Grass,,,,
+Schotter/Boden,Schotter/Boden,Gravel/earth,,,,
+Rücksitz %d,Rücksitz %d,Back seat %d,,,,
+Fahrer,Fahrer,Driver,,,,
+Beifahrer,Beifahrer,Front passenger,,,,
+Mitfahrer,Mitfahrer,Passenger,,,,
+%s fährt den %s.,%s fährt den %s.,%s is driving the %s.,,,,
+Einsteigen (Fahrer),Einsteigen (Fahrer),Get in (driver),,,,
+Sprengladung anbringen (%s),Sprengladung anbringen (%s),Plant charge (%s),,,,
+Sprengladung scharf: %d Sekunden! In Deckung!,Sprengladung scharf: %d Sekunden! In Deckung!,Charge armed: %d seconds! Take cover!,,,,
+Tür schließen,Tür schließen,Close door,,,,
+Tür öffnen,Tür öffnen,Open door,,,,
+%d Schuss Munition aufgenommen.,%d Schuss Munition aufgenommen.,Picked up %d rounds.,,,,
+Munition ist voll.,Munition ist voll.,Ammunition is full.,,,,
+Munition aufnehmen,Munition aufnehmen,Pick up ammunition,,,,
+Durchsuchen,Durchsuchen,Search,,,,
+Suchscheinwerfer ausgeschaltet.,Suchscheinwerfer ausgeschaltet.,Searchlight knocked out.,,,,
+ZUM MISSIONSAUSWAHL-MENÜ,ZUM MISSIONSAUSWAHL-MENÜ,TO MISSION SELECTION,,,,
+ZURÜCK ZUM HAUPTMENÜ,ZURÜCK ZUM HAUPTMENÜ,BACK TO MAIN MENU,,,,
+Befördert zum,Befördert zum,Promoted to,,,,
+Wollen Sie das Spiel speichern?,Wollen Sie das Spiel speichern?,Do you want to save the game?,,,,
+ABSCHLUSSBESPRECHUNG,ABSCHLUSSBESPRECHUNG,DEBRIEFING,,,,
+ERNEUT VERSUCHEN,ERNEUT VERSUCHEN,TRY AGAIN,,,,
+SPEICHERN UND FORTSETZEN,SPEICHERN UND FORTSETZEN,SAVE AND CONTINUE,,,,
+TAGEBUCH ANZEIGEN,TAGEBUCH ANZEIGEN,SHOW DIARY,,,,
+Team Status:,Team Status:,Team status:,,,,
+Fallen,Fallen,Fallen,,,,
+Gefallen,Gefallen,Killed in action,,,,
+Keine neue Information,Keine neue Information,No new information,,,,
+TAGEBUCH,TAGEBUCH,DIARY,,,,
+VORHERGEHENDE SEITE,VORHERGEHENDE SEITE,PREVIOUS PAGE,,,,
+   (Linksklick: wählen),   (Linksklick: wählen),   (left click: choose),,,,
+NACHLADEN…,NACHLADEN…,RELOADING…,,,,
+  ·  Verband: %d,  ·  Verband: %d,  ·  Bandages: %d,,,,
+Verband wird angelegt … %.1f s,Verband wird angelegt … %.1f s,Applying bandage … %.1f s,,,,
+[%s] Aussteigen,[%s] Aussteigen,[%s] Get out,,,,
+AUFTRAG ERFÜLLT,AUFTRAG ERFÜLLT,MISSION ACCOMPLISHED,,,,
+AUFTRAG GESCHEITERT,AUFTRAG GESCHEITERT,MISSION FAILED,,,,
+Gesundheit,Gesundheit,Health,,,,
+Ausdauer,Ausdauer,Stamina,,,,
+Entdeckung,Entdeckung,Detection,,,,
+ENTDECKT,ENTDECKT,DETECTED,,,,
+Luft angehalten,Luft angehalten,Holding breath,,,,
+Atemnot,Atemnot,Out of breath,,,,
+Atem,Atem,Breath,,,,
+[Shift] Luft anhalten,[Shift] Luft anhalten,[Shift] Hold breath,,,,
+Anzahl der Kugeln im Magazin,Anzahl der Kugeln im Magazin,Rounds per magazine,,,,
+"KILL-CAM
+%s   –   %s
+%.0f m   –   %d LP
+(Feuer/Leertaste: überspringen)","KILL-CAM
+%s   –   %s
+%.0f m   –   %d LP
+(Feuer/Leertaste: überspringen)","KILL-CAM
+%s   –   %s
+%.0f m   –   %d HP
+(Fire/Space: skip)",,,,
+Mehrspieler-Spielmenü,Mehrspieler-Spielmenü,Multiplayer game menu,,,,
+Achsenmächte,Achsenmächte,Axis powers,,,,
+KARTE,KARTE,MAP,,,,
+HAUPTMENÜ,HAUPTMENÜ,MAIN MENU,,,,
+PROFIL ÄNDERN,PROFIL ÄNDERN,CHANGE PROFILE,,,,
+EINZELGÄNGER,EINZELGÄNGER,LONE WOLF,,,,
+Datum und Zeit aktuell:,Datum und Zeit aktuell:,Current date and time:,,,,
+Datum und Zeit des letzten gespeicherten Spielstandes:,Datum und Zeit des letzten gespeicherten Spielstandes:,Date and time of the last saved game:,,,,
+Noch nicht umgesetzt,Noch nicht umgesetzt,Not implemented yet,,,,
+Übung: ,Übung: ,Training:,,,,
+Der gesamte Kader ist gefallen. Kampagne beendet.,Der gesamte Kader ist gefallen. Kampagne beendet.,The whole roster has fallen. Campaign over.,,,,
+NEUE KAMPAGNE,NEUE KAMPAGNE,NEW CAMPAIGN,,,,
+SPIELEN,SPIELEN,PLAY,,,,
+"
+
+Noch nicht konvertiert (tools\convert_movies.ps1, benötigt ffmpeg).","
+
+Noch nicht konvertiert (tools\convert_movies.ps1, benötigt ffmpeg).","
+
+Not converted yet (tools\convert_movies.ps1, needs ffmpeg).",,,,
+Name ungültig oder schon vergeben.,Name ungültig oder schon vergeben.,Name is invalid or already taken.,,,,
+Abgeschlossene Einsätze: %d,Abgeschlossene Einsätze: %d,Completed missions: %d,,,,
+Übernommen aus: ,Übernommen aus: ,Imported from:,,,,
+Original-Spielstand: ,Original-Spielstand: ,Original saved game:,,,,
+neu erstellt mit Claude Opus,neu erstellt mit Claude Opus,rebuilt with Claude Opus,,,,
+Inoffizieller Fan-Nachbau mit der Godot Engine %d.%d.%d,Inoffizieller Fan-Nachbau mit der Godot Engine %d.%d.%d,Unofficial fan remake made with Godot Engine %d.%d.%d,,,,
+"Nicht verbunden mit den Entwicklern, dem Publisher oder den Rechteinhabern des Originalspiels.","Nicht verbunden mit den Entwicklern, dem Publisher oder den Rechteinhabern des Originalspiels.","Not affiliated with the developers, publisher or rights holders of the original game.",,,,
+"Originaltexte, -grafiken, -klänge und -musik werden nur aus einer vorhandenen Originalinstallation geladen.","Originaltexte, -grafiken, -klänge und -musik werden nur aus einer vorhandenen Originalinstallation geladen.","Original texts, graphics, sounds and music are loaded only from an existing installation of the original.",,,,
+"Wassershader angelehnt an „Water shader 3D (Godot 4.3)“ von Lesus (godotshaders.com), CC0 1.0","Wassershader angelehnt an „Water shader 3D (Godot 4.3)“ von Lesus (godotshaders.com), CC0 1.0","Water shader based on “Water shader 3D (Godot 4.3)” by Lesus (godotshaders.com), CC0 1.0",,,,
+"Bäume der Testkarte Bavaria erzeugt mit EZ-Tree (github.com/dgreenheck/ez-tree), MIT, Copyright (c) 2024 Daniel Greenheck","Bäume der Testkarte Bavaria erzeugt mit EZ-Tree (github.com/dgreenheck/ez-tree), MIT, Copyright (c) 2024 Daniel Greenheck","Trees on the Bavaria test map generated with EZ-Tree (github.com/dgreenheck/ez-tree), MIT, Copyright (c) 2024 Daniel Greenheck",,,,
+"Dank an RellHaiser für das Projekt HD2_SabreSquadron (github.com/RellHaiser/HD2_SabreSquadron),","Dank an RellHaiser für das Projekt HD2_SabreSquadron (github.com/RellHaiser/HD2_SabreSquadron),","Thanks to RellHaiser for the HD2_SabreSquadron project (github.com/RellHaiser/HD2_SabreSquadron),",,,,
+einen C++-Nachbau des Spiel-Clients von Hidden & Dangerous 2: Sabre Squadron.,einen C++-Nachbau des Spiel-Clients von Hidden & Dangerous 2: Sabre Squadron.,a C++ reimplementation of the game client of Hidden & Dangerous 2: Sabre Squadron.,,,,
+"Seine Dokumentation und Adressangaben haben uns geholfen, Abläufe im Original zu finden;","Seine Dokumentation und Adressangaben haben uns geholfen, Abläufe im Original zu finden;",Its documentation and addresses helped us find how the original behaves;,,,,
+"die übernommenen Erkenntnisse wurden, soweit möglich, gegen das Original geprüft und eigenständig umgesetzt.","die übernommenen Erkenntnisse wurden, soweit möglich, gegen das Original geprüft und eigenständig umgesetzt.",what we learned was checked against the original where possible and implemented independently.,,,,
+Es wurde kein Code übernommen.,Es wurde kein Code übernommen.,No code was copied.,,,,
+EINSATZBESPRECHUNG — %s,EINSATZBESPRECHUNG — %s,MISSION BRIEFING — %s,,,,
+Zurück,Zurück,Back,,,,
+Team und Ausrüstung,Team und Ausrüstung,Team and equipment,,,,
+Einsatz beginnen,Einsatz beginnen,Start mission,,,,
+TEAM WIEDER AUFFÜLLEN,TEAM WIEDER AUFFÜLLEN,REFILL TEAM,,,,
+AUSWAHL DER TEAM-MITGLIEDER,AUSWAHL DER TEAM-MITGLIEDER,TEAM SELECTION,,,,
+Das Team bleibt für diesen Einsatz zusammen.,Das Team bleibt für diesen Einsatz zusammen.,The team stays together for this mission.,,,,
+AUSRÜSTUNG,AUSRÜSTUNG,EQUIPMENT,,,,
+Gefallen: ,Gefallen: ,Killed:,,,,
+ — Ersatz aus der Reserve rückt nach., — Ersatz aus der Reserve rückt nach., — replacements move up from the reserve.,,,,
+"%s  (%s, %d Schuss)","%s  (%s, %d Schuss)","%s  (%s, %d rounds)",,,,
+Granaten,Granaten,Grenades,,,,
+"Bewegen %s%s%s%s · Sprinten %s · Schleichen = Hocken %s / Liegen %s · Springen/Klettern %s · Lehnen %s/%s
+","Bewegen %s%s%s%s · Sprinten %s · Schleichen = Hocken %s / Liegen %s · Springen/Klettern %s · Lehnen %s/%s
+","Move %s%s%s%s · Sprint %s · Sneak = crouch %s / prone %s · Jump/climb %s · Lean %s/%s
+",,,,
+"Feuern %s · Zielen %s · Nachladen %s · Waffen 1–3 · Benutzen %s · Kamera %s
+","Feuern %s · Zielen %s · Nachladen %s · Waffen 1–3 · Benutzen %s · Kamera %s
+","Fire %s · Aim %s · Reload %s · Weapons 1–3 · Use %s · Camera %s
+",,,,
+"Soldat wählen F1–F4 · Befehle: Bewegen %s · Folgen %s · Halten %s · Feuer frei/halten %s · Formation %s · Haltung %s
+","Soldat wählen F1–F4 · Befehle: Bewegen %s · Folgen %s · Halten %s · Feuer frei/halten %s · Formation %s · Haltung %s
+","Choose soldier F1–F4 · Orders: move %s · follow %s · hold %s · fire at will/hold %s · formation %s · stance %s
+",,,,
+Taktische Karte %s · Ziele %s · Schnellspeichern %s · Schnellladen %s,Taktische Karte %s · Ziele %s · Schnellspeichern %s · Schnellladen %s,Tactical map %s · Objectives %s · Quicksave %s · Quickload %s,,,,
+OPTIONEN,OPTIONEN,OPTIONS,,,,
+Übernehmen und schließen,Übernehmen und schließen,Apply and close,,,,
+Auflösung,Auflösung,Resolution,,,,
+Vollbild,Vollbild,Fullscreen,,,,
+Grafikqualität,Grafikqualität,Graphics quality,,,,
+Renderauflösung (FSR),Renderauflösung (FSR),Render resolution (FSR),,,,
+Sichtfeld (FOV),Sichtfeld (FOV),Field of view (FOV),,,,
+Lautstärke,Lautstärke,Volume,,,,
+Mausempfindlichkeit,Mausempfindlichkeit,Mouse sensitivity,,,,
+Maus invertieren,Maus invertieren,Invert mouse,,,,
+Tastenbelegung,Tastenbelegung,Key bindings,,,,
+Standardbelegung,Standardbelegung,Default bindings,,,,
+Taste drücken…,Taste drücken…,Press a key…,,,,
+GRAFIKSTUFE: ,GRAFIKSTUFE: ,GRAPHICS LEVEL:,,,,
+SPAWN-ZONE FESTLEGEN,SPAWN-ZONE FESTLEGEN,SET SPAWN ZONE,,,,
+FORTSETZEN,FORTSETZEN,CONTINUE,,,,
+LADEN,LADEN,LOAD,,,,
+SPIELER-SETUP,SPIELER-SETUP,PLAYER SETUP,,,,
+MISSION NEU STARTEN,MISSION NEU STARTEN,RESTART MISSION,,,,
+KEIN GESPEICHERTER SPIELSTAND,KEIN GESPEICHERTER SPIELSTAND,NO SAVED GAME,,,,
+Gegenstand steht nicht in der Liste der verfügbaren Gegenstände.,Gegenstand steht nicht in der Liste der verfügbaren Gegenstände.,The item is not in the list of available items.,,,,
+Soldaten-Ausrüstung:,Soldaten-Ausrüstung:,Soldier equipment:,,,,
+Soldaten-Optionen:,Soldaten-Optionen:,Soldier options:,,,,
+Militärische Kräfte,Militärische Kräfte,Military forces,,,,
+"Ein Soldat ist überladen, bitte Gegenstand ablegen.","Ein Soldat ist überladen, bitte Gegenstand ablegen.","A soldier is overloaded, please drop an item.",,,,
+UMBENENNEN,UMBENENNEN,RENAME,,,,
+AKZEPTIEREN,AKZEPTIEREN,ACCEPT,,,,
+SOLDATEN-STATUS ANZEIGEN,SOLDATEN-STATUS ANZEIGEN,SHOW SOLDIER STATUS,,,,
+PUNKTESTAND,PUNKTESTAND,SCORES,,,,
+Gewicht,Gewicht,Weight,,,,
+Schussgeschwindigkeit,Schussgeschwindigkeit,Rate of fire,,,,
+Lager : %d,Lager : %d,Stock : %d,,,,
+SOLDATEN-INFO,SOLDATEN-INFO,SOLDIER INFO,,,,
+AUTOMATISCHE AUSWAHL,AUTOMATISCHE AUSWAHL,AUTO SELECT,,,,
+INVENTAR-AUSWAHL,INVENTAR-AUSWAHL,INVENTORY SELECTION,,,,
+EMPFOHLENE AUSWAHL,EMPFOHLENE AUSWAHL,RECOMMENDED SELECTION,,,,
+LEICHTE WAFFEN,LEICHTE WAFFEN,LIGHT WEAPONS,,,,
+KEINE,KEINE,NONE,,,,
+Vorlage %d gespeichert (user_presets_orig.def).,Vorlage %d gespeichert (user_presets_orig.def).,Preset %d saved (user_presets_orig.def).,,,,
+Benötigte Gegenstände für die Mission:,Benötigte Gegenstände für die Mission:,Items required for the mission:,,,,
+%s → %s: nicht möglich.,%s → %s: nicht möglich.,%s → %s: not possible.,,,,
+Zu schwer für %s.,Zu schwer für %s.,Too heavy for %s.,,,,
+%s: Inhalt passt nicht.,%s: Inhalt passt nicht.,%s: Contents do not fit.,,,,
+Kein Platz bzw. zu schwer (Taschen + Rucksack).,Kein Platz bzw. zu schwer (Taschen + Rucksack).,No room or too heavy (pockets + backpack).,,,,
+%s ist überladen.,%s ist überladen.,%s is overloaded.,,,,
+Kein Team.,Kein Team.,No team.,,,,
+Einige Ihrer Soldaten sind unbewaffnet. Wirklich weiter machen?,Einige Ihrer Soldaten sind unbewaffnet. Wirklich weiter machen?,Some of your soldiers are unarmed. Really continue?,,,,
+AKTIVEN SOLDAT AUSWÄHLEN,AKTIVEN SOLDAT AUSWÄHLEN,CHOOSE ACTIVE SOLDIER,,,,
+ANNULLIEREN,ANNULLIEREN,CANCEL,,,,
+Zielfernrohr,Zielfernrohr,Telescopic sight,,,,
+Taschen,Taschen,Pockets,,,,
+Rucksack,Rucksack,Backpack,,,,
+ALLE LÖSCHEN,ALLE LÖSCHEN,DELETE ALL,,,,
+Löschen,Löschen,Delete,,,,
+NEU SAMMELN,NEU SAMMELN,REGROUP,,,,
+TAKTISCHE KARTE · LMT Soldat wählen / Wegpunkt setzen (mehrere je Soldat) · Shift mehrere · RMT Auswahl aufheben,TAKTISCHE KARTE · LMT Soldat wählen / Wegpunkt setzen (mehrere je Soldat) · Shift mehrere · RMT Auswahl aufheben,TACTICAL MAP · LMB choose soldier / set waypoint (several per soldier) · Shift multiple · RMB clear selection,,,,
+ · Rad Kamera 1×–16× · WASD verschieben · %s folgen · %s halten · M schließen, · Rad Kamera 1×–16× · WASD verschieben · %s folgen · %s halten · M schließen, · Wheel camera 1×–16× · WASD pan · %s follow · %s hold · M close,,,,
+%s wird direkt gesteuert.,%s wird direkt gesteuert.,%s is under your direct control.,,,,
+"Plan: %d Soldat(en), Wegpunkt gesetzt","Plan: %d Soldat(en), Wegpunkt gesetzt","Plan: %d soldier(s), waypoint set",,,,
+Kamera %s · %d m Bildhöhe%s,Kamera %s · %d m Bildhöhe%s,Camera %s · %d m view height%s,,,,
+ZUTRITT VERBOTEN,ZUTRITT VERBOTEN,NO ENTRY,,,,
+ZAHLENSCHLOSS,ZAHLENSCHLOSS,COMBINATION LOCK,,,,
+SCHLIESSEN,SCHLIESSEN,CLOSE,,,,
+OFFEN,OFFEN,OPEN,,,,
+FALSCH,FALSCH,WRONG,,,,
+LICHT,LICHT,LIGHT,,,,
+STROM,STROM,POWER,,,,
+TURM,TURM,TOWER,,,,
+Turmschalter,Turmschalter,Tower switch,,,,
+Sicherungskasten,Sicherungskasten,Fuse box,,,,
+Sicherung durchgebrannt – Suchturm ohne Strom,Sicherung durchgebrannt – Suchturm ohne Strom,Fuse blown – the searchlight tower has no power,,,,
+Suchturm hat wieder Strom,Suchturm hat wieder Strom,The searchlight tower has power again,,,,
+Hinaufklettern,Hinaufklettern,Climb up,,,,
+Hinunterklettern,Hinunterklettern,Climb down,,,,
+Bewegen,Bewegen,Move,,,,
+Deckung,Deckung,Cover,,,,
+Kolonne,Kolonne,Column,,,,
+Linie,Linie,Line,,,,
+Pfeil,Pfeil,Wedge,,,,
+Block 2×3,Block 2×3,Block 2×3,,,,
+Schleichen,Schleichen,Sneak,,,,
+Gehen,Gehen,Walk,,,,
+Laufschritt,Laufschritt,Jog,,,,
+%s versorgt %s (+%d).,%s versorgt %s (+%d).,%s treats %s (+%d).,,,,
+Luftangriff,Luftangriff,Air strike,,,,
+Artillerieschlag,Artillerieschlag,Artillery strike,,,,
+%s in %%d s,%s in %%d s,%s in %%d s,,,,
+Pkw,Pkw,Car,,,,
+Lkw,Lkw,Truck,,,,
+Halbkette,Halbkette,Half-track,,,,
+Kettenfahrzeug,Kettenfahrzeug,Tracked vehicle,,,,
+%s · %s (%s) · %d km/h · Zustand %d %%,%s · %s (%s) · %d km/h · Zustand %d %%,%s · %s (%s) · %d km/h · Condition %d %%,,,,

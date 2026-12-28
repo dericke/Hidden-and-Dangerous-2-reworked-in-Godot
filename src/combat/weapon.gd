@@ -45,9 +45,9 @@ func toggle_fire_mode() -> bool:
 
 func fire_mode_text() -> String:
 	match data.action:
-		WeaponData.Action.BOLT: return "Repetierer"
-		WeaponData.Action.THROWN: return "Wurf"
-	return "Dauerfeuer" if fires_automatic() else "Einzelfeuer"
+		WeaponData.Action.BOLT: return tr("Repetierer")
+		WeaponData.Action.THROWN: return tr("Wurf")
+	return tr("Dauerfeuer") if fires_automatic() else tr("Einzelfeuer")
 
 
 func tick(delta: float) -> void:

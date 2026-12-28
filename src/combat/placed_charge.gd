@@ -241,7 +241,7 @@ func defuse(by: Soldier) -> void:
 	if Net.is_online and multiplayer.is_server():
 		Net.charge_defused(global_position)
 	if is_instance_valid(by) and by.alive:
-		Events.say("%s: %s entschärft." % [by.soldier_name, "Mine" if kind == "mine" else "Sprengladung"], 2.5)
+		Events.say(tr("%s: %s entschärft.") % [by.soldier_name, tr("Mine") if kind == "mine" else tr("Sprengladung")], 2.5)
 	OrigAudio.play_group(OrigAudio.CAT_MISC, OrigAudio.MISC_BOMB, global_position, self)
 	queue_free()
 
@@ -268,7 +268,7 @@ class DefuseSpot extends Interactable:
 
 	func _ready() -> void:
 		super._ready()
-		prompt = "%s: %s" % ["Mine" if charge.kind == "mine" else "Sprengladung", OrigInteractive.text(OrigInteractive.TXT_DEFUSE, "Entschärfen")]
+		prompt = "%s: %s" % [tr("Mine") if charge.kind == "mine" else tr("Sprengladung"), OrigInteractive.text(OrigInteractive.TXT_DEFUSE, "Entschärfen")]
 
 	func busy() -> bool:
 		return _left > 0.0
@@ -298,7 +298,7 @@ class DefuseSpot extends Interactable:
 		if is_instance_valid(worker):
 			worker.work_left = 0.0
 			if worker.is_player_controlled:
-				Events.say("Entschärfen abgebrochen (%s)." % reason, 1.5)
+				Events.say(tr("Entschärfen abgebrochen (%s).") % reason, 1.5)
 		_left = 0.0
 		worker = null
 

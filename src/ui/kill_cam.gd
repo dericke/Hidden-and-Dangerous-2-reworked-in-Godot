@@ -95,7 +95,7 @@ func info_text() -> String:
 		var wd: WeaponData = WeaponDB.get_weapon(StringName(cause))
 		if wd:
 			wname = wd.display_name
-	return "KILL-CAM\n%s   –   %s\n%.0f m   –   %d LP\n(Feuer/Leertaste: überspringen)" % [String(k.soldier_name), wname,
+	return tr("KILL-CAM\n%s   –   %s\n%.0f m   –   %d LP\n(Feuer/Leertaste: überspringen)") % [String(k.soldier_name), wname,
 		k.global_position.distance_to(_corpse), int(ceil(maxf(k.health, 0.0)))]
 
 

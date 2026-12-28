@@ -89,14 +89,14 @@ static func new_states() -> Dictionary:
 static func display_name(idx: int) -> String:
 	var s := store(idx)
 	if s.is_empty():
-		return "Soldat %d" % idx
+		return String(TranslationServer.translate("Soldat %d")) % idx
 	var nick := String(s["nickname"]) if s.get("nickname") != null else ""
 	return "%s %s" % [s.get("first_name", ""), s.get("last_name", "")] + (" „%s“" % nick if nick != "" else "")
 
 
 static func short_name(idx: int, rank: int) -> String:
 	var s := store(idx)
-	return "%s %s" % [rank_name(rank, true), s.get("last_name", "Soldat %d" % idx)]
+	return "%s %s" % [rank_name(rank, true), s.get("last_name", String(TranslationServer.translate("Soldat %d")) % idx)]
 
 
 static func rank_name(rank: int, abbr := false) -> String:

@@ -73,7 +73,7 @@ class AmmoCrate extends Interactable:
 				total += w.add_ammo(w.data.magazine_size * 2)
 		if total > 0:
 			charges -= 1
-			Events.say("%d Schuss Munition aufgenommen." % total, 2.0)
+			Events.say(tr("%d Schuss Munition aufgenommen.") % total, 2.0)
 		else:
 			Events.say("Munition ist voll.", 1.5)
 		super.interact(s)
@@ -115,7 +115,7 @@ class Loot extends Interactable:
 				var inv: Array = s.get_meta("orig_items", [])
 				inv.append(int(corpse.get_meta("orig_uniform")))
 				s.set_meta("orig_items", inv)
-			Events.say("%s trägt jetzt eine feindliche Uniform. Nicht schießen, Abstand halten!" % s.soldier_name, 4.0)
+			Events.say(tr("%s trägt jetzt eine feindliche Uniform. Nicht schießen, Abstand halten!") % s.soldier_name, 4.0)
 			prompt = "Durchsuchen"
 			super.interact(s)
 			return
@@ -149,9 +149,9 @@ class Loot extends Interactable:
 			corpse.medkits = 0
 		var parts: Array[String] = []
 		if total > 0:
-			parts.append("%d Schuss" % total)
+			parts.append(tr("%d Schuss") % total)
 		if kits > 0:
 			parts.append("%d Verbandskasten" % kits)
 		parts.append_array(taken)
-		Events.say("Durchsucht: %s" % (", ".join(parts) if not parts.is_empty() else "nichts Brauchbares"), 2.5)
+		Events.say(tr("Durchsucht: %s") % (", ".join(parts) if not parts.is_empty() else tr("nichts Brauchbares")), 2.5)
 		super.interact(s)

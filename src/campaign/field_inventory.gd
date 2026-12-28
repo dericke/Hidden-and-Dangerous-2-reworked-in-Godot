@@ -576,11 +576,11 @@ static func move(src: Node, from: String, id: int, dst: Node, to: String) -> Str
 	if from == "uniform" and not same and src is Soldier:
 		var ss := src as Soldier
 		if not ss.alive:
-			return OrigInteractive.text(7044, "Uniform benutzen") + ": nur von Gefangenen"
+			return OrigInteractive.text(7044, "Uniform benutzen") + String(TranslationServer.translate(": nur von Gefangenen"))
 		var br := ss.get_node_or_null("EnemyBrain")
 		if br and bool(br.get("captured")) and dst is Soldier and to == "uniform":
 			return _take_uniform(ss, br, dst as Soldier, id)
-		return OrigInteractive.text(7044, "Uniform benutzen") + ": nur auf den eigenen Uniformplatz"
+		return OrigInteractive.text(7044, "Uniform benutzen") + String(TranslationServer.translate(": nur auf den eigenen Uniformplatz"))
 	var n: int = 1 if to in SLOTS else have
 	if from in SLOTS:
 		a[from] = -1
@@ -599,7 +599,7 @@ static func move(src: Node, from: String, id: int, dst: Node, to: String) -> Str
 	# Rucksack ablegen/tauschen (B-014, Original 0x6A3080): nur, wenn der Inhalt danach in Taschen bzw. den neuen
 	# Rucksack passt – ohne Rucksack gibt es keinen Rucksackraum
 	if from == "back" and src is Soldier and (src as Soldier).alive and not fits(src, a):
-		return "%s: Inhalt passt nicht in die Taschen" % SAS.item_label(id)
+		return String(TranslationServer.translate("%s: Inhalt passt nicht in die Taschen")) % SAS.item_label(id)
 	# Raum (Taschen + Rucksack) und Gewicht (≤ Kraft): nur prüfen, wenn die Aktion die Last erhöht
 	var before := view(dst)
 	if not fits(dst, b) and (SAS.inv_space(b) > SAS.inv_space(before) + 0.001 or to == "back"):
@@ -622,7 +622,7 @@ static func move(src: Node, from: String, id: int, dst: Node, to: String) -> Str
 
 static func _take_uniform(prisoner: Soldier, br: Node, to: Soldier, id: int) -> String:
 	if not br.has_method("give_uniform") or not bool(br.call("give_uniform", to)):
-		return OrigInteractive.text(7044, "Uniform benutzen") + ": nicht möglich"
+		return OrigInteractive.text(7044, "Uniform benutzen") + String(TranslationServer.translate(": nicht möglich"))
 	var inv := view(to)
 	if not prisoner.has_meta("orig_uniform"):
 		var items: Array = to.get_meta("orig_items", [])
@@ -654,7 +654,7 @@ static func drop(src: Node, from: String, id: int) -> String:
 	if n <= 0:
 		return "Gegenstand nicht vorhanden"
 	if from == "uniform" and src is Soldier and (not (src as Soldier).alive or src.has_meta("captured")):
-		return OrigInteractive.text(7044, "Uniform benutzen") + ": nur von Gefangenen"
+		return OrigInteractive.text(7044, "Uniform benutzen") + String(TranslationServer.translate(": nur von Gefangenen"))
 	if from in SLOTS:
 		a[from] = -1
 		n = 1
@@ -662,7 +662,7 @@ static func drop(src: Node, from: String, id: int) -> String:
 		SAS.remove_item(a, id, n)
 	# Rucksack wegwerfen nur, wenn der Inhalt in die Taschen passt (B-014, wie move)
 	if from == "back" and src is Soldier and (src as Soldier).alive and not fits(src, a):
-		return "%s: Inhalt passt nicht in die Taschen" % SAS.item_label(id)
+		return String(TranslationServer.translate("%s: Inhalt passt nicht in die Taschen")) % SAS.item_label(id)
 	var pool := weapon_pool(src)
 	var src3 := src as Node3D
 	var pile: Pile = pile_near(src3.global_position) if src3 else null

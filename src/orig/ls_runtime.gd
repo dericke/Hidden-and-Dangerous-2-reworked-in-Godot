@@ -3063,5 +3063,5 @@ func load_state(d: Dictionary) -> Array:
 		if mission.controller:
 			mission.controller.input_enabled = false
 		end_cutscene.call_deferred()
-		notes.append("Zwischensequenz %d beim Laden übersprungen" % cutscene_id)
+		notes.append(tr("Zwischensequenz %d beim Laden übersprungen") % cutscene_id)
 	return notes

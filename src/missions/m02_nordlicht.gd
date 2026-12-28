@@ -297,7 +297,7 @@ func _on_tick(_delta: float) -> void:
 			complete_objective(&"extract")
 			if objective(&"stealth").state == Objective.State.ACTIVE:
 				complete_objective(&"stealth")
-			finish(true, "Lager zerstört, Brekke in Sicherheit. %d von %d Männern zurück." % [alive.size(), squad.members.size()])
+			finish(true, tr("Lager zerstört, Brekke in Sicherheit. %d von %d Männern zurück.") % [alive.size(), squad.members.size()])
 
 
 func _serialize_extra() -> Dictionary:

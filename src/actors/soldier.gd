@@ -293,7 +293,7 @@ func apply_bandage(target: Soldier) -> float:
 	train("heals")
 	if medkits <= 0 and tool == "medkit":
 		tool = ""                       # letzter Verband verbraucht: zurück zur Waffe
-	Events.say("%s versorgt %s (+%d)." % [soldier_name, "sich selbst" if target == self else target.soldier_name, int(amount)], 2.5)
+	Events.say(tr("%s versorgt %s (+%d).") % [soldier_name, tr("sich selbst") if target == self else target.soldier_name, int(amount)], 2.5)
 	return amount
 
 
@@ -1507,7 +1507,7 @@ func use_tool() -> void:
 			elif aimed != null and aimed.health < aimed.max_health - 1.0:
 				start_heal([aimed])
 			elif aimed != null and health >= max_health - 1.0:
-				Events.say("%s ist unverletzt." % aimed.soldier_name, 1.5)
+				Events.say(tr("%s ist unverletzt.") % aimed.soldier_name, 1.5)
 			elif not start_heal(get_tree().get_nodes_in_group("team_%d" % team)):
 				Events.say("Niemand in Reichweite ist verwundet.", 1.5)
 		"binoculars":
@@ -1559,7 +1559,7 @@ func _place_charge(kind: String) -> void:
 	if work_left <= 0.0 and String(Game.cli.get("gap_placebar", "1")) != "0":
 		work_total = 1.6
 		work_left = 1.6
-		work_label = OrigInteractive.text(7072, "Bringt Sprengstoff an") if kind == "explosive" else SAS.item_label(70) if SAS.available() else "Mine"
+		work_label = OrigInteractive.text(7072, tr("Bringt Sprengstoff an")) if kind == "explosive" else SAS.item_label(70) if SAS.available() else tr("Mine")
 		var lbl := work_label
 		# nur diese Ablegeanzeige herunterzählen – eine danach begonnene Arbeit (Entschärfen) nicht überschreiben
 		create_tween().tween_method(func(v: float) -> void:
@@ -1581,11 +1581,11 @@ func _place_charge(kind: String) -> void:
 	if kind == "explosive":
 		explosives -= 1
 		_consume_orig([68, 67])
-		Events.say("%s: Sprengladung gelegt – 10 s!" % soldier_name, 2.5)
+		Events.say(tr("%s: Sprengladung gelegt – 10 s!") % soldier_name, 2.5)
 	else:
 		mines -= 1
 		_consume_orig([70, 71])
-		Events.say("%s: Mine gelegt." % soldier_name, 2.0)
+		Events.say(tr("%s: Mine gelegt.") % soldier_name, 2.0)
 	action_started.emit("tool_use", 0.8)    # 1. Person: Ablegen (FPV „shot“, z. B. FPVAntimanShot)
 	if model:
 		model.play_body("manip_kl", 1.0, true, "use")   # 3. Person: kniend ablegen (anim.sav „!manipulm“)

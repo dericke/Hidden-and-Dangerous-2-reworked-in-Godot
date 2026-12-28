@@ -651,7 +651,7 @@ func _mission_list(kind: String) -> void:
 		var done: bool = Game.campaign.get("completed", []).has(id)
 		var title: String = Game.MISSIONS[id]["title"]
 		if Game.PRACTICE_MISSIONS.has(id):
-			title = "Übung: " + title
+			title = tr("Übung: ") + tr(title)
 		var label := "%d. %s%s" % [n, title, "  ✓" if done else ""] if unlocked else "%d. — gesperrt —" % n
 		var b := Button.new()
 		b.text = label
@@ -994,7 +994,7 @@ func _page_display() -> void:
 	_yesno(y, "BEI INAKTIVEM FENSTER PAUSIEREN", Settings.pause_unfocused, func(v: bool): Settings.pause_unfocused = v)
 	y += 35
 	# B-013: Grafikstufe Niedrig … 4K Ultra (ersetzt den früheren Schalter „Zusatzeffekte“)
-	_cycle(Rect2(67, y, 412, 32), "GRAFIKSTUFE: " + String(_pick(Settings.QUALITY_NAMES, Settings.quality)).to_upper(), func():
+	_cycle(Rect2(67, y, 412, 32), tr("GRAFIKSTUFE: ") + tr(_pick(Settings.QUALITY_NAMES, Settings.quality)).to_upper(), func():
 		Settings.quality = (Settings.quality + 1) % Settings.QUALITY_NAMES.size(), true, "bquality")
 	y += 35
 	# BEWUSSTE ABWEICHUNG ([D]): dreistufig; „AUS“ = Original BLUTFLECKEN NEIN
@@ -1300,12 +1300,12 @@ func _profile_info() -> String:
 		"%s %d:%02d:%02d" % [text(2166), secs / 3600, (secs / 60) % 60, secs % 60],
 		"%s %d" % [text(2168), int(p.get("enemies_killed", 0))],
 		"%s %d" % [text(2169), int(p.get("shots", 0))],
-		"Abgeschlossene Einsätze: %d" % Game.campaign.get("completed", []).size(),
+		tr("Abgeschlossene Einsätze: %d") % Game.campaign.get("completed", []).size(),
 	]
 	if p.has("imported_from"):
-		lines.append("Übernommen aus: " + String(p["imported_from"]))
+		lines.append(tr("Übernommen aus: ") + String(p["imported_from"]))
 	if p.has("orig_last_save"):
-		lines.append("Original-Spielstand: " + String(p["orig_last_save"]))
+		lines.append(tr("Original-Spielstand: ") + String(p["orig_last_save"]))
 	lines.append_array(career_lines())
 	return "\n".join(lines)
 
@@ -1491,7 +1491,7 @@ static func rebuild_credits() -> Array:
 		{"style": "SM", "text": "NACHBAU"}, es,
 		{"style": "TI", "text": "Dangerous and Hidden 2 (unofficial)"},
 		{"style": "NA", "text": "neu erstellt mit Claude Opus"}, el,
-		{"style": "SM", "text": "Inoffizieller Fan-Nachbau mit der Godot Engine %d.%d.%d" % [int(Engine.get_version_info()["major"]),
+		{"style": "SM", "text": String(TranslationServer.translate("Inoffizieller Fan-Nachbau mit der Godot Engine %d.%d.%d")) % [int(Engine.get_version_info()["major"]),
 			int(Engine.get_version_info()["minor"]), int(Engine.get_version_info()["patch"])]},
 		{"style": "SM", "text": "Nicht verbunden mit den Entwicklern, dem Publisher oder den Rechteinhabern des Originalspiels."},
 		{"style": "SM", "text": "Originaltexte, -grafiken, -klänge und -musik werden nur aus einer vorhandenen Originalinstallation geladen."},
@@ -1652,7 +1652,7 @@ func _show_briefing(id: String, videos_done := false) -> void:
 	_brief_root.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	add_child(_brief_root)
 	var v := UIKit.centered_panel(_brief_root, 820)
-	UIKit.title("EINSATZBESPRECHUNG — %s" % Game.MISSIONS[id]["title"].to_upper(), 26, v)
+	UIKit.title(tr("EINSATZBESPRECHUNG — %s") % tr(Game.MISSIONS[id]["title"]).to_upper(), 26, v)
 	var txt := RichTextLabel.new()
 	txt.bbcode_enabled = false
 	txt.text = Game.briefing_text(id)
@@ -1735,7 +1735,7 @@ func _build_loadout(parent: Control) -> void:
 			fallen_names.append(x["name"])
 	if not fallen_names.is_empty():
 		var fl := Label.new()
-		fl.text = "Gefallen: " + ", ".join(fallen_names) + " — Ersatz aus der Reserve rückt nach."
+		fl.text = tr("Gefallen: ") + ", ".join(fallen_names) + tr(" — Ersatz aus der Reserve rückt nach.")
 		fl.add_theme_color_override("font_color", Color(0.75, 0.45, 0.38))
 		parent.add_child(fl)
 	for r in Game.alive_roster():
@@ -1749,7 +1749,7 @@ func _build_loadout(parent: Control) -> void:
 		prim.custom_minimum_size.x = 300
 		for i in Game.ALLIED_PRIMARIES.size():
 			var wd := WeaponDB.get_weapon(StringName(Game.ALLIED_PRIMARIES[i]))
-			prim.add_item("%s  (%s, %d Schuss)" % [wd.display_name, wd.caliber, wd.magazine_size], i)
+			prim.add_item(tr("%s  (%s, %d Schuss)") % [wd.display_name, wd.caliber, wd.magazine_size], i)
 			if Game.ALLIED_PRIMARIES[i] == lo[0]:
 				prim.select(i)
 		g.add_child(prim)
@@ -1766,10 +1766,10 @@ func _build_loadout(parent: Control) -> void:
 
 func _controls_summary() -> String:
 	var k := func(a): return InputSetup.binding_text(a)
-	return ("Bewegen %s%s%s%s · Sprinten %s · Schleichen = Hocken %s / Liegen %s · Springen/Klettern %s · Lehnen %s/%s\n" +
-		"Feuern %s · Zielen %s · Nachladen %s · Waffen 1–3 · Benutzen %s · Kamera %s\n" +
-		"Soldat wählen F1–F4 · Befehle: Bewegen %s · Folgen %s · Halten %s · Feuer frei/halten %s · Formation %s · Haltung %s\n" +
-		"Taktische Karte %s · Ziele %s · Schnellspeichern %s · Schnellladen %s") % [
+	return (tr("Bewegen %s%s%s%s · Sprinten %s · Schleichen = Hocken %s / Liegen %s · Springen/Klettern %s · Lehnen %s/%s\n") +
+		tr("Feuern %s · Zielen %s · Nachladen %s · Waffen 1–3 · Benutzen %s · Kamera %s\n") +
+		tr("Soldat wählen F1–F4 · Befehle: Bewegen %s · Folgen %s · Halten %s · Feuer frei/halten %s · Formation %s · Haltung %s\n") +
+		tr("Taktische Karte %s · Ziele %s · Schnellspeichern %s · Schnellladen %s")) % [
 		k.call("move_forward"), k.call("move_left"), k.call("move_back"), k.call("move_right"),
 		k.call("run"), k.call("stance_crouch"), k.call("stance_prone"), k.call("stance_stand"),
 		k.call("lean_left"), k.call("lean_right"), k.call("fire"), k.call("aim"), k.call("reload"),
