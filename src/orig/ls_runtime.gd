@@ -112,6 +112,7 @@ func register_actor(nm: String, s: Node3D) -> void:
 
 ## Skripte laut Zuordnung (scene.json "scripts") starten.
 func start_scripts(extra: Dictionary = {}) -> int:
+	cut_frame.load_mission(_read_json(orig.mission_dir + "/extra.json"))
 	var data = _read_json(orig.mission_dir + "/scene.json")
 	var mapping: Dictionary = (data.get("scripts", {}) as Dictionary).duplicate()
 	mapping.merge(extra, true)      # z. B. Mehrspieler-Skripte (mpscripts.dta) aus mp.json
@@ -716,7 +717,11 @@ func call_api(vm: LsVM, fname: String, args: Array):
 			return null
 		"CSC_SETCAMERAFOV":
 			if args.size() > 0:
-				_cut_cam.fov = clampf(float(vm.value(args[0])), 5.0, 150.0)
+				var deg := clampf(float(vm.value(args[0])), 5.0, 150.0)   # waagerecht (Original)
+				if in_cutscene:
+					cut_frame.fov_h = deg
+				else:
+					_cut_cam.fov = deg
 			return null
 		"CSC_SETTIMER":
 			# (Verzögerung ms, Dauer ms): Countdown-Anzeige der Zwischensequenz (ARCTIC2) – wie SetInterfaceTimer
@@ -2409,6 +2414,7 @@ var fake_cutscene_log: Array = []   ## 0.11.7: [an/aus, ms] je Umschaltung (Lös
 var cutscene_id := 0
 var _cutscene_vm: LsVM
 var _cut_cam: Camera3D
+var cut_frame := CutsceneFrame.new()   ## 16:9-Ausschnitt und Sichtwinkel wie im Original
 var _cam_target: Node3D
 var _cam_frame: Node3D           ## aktive Original-Kamera (kann einer Spur folgen)
 var _fade: ColorRect
@@ -2450,6 +2456,7 @@ func _ready() -> void:
 	_cut_cam = Camera3D.new()
 	_cut_cam.far = maxf(3000.0, preload("res://src/world/view_distance.gd").camera_far())   # B-041
 	add_child(_cut_cam)
+	add_child(cut_frame)
 	var layer := CanvasLayer.new()
 	layer.layer = 30
 	add_child(layer)
@@ -2476,6 +2483,8 @@ func run_cutscene(n: int, vm: LsVM) -> void:
 	var my_n := n
 	_cut_idle = 0.0
 	_cut_cam_used = false
+	cut_frame.start()
+	cut_frame.fit(_cut_cam)
 	cutscene_end_reason = ""
 	get_tree().create_timer(CUTSCENE_FALLBACK_S, false).timeout.connect(func():
 		if in_cutscene and cutscene_id == my_n:
@@ -2523,6 +2532,7 @@ func end_cutscene() -> void:
 	if not in_cutscene:
 		return
 	in_cutscene = false
+	cut_frame.stop(_cut_cam)
 	_cam_frame = null
 	_cam_target = null
 	# Überspringen: Sequenzabläufe (OnCutscene(n)) im Schnelldurchlauf zu Ende führen statt abzubrechen – sie enthalten
@@ -2587,6 +2597,8 @@ func follow_script_camera() -> void:
 			_cut_cam.current = true
 	if in_cutscene and is_instance_valid(_cam_target):
 		_cut_cam.look_at(_cam_target.global_position, Vector3.UP)
+	if in_cutscene:
+		cut_frame.fit(_cut_cam)
 
 
 func _unhandled_input(event: InputEvent) -> void:
