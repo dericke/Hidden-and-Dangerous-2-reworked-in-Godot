@@ -33,6 +33,7 @@ func setup(m: Mission, rt: LsRuntime, mission_dir: String) -> void:
 		return
 	var script_text := _script_text(mission_dir + "/scripts")
 	_build_lights(extra.get("lights", []))
+	preload("res://src/orig/orig_light.gd").tune_lamps.call_deferred(m)   # menu switch "original_lighting"
 	_build_sounds(extra.get("sounds", []), script_text)
 	for t in extra.get("tracks", []):
 		tracks[String(t["name"]).to_upper()] = t["keys"]
