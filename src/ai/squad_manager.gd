@@ -119,6 +119,7 @@ func set_active(i: int) -> bool:
 		if b:
 			b.clear_tasks()
 			b.set_order(SquadBrain.Order.HOLD)
+			b._kept_stance = prev.stance    # er bleibt, wie er ist
 		for m in members:
 			var mb := brain_of(m)
 			if m != prev and m != members[i] and m.alive and mb and mb.order == SquadBrain.Order.FOLLOW:
@@ -168,12 +169,22 @@ func clear_selection() -> void:
 		selection_changed.emit()
 
 
-## Empfänger eines Befehls „an alle“: markierte lebende Kameraden, sonst alle außer dem Anführer.
+## Befehlsreichweite (OpenHD2 squad_commander.cpp Tick/CollectFor: Abstand² <= 1600, 3D, ohne Sichtprüfung).
+const ORDER_RANGE := 40.0
+
+
+## Erreicht ein Befehl des Anführers den Kameraden? Wer einen Taktik-Plan ausführt, zählt in jeder Entfernung.
+func in_order_range(s: Soldier) -> bool:
+	var lead := leader()
+	return lead != null and (has_plan(s) or lead.global_position.distance_to(s.global_position) <= ORDER_RANGE)
+
+
+## Empfänger eines Befehls „an alle“: markierte lebende Kameraden, sonst alle außer dem Anführer – nur in Reichweite.
 func order_recipients() -> Array[Soldier]:
 	var lead := leader()
 	var r: Array[Soldier] = []
 	for m in alive_members():
-		if m != lead and (selected.is_empty() or m in selected):
+		if m != lead and (selected.is_empty() or m in selected) and in_order_range(m):
 			r.append(m)
 	return r
 
@@ -391,15 +402,16 @@ func order_grenade(target: Vector3) -> Soldier:
 	return best
 
 
+## Rückgabe neue Feuerregel, −1 wenn niemand in Befehlsreichweite ist.
 func toggle_roe() -> int:
-	var lead := leader()
-	var new_roe := SquadBrain.ROE.HOLD_FIRE
-	for m in members:
-		var b := brain_of(m)
-		if m != lead and b:
-			new_roe = SquadBrain.ROE.FIRE_AT_WILL if b.roe == SquadBrain.ROE.HOLD_FIRE else SquadBrain.ROE.HOLD_FIRE
-			break
-	for m in (members if selected.is_empty() else selected):
+	var targets := order_recipients()
+	if targets.is_empty():
+		return -1
+	var first := brain_of(targets[0])
+	var new_roe := SquadBrain.ROE.FIRE_AT_WILL if first.roe == SquadBrain.ROE.HOLD_FIRE else SquadBrain.ROE.HOLD_FIRE
+	if selected.is_empty():
+		targets.append(leader())    # wie bisher: gilt auch, wenn der Anführer abgegeben wird
+	for m in targets:
 		var b := brain_of(m)
 		if b:
 			b.roe = new_roe

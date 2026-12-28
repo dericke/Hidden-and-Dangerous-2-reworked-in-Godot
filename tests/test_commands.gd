@@ -407,6 +407,9 @@ func _run() -> void:
 		var mate := sq.members[2]
 		mate.global_position = door.global_position + door.global_basis.z * 3.0 + Vector3.UP * 0.3
 		sq.brain_of(mate).set_order(SquadBrain.Order.HOLD)
+		# Befehle reichen nur 40 m: Anführer für diesen Abschnitt neben die Tür stellen
+		var lead_back := lead.global_position
+		lead.global_position = door.global_position + door.global_basis.z * 6.0 + door.global_basis.x * 4.0 + Vector3.UP * 0.3
 		cm.context_override = door
 		await cmd("command_2", [3])
 		# B-019: Original 0x4BF670 Fall 6 – unverschlossene Tür: Öffnen, Schließen, Hineing. & räumen, Granate in den Raum,
@@ -448,6 +451,7 @@ func _run() -> void:
 			await frames(1)
 		check(not door.is_open and sq.brain_of(mate).quiet, "Stille Aktion › Schließen (leise)")
 		cm.context_override = null
+		lead.global_position = lead_back
 	# --- Aktion: Erste Hilfe für einen verwundeten Kameraden ---
 	var medic := sq.members[3]
 	var hurt := sq.members[2]
