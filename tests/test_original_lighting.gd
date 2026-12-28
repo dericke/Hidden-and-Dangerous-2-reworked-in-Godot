@@ -24,6 +24,9 @@ func _run() -> void:
 		check(absf(m.sun.light_color.b - 0.2412) < 0.001 and is_equal_approx(m.sun.light_energy, 1.0), "moon from the original",
 			str(m.sun.light_color))
 		check(e.sky.sky_material is ProceduralSkyMaterial, "no photo sky")
+		var lamps := m.find_children("*", "OmniLight3D", true, false)
+		check(not lamps.is_empty() and lamps.all(func(l): return is_equal_approx(l.omni_attenuation, 1.6)),
+			"lamps fall off steeply", str(lamps.size()))
 	else:
 		check(is_equal_approx(e.tonemap_exposure, 1.4), "switch off: upstream's exposure", str(e.tonemap_exposure))
 		check(is_equal_approx(m.sun.light_energy, 0.35), "switch off: upstream's moon")

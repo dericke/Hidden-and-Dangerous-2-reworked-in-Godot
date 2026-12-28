@@ -81,3 +81,20 @@ static func scaled(l: Dictionary) -> Color:
 	var c: Array = l["color"]
 	var p := float(l.get("power", 1.0))
 	return Color(c[0] * p, c[1] * p, c[2] * p)
+
+
+## Lamps need the same correction as the rest: a light's faint outer reach looks far brighter in linear space, which
+## filled in the areas the original leaves in shadow. A steeper falloff brings them back. The value was chosen by eye
+## in ARCTIC2; `--lamp_decay=1.0` is the old falloff.
+const LAMP_DECAY := 1.6
+
+
+static func tune_lamps(mission: Node) -> void:
+	var folder = mission.get("orig_mission")
+	if folder == null or not wanted(String(folder)):
+		return
+	var decay := float(Game.cli.get("lamp_decay", str(LAMP_DECAY)))
+	for l in mission.find_children("*", "OmniLight3D", true, false):
+		(l as OmniLight3D).omni_attenuation = decay
+	for l in mission.find_children("*", "SpotLight3D", true, false):
+		(l as SpotLight3D).spot_attenuation = decay
