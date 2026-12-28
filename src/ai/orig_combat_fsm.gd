@@ -84,7 +84,7 @@ func start(t: Soldier) -> void:
 	finished = false
 	history.clear()
 	if t != null:
-		target_pos = t.global_position
+		target_pos = brain.believed_place(t) if brain else t.global_position
 		_enter(S_OPEN)
 	else:
 		_enter(S_SEARCH)

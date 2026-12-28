@@ -21,6 +21,10 @@ var soldier: Soldier
 var awareness := {}               ## Soldier -> 0..1
 var visible_now := {}             ## Soldier -> bool (aktueller Tick)
 var last_known := {}              ## Soldier -> Vector3
+var cones_on := false             ## heard shots give a cone and not the exact place (HeardCone; set by EnemyBrain)
+var cones := {}                   ## Soldier -> HeardCone
+var heard_at := Vector3.INF       ## while `heard` is emitted: the real place of a sound whose place is a guess
+var clock := 0.0                  ## s of play
 var known_corpses := {}           ## Soldier -> true
 var disguise_seen := {}           ## AP-6: Soldier -> bool, getarnt wahrgenommen (aktueller Tick, nur orig_formula)
 var _tick := 0.0
@@ -69,6 +73,7 @@ func _ready() -> void:
 func _physics_process(delta: float) -> void:
 	if soldier == null or not soldier.alive:
 		return
+	clock += delta
 	_tick -= delta
 	if _tick > 0.0:
 		return
@@ -156,6 +161,8 @@ func _update_sight(dt: float) -> void:
 					var gain := _visibility(t, dist, ang, half_fov) * detection_speed * dt
 					awareness[t] = minf(awareness.get(t, 0.0) + gain, 1.0)
 				last_known[t] = t.global_position
+				if cones_on:
+					_cone_of(t).saw(soldier.global_position, t.global_position, clock)
 		visible_now[t] = seen
 		if not seen:
 			awareness[t] = maxf(awareness.get(t, 0.0) - dt * 0.08, 0.0)
@@ -314,13 +321,42 @@ func _on_noise(pos: Vector3, radius: float, source: Node, team: int, kind: Strin
 		var loud := clampf(radius / 60.0, 0.0, 1.0)
 		if max_awareness() < 1.0 and randf() * 0.7 > loud:
 			return
-	heard.emit(pos, kind, source)
+	var place := pos
+	var goes_by_cone: bool = cones_on and cones.has(source) and last_known.get(source) == cones[source].guess
+	if cones_on and kind == &"gunshot" and team != soldier.team and source is Soldier and not visible_now.get(source, false):
+		place = _cone_of(source).heard(soldier.global_position, pos, clock, soldier.get_world_3d().navigation_map)
+		heard_at = pos
+	heard.emit(place, kind, source)
+	heard_at = Vector3.INF
 	if team != soldier.team and kind != &"alert":
 		if source is Soldier and d < eff * 0.5 and kind == &"gunshot":
 			# Nahe Schüsse geben die Richtung des Schützen preis
-			last_known[source] = (source as Soldier).global_position
+			last_known[source] = place if cones_on else (source as Soldier).global_position
 			awareness[source] = maxf(awareness.get(source, 0.0), 0.6)
-		suspicious.emit(pos)
+		elif goes_by_cone and kind == &"gunshot":
+			last_known[source] = place      # a better guess for one who already goes by one
+		suspicious.emit(place)
+
+
+## Hit by `s`, whom he may not see: where he believes him to be.
+func place_after_hit(s: Soldier) -> Vector3:
+	if visible_now.get(s, false):
+		return s.global_position
+	return _cone_of(s).hit(soldier.global_position, s.global_position, clock, soldier.get_world_3d().navigation_map)
+
+
+func _cone_of(s: Soldier) -> HeardCone:
+	if not cones.has(s):
+		cones[s] = HeardCone.new()
+	return cones[s]
+
+
+## The cone whose guess is `p` (null: `p` comes from elsewhere, such as a body or a shout).
+func cone_at(p: Vector3) -> HeardCone:
+	for c: HeardCone in cones.values():
+		if c.shots > 0 and c.guess.distance_to(p) < 0.5:
+			return c
+	return null
 
 
 func max_awareness() -> float:
@@ -361,3 +397,4 @@ func forget_dead() -> void:
 		awareness.erase(k)
 		visible_now.erase(k)
 		last_known.erase(k)
+		cones.erase(k)
