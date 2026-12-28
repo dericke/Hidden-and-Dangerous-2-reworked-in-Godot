@@ -66,6 +66,7 @@ $suites = @(
   @{ name = "test_a2";       args = "--headless -- --mission=a2_erkundung --autoplay=test_orig_part --commandos=1" },
   @{ name = "test_a2_interaktiv"; args = "--headless -- --mission=a2_erkundung --autoplay=test_a2" },
   @{ name = "test_a3";       args = "--headless -- --mission=a3_rendezvous --autoplay=test_orig_part --commandos=4" },
+  @{ name = "test_cutscene_tracks"; args = "--headless -- --mission=a1_blizzard --autoplay=test_cutscene_tracks" },
   @{ name = "test_sas";      args = "--headless -- --autoplay=test_sas" },
   @{ name = "test_sas_values"; args = "--headless -- --mission=m01_funkfeuer --autoplay=test_sas_values" },
   @{ name = "test_mp_classes"; args = "--headless -- --mission=m01_funkfeuer --autoplay=test_mp_classes" },
