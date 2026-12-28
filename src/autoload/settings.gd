@@ -92,7 +92,7 @@ const PROFILE_KEYS := {
 	"controls": ["mouse_sensitivity", "invert_y"],
 	"game": ["subtitles", "crosshair", "show_fps", "show_names", "hit_feedback", "hurt_feedback", "kill_cam", "objective_markers", "ragdoll", "fpv_body"],
 	"multiplayer": ["voice_enabled", "voice_volume", "connection_type"],
-	"improvements": ["gunshot_cone"],
+	"improvements": ["gunshot_cone", "darker_lamps"],
 }
 ## Changes to the behaviour of the original game. Each can be switched in the menu; off = as in the original.
 ## A new one needs: a variable of this name, its name in PROFILE_KEYS above, an entry here (it then shows in both options
@@ -101,8 +101,11 @@ const PROFILE_KEYS := {
 const IMPROVEMENTS := {
 	"gunshot_cone": {"label": "SCHÜSSE NUR UNGEFÄHR ORTEN",
 		"hint": "Wer beschossen wird oder einen Schuss hört, kennt Richtung und Entfernung nur ungefähr. Aus: genaue Stelle, wie im Original."},
+	"darker_lamps": {"label": "GEDÄMPFTE LAMPEN",
+		"hint": "Lampen in Originalmissionen leuchten schwächer, Räume überstrahlen nicht. Wirkt ab dem nächsten Laden. Aus: helle Lampen."},
 }
 var gunshot_cone := true      ## src/ai/heard_cone.gd
+var darker_lamps := true      ## src/orig/orig_extras.gd (lamp_boost_on)
 ## Original „MEHRSPIELER-SPIEL-EINSTELLUNGEN“ (T2409): Voice-Chat ermöglichen (T2431, Original-Standard aus),
 ## Voice-Chat-Lautstärke (T2432, Standard 50 %), Verbindungsart (T2875–2879; Standard DSL = Annahme).
 var voice_enabled := false
