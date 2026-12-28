@@ -289,3 +289,5 @@ func _track_step(t: float, frame, from: Transform3D, to: Transform3D, parent, st
 	if is_instance_valid(parent):
 		x.origin += (parent as Node3D).global_position - start_parent
 	(frame as Node3D).global_transform = x
+	if runtime:
+		runtime.follow_script_camera()
