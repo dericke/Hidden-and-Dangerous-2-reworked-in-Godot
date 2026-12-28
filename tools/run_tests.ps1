@@ -36,8 +36,9 @@ $suites = @(
   @{ name = "test_cutscene_lights"; args = "--headless -- --mission=a1_blizzard --autoplay=test_cutscene_lights" },
   @{ name = "test_cutscene_target"; args = "--headless -- --mission=a1_blizzard --autoplay=test_cutscene_target" },
   @{ name = "test_texture_twins"; args = "--headless -- --mission=a1_blizzard --autoplay=test_texture_twins" },   # 00.BMP und 00.tga getrennt
-  @{ name = "test_original_lighting"; args = "--headless -- --mission=a1_blizzard --autoplay=test_original_lighting" },
   @{ name = "test_merge_spaced_names"; args = "--headless -- --mission=a2_erkundung --autoplay=test_merge_spaced_names" },
+  @{ name = "test_original_lighting"; args = "--headless -- --mission=a1_blizzard --autoplay=test_original_lighting --remake_lighting=0" },
+  @{ name = "test_remake_lighting";   args = "--headless -- --mission=a1_blizzard --autoplay=test_original_lighting" },
   @{ name = "test_audio";    args = "--headless -- --mission=a1_blizzard --autoplay=test_audio" },
   @{ name = "test_cutscene_audio"; args = "--headless -- --mission=a1_blizzard --autoplay=test_cutscene_audio" },
   @{ name = "test_ai";       args = "--headless -- --mission=a1_blizzard --autoplay=test_ai" },

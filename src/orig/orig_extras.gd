@@ -34,7 +34,7 @@ func setup(m: Mission, rt: LsRuntime, mission_dir: String) -> void:
 	var script_text := _script_text(mission_dir + "/scripts")
 	_build_lights(extra.get("lights", []))
 	_build_switched_lights(extra.get("lights", []), script_text)
-	preload("res://src/orig/orig_light.gd").tune_lamps.call_deferred(m)   # menu switch "original_lighting"
+	preload("res://src/orig/orig_light.gd").tune_lamps.call_deferred(m)   # menu switch "remake_lighting"
 	_build_sounds(extra.get("sounds", []), script_text)
 	for t in extra.get("tracks", []):
 		tracks[String(t["name"]).to_upper()] = t["keys"]
@@ -79,7 +79,6 @@ static func _vec(a: Array) -> Vector3:
 ## zusammengefasst, Reichweite ≤ BAKED_RANGE_MAX). Gebackene zählen NICHT für die KI-Sicht (mission.lamps unverändert).
 ## Schatten nur ab Ultra für die SHADOW_MAX stärksten Spots; Entfernungsausblendung über PerfTuning.
 ## `--lamp_boost=0` = alter Stand (Vergleichsbilder).
-## Menu switch "darker_lamps" (this fork) gives that older, darker light; off = the brighter lamps described above.
 const BAKED_MAX := 64
 const BAKED_MERGE_M := 1.5
 const BAKED_RANGE_MAX := 22.0
@@ -88,8 +87,6 @@ var lamp_stats := {"baked": 0, "baked_skipped": 0, "merged": 0, "shadowed": 0}
 
 
 static func lamp_boost_on() -> bool:
-	if Settings.improvement("darker_lamps"):
-		return false
 	return String(Game.cli.get("lamp_boost", "1")) != "0"
 
 

@@ -1,5 +1,5 @@
 extends RefCounted
-## Menu switch "original_lighting" (this fork): sky, ambient, sun and fog from the mission's own lights (extra.json).
+## Menu switch "remake_lighting" (this fork), when OFF: sky, ambient, sun and fog from the mission's own lights (extra.json).
 ## Per preload genutzt (kein class_name).
 ##
 ## The 2003 renderer multiplied light by texture directly on screen values. Godot lights in linear space, where the
@@ -7,12 +7,12 @@ extends RefCounted
 ## exposure 1 and linear tonemapping gives the original's product again.
 ## Lamps are not handled here (orig_extras.gd), and there is no baked lighting: rooms use the outdoor ambient.
 
-const KEY := "original_lighting"
+const KEY := "remake_lighting"
 
 
 ## Original campaign missions only. Multiplayer keeps upstream's light (mp_day_night.gd changes it at run time).
 static func wanted(folder: String) -> bool:
-	return folder != "" and Settings.improvement(KEY) and not Net.is_online
+	return folder != "" and not Settings.improvement(KEY) and not Net.is_online
 
 
 static func apply(mission: Node, env: Environment, sun: DirectionalLight3D) -> void:

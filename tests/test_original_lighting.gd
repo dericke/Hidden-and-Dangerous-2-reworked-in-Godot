@@ -1,6 +1,6 @@
 extends "res://tests/test_gameplay.gd"
-## Menu switch "original_lighting": ambient, sun and sky come from the mission's lights, not from upstream's tuning.
-##   tools\godot.cmd --headless --path . -- --mission=a1_blizzard --autoplay=test_original_lighting
+## Menu switch "remake_lighting": off = ambient, sun and sky come from the mission's lights; on = upstream's tuning.
+##   tools\godot.cmd --headless --path . -- --mission=a1_blizzard --autoplay=test_original_lighting --remake_lighting=0
 
 
 func _ready() -> void:
@@ -15,8 +15,8 @@ func _run() -> void:
 	await get_tree().create_timer(2.0).timeout
 	var m := mission()
 	var e: Environment = m.env
-	var on := Settings.improvement("original_lighting")
-	if on:
+	var original := not Settings.improvement("remake_lighting")
+	if original:
 		# ARCTIC1: AMBIENT-PRIMAR (0.184, 0.2, 0.325) × 0.5, DIRECT-PRIMAR (0.561, 0.631, 0.804) × 0.3
 		check(e.ambient_light_color.is_equal_approx(Color(0.092, 0.1, 0.1625)), "ambient from the original",
 			str(e.ambient_light_color))
@@ -28,6 +28,6 @@ func _run() -> void:
 		check(not lamps.is_empty() and lamps.all(func(l): return is_equal_approx(l.omni_attenuation, 1.6)),
 			"lamps fall off steeply", str(lamps.size()))
 	else:
-		check(is_equal_approx(e.tonemap_exposure, 1.4), "switch off: upstream's exposure", str(e.tonemap_exposure))
-		check(is_equal_approx(m.sun.light_energy, 0.35), "switch off: upstream's moon")
+		check(is_equal_approx(e.tonemap_exposure, 1.4), "switch on: upstream's exposure", str(e.tonemap_exposure))
+		check(is_equal_approx(m.sun.light_energy, 0.35), "switch on: upstream's moon")
 	_finish()
