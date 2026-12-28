@@ -122,9 +122,49 @@ def export_dogs():
         print("Hund:", m, len(info["skins"]), "Skins", sorted(info["animations"]))
 
 
+# Darsteller, die als Szenenobjekt (Typ 9) statt als Akteur gespeichert sind, z. B. ARCTIC1 „cut_instruktor_“: ohne
+# geskinnte Figur bleibt ihr Modell beim Abspielen der Skriptanimation in T-Haltung stehen (ls_anim._actor_figure).
+BODY_BONES = {"a", "b", "c", "d", "g", "h"}
+
+
+def scene_figures(mission_dir):
+    """Modelle der von Skripten geführten Szenenobjekte mit Menschenknochen."""
+    scene = json.load(open(os.path.join(mission_dir, "scene.json"), encoding="utf-8"))
+    text = ""
+    script_dir = os.path.join(mission_dir, "scripts")
+    for f in os.listdir(script_dir) if os.path.isdir(script_dir) else []:
+        with open(os.path.join(script_dir, f), encoding="latin-1") as fh:
+            text += fh.read().lower() + "\n"
+    scripted = {k.lower() for k in scene.get("scripts", {})}
+    out = set()
+    for o in scene["objects"]:
+        name = o.get("name", "").lower()
+        if o.get("type") != 9 or not o.get("model") or not (name in scripted or '"%s"' % name in text):
+            continue
+        model = o["model"].lower()
+        data = cm.read_file("models/%s.4ds" % model, ["patch.dta", "MODELS.DTA"])
+        if data is None:
+            continue
+        try:
+            frames = fmt_4ds_hd2skin.read_model(data)["frames"]
+        except Exception:  # keine lesbare Figur
+            continue
+        if any(f.get("skin") for f in frames) and BODY_BONES <= {str(f.get("name", "")).lower() for f in frames}:
+            out.add(model)
+    return out
+
+
 def main(mission):
     if mission == "--dogs":
         export_dogs()
+        return
+    if mission == "--scene":   # Nachtrag für bestehende Exporte: nur die noch fehlenden Darsteller-Figuren
+        models = set()
+        for name in os.listdir(cm.CACHE):
+            if os.path.isfile(os.path.join(cm.CACHE, name, "scene.json")):
+                models |= scene_figures(os.path.join(cm.CACHE, name))
+        cdir = os.path.join(cm.CACHE, "characters")
+        export({m for m in models if not os.path.isfile(os.path.join(cdir, m + ".glb"))})
         return
     if mission == "--all":
         cdir = os.path.join(cm.CACHE, "characters")
@@ -137,7 +177,7 @@ def main(mission):
     for a in scene["actors"]:
         if a.get("actor_type") == 3 and a.get("model"):
             models.add(a["model"].lower())
-    export(models)
+    export(models | scene_figures(mdir))
 
 
 if __name__ == "__main__":
