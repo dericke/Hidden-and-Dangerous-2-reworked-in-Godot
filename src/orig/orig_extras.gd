@@ -311,3 +311,5 @@ func _track_step(t: float, frame, from: Transform3D, to: Transform3D, parent, fi
 		x.origin -= first
 		x = (parent as Node3D).global_transform.orthonormalized() * x
 	(frame as Node3D).global_transform = x
+	if runtime:
+		runtime.follow_script_camera()

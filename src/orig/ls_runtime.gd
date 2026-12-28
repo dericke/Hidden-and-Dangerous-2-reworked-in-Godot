@@ -2551,15 +2551,21 @@ func _fade_to(a: float, secs: float) -> void:
 func _process(_delta: float) -> void:
 	if in_cutscene and not auto_skip:
 		_cutscene_auto_end(_delta)
+	follow_script_camera()
+	if _snow and mission.rig and mission.rig.camera:
+		var cam := _cut_cam if in_cutscene or (fake_cutscene and is_instance_valid(_cam_frame)) else mission.rig.camera
+		_snow.global_position = cam.global_position + Vector3.UP * 8.0
+
+
+## Kamera auf ihren Kameraframe und ihr Blickziel setzen. Auch nach jedem Spurschritt aufgerufen: Tweens laufen nach
+## allen _process, sonst hinge die Kamera beim Zeichnen einen Schritt hinter dem fahrenden Flugzeug (Zittern).
+func follow_script_camera() -> void:
 	if script_camera_active() and is_instance_valid(_cam_frame):
 		_cut_cam.global_transform = _cam_frame.global_transform
 		if fake_cutscene and not _cut_cam.current:
 			_cut_cam.current = true
 	if in_cutscene and is_instance_valid(_cam_target):
 		_cut_cam.look_at(_cam_target.global_position, Vector3.UP)
-	if _snow and mission.rig and mission.rig.camera:
-		var cam := _cut_cam if in_cutscene or (fake_cutscene and is_instance_valid(_cam_frame)) else mission.rig.camera
-		_snow.global_position = cam.global_position + Vector3.UP * 8.0
 
 
 func _unhandled_input(event: InputEvent) -> void:

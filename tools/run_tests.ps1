@@ -27,6 +27,7 @@ $suites = @(
   @{ name = "test_ls_compiler"; args = "--headless -- --autoplay=test_ls_compiler --scripts=res://orig_cache --min_scripts=2000" },   # 30.10.2026: 3040 gefunden
   @{ name = "test_intro_cover"; args = "--headless -- --mission=a1_blizzard --autoplay=test_intro_cover" },
   @{ name = "test_a1";       args = "--headless -- --mission=a1_blizzard --autoplay=test_a1" },
+  @{ name = "test_cutscene_camera_follow"; args = "--headless -- --mission=a1_blizzard --autoplay=test_cutscene_camera_follow" },
   @{ name = "test_audio";    args = "--headless -- --mission=a1_blizzard --autoplay=test_audio" },
   @{ name = "test_cutscene_audio"; args = "--headless -- --mission=a1_blizzard --autoplay=test_cutscene_audio" },
   @{ name = "test_ai";       args = "--headless -- --mission=a1_blizzard --autoplay=test_ai" },
