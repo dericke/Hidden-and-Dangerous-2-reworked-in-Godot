@@ -504,7 +504,7 @@ func _on_tick(delta: float) -> void:
 		ju88_health -= _param("c300_attack_damage", 180.0) * damage_mult * firing * delta
 		# Original-Schadensstufen bei 4000/3000/2000/1000 LP
 		if int(before / 1000.0) != int(ju88_health / 1000.0) and ju88_health > 0.0:
-			Events.say("Ju 88 getroffen – Zustand %d %%" % int(ju88_health / 50.0), 2.5)
+			Events.say(tr("Ju 88 getroffen – Zustand %d %%") % int(ju88_health / 50.0), 2.5)
 		if ju88_health <= 0.0 and not finished:
 			_start_crash()
 

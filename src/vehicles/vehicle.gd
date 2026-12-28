@@ -788,7 +788,7 @@ func switch_seat(s: Soldier, idx: int) -> bool:
 func seat_name(idx: int) -> String:
 	var w := seat_weapon(idx)
 	if w:
-		return w.data.display_name
+		return tr(w.data.display_name)
 	return tr("Fahrer") if idx == 0 else (tr("Beifahrer") if idx == 1 else tr("Rücksitz %d") % (idx - 1))
 
 

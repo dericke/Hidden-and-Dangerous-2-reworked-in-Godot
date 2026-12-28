@@ -1152,8 +1152,8 @@ func _update_weapon(delta: float) -> void:
 	if not stance_allows_fire(w.data):
 		can_fire = false
 		if trigger and not _trigger_prev and is_player_controlled and not net_puppet:
-			Events.say(tr("%s: nur im Liegen feuerbar") % w.data.display_name if fire_stance_max(w.data) == 0
-				else tr("%s: nur hockend oder liegend feuerbar") % w.data.display_name, 1.5)
+			Events.say(tr("%s: nur im Liegen feuerbar") % tr(w.data.display_name) if fire_stance_max(w.data) == 0
+				else tr("%s: nur hockend oder liegend feuerbar") % tr(w.data.display_name), 1.5)
 	if w.data.action == WeaponData.Action.MELEE:
 		# Klick wird gemerkt (auch während der Erholung), gehaltene Taste sticht weiter
 		if trigger and not _tool_trigger_prev:
@@ -1460,16 +1460,16 @@ func selection_entries() -> Array:
 	for e in slots:
 		var i: int = e[0]
 		if i < weapons.size() and weapons[i] != null and (i != WeaponData.Slot.GRENADE or weapons[i].total_ammo() > 0):
-			out.append({"key": "slot:%d" % i, "label": "%s – %s" % [e[1], weapons[i].data.display_name],
+			out.append({"key": "slot:%d" % i, "label": "%s – %s" % [tr(e[1]), tr(weapons[i].data.display_name)],
 				"count": weapons[i].total_ammo() if weapons[i].data.action != WeaponData.Action.MELEE else -1})
 	if explosives > 0:
-		out.append({"key": "explosive", "label": "Sprengstoff", "count": explosives})
+		out.append({"key": "explosive", "label": tr("Sprengstoff"), "count": explosives})
 	if mines > 0:
-		out.append({"key": "mine", "label": "Mine", "count": mines})
+		out.append({"key": "mine", "label": tr("Mine"), "count": mines})
 	if medkits > 0:
-		out.append({"key": "medkit", "label": "Erste Hilfe", "count": medkits})
+		out.append({"key": "medkit", "label": tr("Erste Hilfe"), "count": medkits})
 	if has_binoculars:
-		out.append({"key": "binoculars", "label": "Fernglas", "count": -1})
+		out.append({"key": "binoculars", "label": tr("Fernglas"), "count": -1})
 	return out
 
 
