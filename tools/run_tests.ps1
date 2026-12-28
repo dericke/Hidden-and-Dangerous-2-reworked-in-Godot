@@ -120,6 +120,7 @@ $suites = @(
   @{ name = "test_cutscene_cameras"; args = "--headless -- --mission=a1_blizzard --autoplay=test_cutscene_cameras" },
   @{ name = "test_cutscene_subtitles"; args = "--headless -- --mission=a1_blizzard --autoplay=test_cutscene_subtitles" },
   @{ name = "test_cutscene_audio"; args = "--headless -- --mission=a1_blizzard --autoplay=test_cutscene_audio" },
+  @{ name = "test_cutscene_riders"; args = "--headless -- --mission=a1_blizzard --autoplay=test_cutscene_riders" },
   @{ name = "test_follow_spacing"; args = "--headless -- --mission=m01_funkfeuer --autoplay=test_follow_spacing" },
   @{ name = "test_no2_squad"; args = "--headless -- --mission=no2_schwerttaenzer --autoplay=test_no2_squad" },
   @{ name = "test_af4u_use"; args = "--headless -- --mission=af4_karawane --autoplay=test_af4u_use" },
