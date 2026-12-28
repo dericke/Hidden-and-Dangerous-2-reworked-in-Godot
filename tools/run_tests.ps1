@@ -75,6 +75,7 @@ $suites = @(
   @{ name = "test_tactical"; args = "--headless -- --mission=m01_funkfeuer --autoplay=test_tactical" },
   @{ name = "test_movies";   args = "--headless -- --autoplay=test_movies --profiles_dir=user://test_movies --noimport" },
   @{ name = "test_movie_skip"; args = "--headless -- --autoplay=test_movie_skip --profiles_dir=user://test_movie_skip --noimport" },
+  @{ name = "test_cutscene_riders"; args = "--headless -- --mission=a1_blizzard --autoplay=test_cutscene_riders" },
   @{ name = "test_interactive"; args = "--headless -- --mission=a1_blizzard --autoplay=test_interactive" },
   @{ name = "test_b0108";    args = "--headless -- --mission=al1_waldgeister --autoplay=test_b0108" },
   @{ name = "test_cutscene_cameras"; args = "--headless -- --mission=a1_blizzard --autoplay=test_cutscene_cameras" },
@@ -120,7 +121,6 @@ $suites = @(
   @{ name = "test_commands"; args = "--headless -- --mission=m01_funkfeuer --autoplay=test_commands" },
   @{ name = "test_squad_rules"; args = "--headless -- --mission=m01_funkfeuer --autoplay=test_squad_rules" },   # 40 m Befehlsreichweite, Haltung nach Sicht
   @{ name = "test_cutscene_audio"; args = "--headless -- --mission=a1_blizzard --autoplay=test_cutscene_audio" },
-  @{ name = "test_cutscene_riders"; args = "--headless -- --mission=a1_blizzard --autoplay=test_cutscene_riders" },
   @{ name = "test_cutscene_tracks"; args = "--headless -- --mission=a1_blizzard --autoplay=test_cutscene_tracks" },
   @{ name = "test_follow_spacing"; args = "--headless -- --mission=m01_funkfeuer --autoplay=test_follow_spacing" },
   @{ name = "test_no2_squad"; args = "--headless -- --mission=no2_schwerttaenzer --autoplay=test_no2_squad" },
