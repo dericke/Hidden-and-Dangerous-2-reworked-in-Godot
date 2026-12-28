@@ -2403,6 +2403,7 @@ func _ready() -> void:
 	_skip_label.position = Vector2(20, 20)
 	_skip_label.visible = false
 	layer.add_child(_skip_label)
+	layer.add_child(CutsceneSubtitle.new(self))
 
 
 func run_cutscene(n: int, vm: LsVM) -> void:
