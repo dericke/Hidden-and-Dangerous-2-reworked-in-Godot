@@ -210,7 +210,8 @@ func _build_sounds(sounds: Array, script_text: String) -> void:
 		p.attenuation_model = AudioStreamPlayer3D.ATTENUATION_INVERSE_DISTANCE
 		p.volume_db = linear_to_db(clampf(float(s.get("volume", 1.0)), 0.05, 1.0)) - 4.0
 		p.pitch_scale = clampf(float(s.get("pitch", 1.0)), 0.3, 3.0)
-		mission.dynamic_root.add_child(p)
+		var carrier := _sound_parent(String(s.get("parent", "")))
+		(carrier if carrier else mission.dynamic_root).add_child(p)
 		p.global_position = _vec(s["world_pos"])
 		runtime.register_actor(s["name"], p)
 		stats.sounds += 1
@@ -222,6 +223,17 @@ func _build_sounds(sounds: Array, script_text: String) -> void:
 			p.play(randf() * maxf(st.get_length() - 0.1, 0.0))
 		else:
 			_random_sounds.append(p)
+
+
+## Klangquellen, die an einem Objekt hängen (ARCTIC1: Motoren am Flugzeug „_“), fahren mit ihm; null = ortsfest.
+func _sound_parent(parent_name: String) -> Node3D:
+	var level: OrigLevel = mission.get("orig")
+	if level == null or parent_name == "" or parent_name == "Primary sector":
+		return null
+	var n: Node3D = level.nodes.get(parent_name)
+	if n == null and parent_name.contains("."):
+		n = level._model_child_parent(parent_name)
+	return n
 
 
 ## Original-Option „DYNAMIK“: dynamische Lichter an/aus (Sichtbarkeitsmodell der KI bleibt unberührt)
