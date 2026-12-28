@@ -227,6 +227,7 @@ func _setup_environment() -> void:
 	sun.shadow_blur = 1.5
 	add_child(sun)
 	_configure_environment(env, sun)
+	preload("res://src/orig/orig_light.gd").apply(self, env, sun)   # menu switch "original_lighting"
 	# B-041: Sichtweite CLASSIC (Originalnebel) / NEU (ohne Nebel) – nach der Missionsabstimmung, vor den Grafikstufen
 	view_stats = ViewDistanceScript.apply(self, env)
 	_view_mode_applied = int(view_stats.get("mode", -1))

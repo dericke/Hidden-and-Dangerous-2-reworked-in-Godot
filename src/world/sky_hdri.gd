@@ -63,7 +63,8 @@ static func _texture(p: String) -> Texture2D:
 ## Panorama für den Kartenordner; null = kein Fotohimmel (Datei fehlt/abgeschaltet)
 static func material_for(folder: String) -> PanoramaSkyMaterial:
 	stats = {"folder": folder}
-	if not enabled() or folder == "":
+	# menu switch "original_lighting" keeps the original's painted sky
+	if not enabled() or folder == "" or preload("res://src/orig/orig_light.gd").wanted(folder):
 		return null
 	var e := entry_for(folder)
 	if e.is_empty():

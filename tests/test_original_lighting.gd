@@ -1,0 +1,30 @@
+extends "res://tests/test_gameplay.gd"
+## Menu switch "original_lighting": ambient, sun and sky come from the mission's lights, not from upstream's tuning.
+##   tools\godot.cmd --headless --path . -- --mission=a1_blizzard --autoplay=test_original_lighting
+
+
+func _ready() -> void:
+	_run.call_deferred()
+
+
+func _run() -> void:
+	for i in 3000:
+		if mission() and mission().env and mission().sky_fx:
+			break
+		await get_tree().process_frame
+	await get_tree().create_timer(2.0).timeout
+	var m := mission()
+	var e: Environment = m.env
+	var on := Settings.improvement("original_lighting")
+	if on:
+		# ARCTIC1: AMBIENT-PRIMAR (0.184, 0.2, 0.325) × 0.5, DIRECT-PRIMAR (0.561, 0.631, 0.804) × 0.3
+		check(e.ambient_light_color.is_equal_approx(Color(0.092, 0.1, 0.1625)), "ambient from the original",
+			str(e.ambient_light_color))
+		check(is_equal_approx(e.tonemap_exposure, 1.0), "no extra exposure")
+		check(absf(m.sun.light_color.b - 0.2412) < 0.001 and is_equal_approx(m.sun.light_energy, 1.0), "moon from the original",
+			str(m.sun.light_color))
+		check(e.sky.sky_material is ProceduralSkyMaterial, "no photo sky")
+	else:
+		check(is_equal_approx(e.tonemap_exposure, 1.4), "switch off: upstream's exposure", str(e.tonemap_exposure))
+		check(is_equal_approx(m.sun.light_energy, 0.35), "switch off: upstream's moon")
+	_finish()
