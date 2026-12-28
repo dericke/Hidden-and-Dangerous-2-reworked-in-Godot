@@ -13,16 +13,12 @@ extends Node
 ## Ein Arbeits-Thread: paralleles glTF-Parsen (4 Threads) führte gelegentlich zu Speicherzugriffsfehlern (16.10.2026,
 ## test_mp_modes) – ein Hintergrund-Thread hält das Fenster bedienbar und bleibt stabil
 const PRELOAD_THREADS := 1
-## Bildrate beim Vorladen, nur noch ohne Fenster (Tests zählen Bilder). Mit Fenster bremste sie das Laden stark: das
-## Parsen wartet immer wieder auf das nächste Bild (A1: 54 s bei 20 fps, 8 s ungebremst), daher dort keine Grenze
-## und kein VSync. / Frame rate while preloading, windowless only: parsing waits for frames, so a cap slows loading.
 const LOAD_FPS := 20
 
 static var _tmpl := {}               ## glb-Pfad -> Node3D-Vorlage (nicht im Baum)
 static var _tmpl_mutex := Mutex.new()
 static var _tmpl_dir := ""           ## Kartenordner der Vorlagen (andere werden beim Wechsel verworfen)
 static var timing := {}              ## letzte Messung: Phasen in ms (Tests/Messung)
-static var _vsync_before := -1       ## VSync-Modus vor dem Vorladen (-1 = nicht geändert)
 
 var mission_id := ""
 var screen: LoadingScreen
@@ -64,21 +60,7 @@ static func cancel() -> void:
 		n._gen += 1
 		n._phase = ""
 		n._hide()
-		_frame_pacing(false)
-
-
-## Bildtakt während des Vorladens (s. LOAD_FPS) bzw. wieder wie eingestellt
-static func _frame_pacing(loading: bool) -> void:
-	var windowless := DisplayServer.get_name() == "headless"
-	Engine.max_fps = (LOAD_FPS if windowless else 0) if loading else Settings.max_fps
-	if windowless:
-		return
-	if loading and _vsync_before < 0:
-		_vsync_before = DisplayServer.window_get_vsync_mode()
-		DisplayServer.window_set_vsync_mode(DisplayServer.VSYNC_DISABLED)
-	elif not loading and _vsync_before >= 0:
-		DisplayServer.window_set_vsync_mode(_vsync_before)
-		_vsync_before = -1
+		Engine.max_fps = Settings.max_fps
 
 
 ## Vergleichsmessung „vorher“: --no_load_cache schaltet Hintergrundladen und Zwischenspeicher ab
@@ -183,7 +165,9 @@ func begin(id: String) -> void:
 	_collect(id)
 	Net.soak_trace("loader parse %d files" % _files.size())
 	_phase = "parse"
-	_frame_pacing(true)
+	# Während des Vorladens zeigt der Hauptthread nur den Ladebildschirm: Bildrate begrenzen (Rechenzeit für die
+	# Arbeits-Threads; Bildzahl-basierte Warteschleifen der Tests laufen nicht leer)
+	Engine.max_fps = LOAD_FPS
 	if not _files.is_empty():
 		var task := WorkerThreadPool.add_group_task(_parse_one, _files.size(), mini(PRELOAD_THREADS,
 			maxi(OS.get_processor_count() - 1, 1)), true, "Karte laden")
@@ -198,7 +182,7 @@ func begin(id: String) -> void:
 			_task = -1
 	if gen != _gen:
 		return
-	_frame_pacing(false)
+	Engine.max_fps = Settings.max_fps
 	if PerfTuning.b039():
 		OrigLevel.clear_hq_cache()   # B-039: HD-Bilder nur fürs Parsen; Vorlagen halten die Texturen (RAM)
 	_t_parse = Time.get_ticks_msec() - _t0
