@@ -936,6 +936,7 @@ func call_api(vm: LsVM, fname: String, args: Array):
 				_cam_frame = cf
 				_cut_cam.global_transform = cf.global_transform
 				_cut_cam.current = true
+				_cam_dir = -cf.global_basis.z   # ein laufender Schwenk beginnt an der neuen Kamera
 				# das Blickziel bleibt beim Kamerawechsel (Original: Zustand des Kameramoduls); die Skripte lösen
 				# es selbst mit FRM_SetCameraFrame(null)
 			return null
@@ -1234,13 +1235,16 @@ func call_api(vm: LsVM, fname: String, args: Array):
 			return null
 		"FRM_SETCAMERAFRAME":
 			_cam_target = _frame_arg(vm, args[0]) if args.size() > 0 else null
+			_cam_turn = 0.0
 			return null
 		"FRM_SETCAMERAFRAMESLIDE":
-			var sf := _frame_arg(vm, args[0])
-			if sf and in_cutscene:
-				var tw := create_tween()
-				tw.tween_property(_cut_cam, "global_position", sf.global_position + Vector3.UP * 2.0,
-					maxf(float(vm.value(args[1])) if args.size() > 1 else 3.0, 0.1))
+			# (Ziel, Grad je Sekunde): die Kamera bleibt, wo sie ist, und schwenkt zum Ziel ([B] C_CameraModule::
+			# SetTarget/TurnToTarget); ist sie angekommen, folgt sie ihm unmittelbar
+			var sf := _frame_arg(vm, args[0]) if args.size() > 0 else null
+			if sf:
+				_cam_dir = -_cut_cam.global_basis.z
+				_cam_turn = deg_to_rad(float(vm.value(args[1]))) if args.size() > 1 else 0.0
+				_cam_target = sf
 			return null
 		"CSC_FADEOUT", "CSC_FADEIN":
 			var ms := float(vm.value(args[0])) if args.size() > 0 else 500.0
@@ -2415,6 +2419,8 @@ var _cutscene_vm: LsVM
 var _cut_cam: Camera3D
 var cut_frame := CutsceneFrame.new()   ## 16:9-Ausschnitt und Sichtwinkel wie im Original
 var _cam_target: Node3D
+var _cam_turn := 0.0             ## Schwenktempo zum Ziel in rad/s, 0 = sofort
+var _cam_dir := Vector3.FORWARD  ## Blickrichtung während eines Schwenks
 var _cam_frame: Node3D           ## aktive Original-Kamera (kann einer Spur folgen)
 var _fade: ColorRect
 var _skip_label: Label
@@ -2495,6 +2501,7 @@ func run_cutscene(n: int, vm: LsVM) -> void:
 	_cut_idle = 0.0
 	_cut_stall = 0.0
 	_cut_cam_used = false
+	_cam_turn = 0.0
 	cut_frame.start()
 	cut_frame.fit(_cut_cam)
 	cutscene_end_reason = ""
@@ -2590,10 +2597,22 @@ func _fade_to(a: float, secs: float) -> void:
 func _process(_delta: float) -> void:
 	if in_cutscene and not auto_skip:
 		_cutscene_auto_end(_delta)
+	_turn_camera(_delta)
 	follow_script_camera()
 	if _snow and mission.rig and mission.rig.camera:
 		var cam := _cut_cam if in_cutscene or (fake_cutscene and is_instance_valid(_cam_frame)) else mission.rig.camera
 		_snow.global_position = cam.global_position + Vector3.UP * 8.0
+
+
+func _turn_camera(delta: float) -> void:
+	if _cam_turn <= 0.0 or not is_instance_valid(_cam_target):
+		return
+	var want := (_cam_target.global_position - _cut_cam.global_position).normalized()
+	var angle := _cam_dir.angle_to(want)
+	if angle <= _cam_turn * delta:
+		_cam_turn = 0.0
+	else:
+		_cam_dir = _cam_dir.slerp(want, _cam_turn * delta / angle).normalized()
 
 
 ## Kamera auf ihren Kameraframe und ihr Blickziel setzen. Auch nach jedem Spurschritt aufgerufen: Tweens laufen nach
@@ -2604,7 +2623,8 @@ func follow_script_camera() -> void:
 		if fake_cutscene and not _cut_cam.current:
 			_cut_cam.current = true
 	if in_cutscene and is_instance_valid(_cam_target):
-		_cut_cam.look_at(_cam_target.global_position, Vector3.UP)
+		var at := _cut_cam.global_position + _cam_dir if _cam_turn > 0.0 else _cam_target.global_position
+		_cut_cam.look_at(at, Vector3.UP)
 	if in_cutscene:
 		cut_frame.fit(_cut_cam)
 
