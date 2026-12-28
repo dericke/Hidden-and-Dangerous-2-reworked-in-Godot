@@ -85,6 +85,23 @@ static func _str(v) -> String:
 	return str(v)
 
 
+## Gelenk einer Figur als Frame: im Original sind die Knochen Kind-Frames (ARCTIC1 r_arc1a_com1..4: Fallschirm an „d“).
+## null, wenn keine Figur unter „owner“ so einen Knochen hat.
+func _bone_frame(owner: Node3D, bone: String) -> Node3D:
+	for sk in owner.find_children("*", "Skeleton3D", true, false):
+		if (sk as Skeleton3D).find_bone(bone) < 0:
+			continue
+		var nm := "Gelenk_" + bone.validate_node_name()
+		var att := sk.get_node_or_null(nm) as BoneAttachment3D
+		if att == null:
+			att = BoneAttachment3D.new()
+			att.name = nm
+			sk.add_child(att)
+			att.bone_name = bone
+		return att
+	return null
+
+
 func text(id) -> String:
 	return String(texts.get(str(int(id)), "#%s" % str(id)))
 
@@ -313,10 +330,14 @@ func call_api(vm: LsVM, fname: String, args: Array):
 				vm.vars[args[0][1]] = vm.me
 			return null
 		"FRM_FINDCHILDFRAME":
+			# (Ergebnis, „Name“, Eltern) wie in allen Originalaufrufen; Eltern unbekannt → null (Original)
 			if args.size() >= 3 and args[0][0] == "var":
-				var par := _frame_arg(vm, args[1])
-				var cn := _str(vm.value(args[2]))
-				vm.vars[args[0][1]] = par.find_child(cn.validate_node_name(), true, false) if par else find_frame(cn)
+				var cn := _str(vm.value(args[1]))
+				var par := _frame_arg(vm, args[2])
+				var child: Node = par.find_child(cn.validate_node_name(), true, false) if par else null
+				if child == null and par:
+					child = _bone_frame(par, cn)
+				vm.vars[args[0][1]] = child
 			return null
 		"FRM_SETON":
 			var fr := _frame_arg(vm, args[0])
@@ -1611,14 +1632,14 @@ func set_aim_link(w: Node3D, target: Node3D, on: bool) -> void:
 
 func _update_aim(w: Node3D) -> void:
 	var l: Dictionary = aim_links[w]
-	var t: Node3D = l["target"]
+	var t = l["target"]      # untypisiert: ein freigegebenes Ziel (Darsteller weg) darf hier keinen Fehler geben
 	if not is_instance_valid(t):
 		aim_links.erase(w)
 		return
 	var h = l["hand"]
 	if h is Node3D and is_instance_valid(h):
 		w.global_position = (h as Node3D).global_position
-	var to := t.global_position - w.global_position
+	var to: Vector3 = t.global_position - w.global_position
 	if to.length() > 0.01:
 		var up := Vector3.UP if absf(to.normalized().y) < 0.99 else Vector3.BACK
 		w.look_at(t.global_position, up)
