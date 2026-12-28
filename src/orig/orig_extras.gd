@@ -33,6 +33,7 @@ func setup(m: Mission, rt: LsRuntime, mission_dir: String) -> void:
 		return
 	var script_text := _script_text(mission_dir + "/scripts")
 	_build_lights(extra.get("lights", []))
+	_build_switched_lights(extra.get("lights", []), script_text)
 	_build_sounds(extra.get("sounds", []), script_text)
 	for t in extra.get("tracks", []):
 		tracks[String(t["name"]).to_upper()] = t["keys"]
@@ -95,6 +96,43 @@ static func lamp_energy(power: float) -> float:
 	if not lamp_boost_on():
 		return power * POINT_ENERGY
 	return POINT_ENERGY * clampf(0.45 + power, 0.55, 2.6)
+
+
+## Lampen an einem Modell, die ein Skript beim Namen schaltet (ARCTIC1: rote und grüne Kabinenlampe im Flugzeug).
+## Sie tragen das Backbit, das der Export als „nur Lightmap“ deutet, leuchten im Original aber zur Laufzeit auf Figuren
+## und Gegenstände ([B] Rekonstruktion: SetMode-Bit 0x01) und fahren mit ihrem Modell mit.
+func _build_switched_lights(lights: Array, script_text: String) -> void:
+	var level: OrigLevel = mission.get("orig")
+	for l in lights:
+		var t := String(l.get("type", ""))
+		var nm := String(l.get("name", ""))
+		var parent_name := String(l.get("parent", ""))
+		if not l.get("lightmap_only", false) or (t != "point" and t != "spot") or level == null \
+				or not script_text.contains("\"" + nm.to_lower() + "\""):
+			continue
+		var carrier: Node3D = level.nodes.get(parent_name)
+		if carrier == null and parent_name.contains("."):
+			carrier = level._model_child_parent(parent_name)
+		if carrier == null:
+			continue
+		var o: Light3D
+		var energy := lamp_energy(float(l.get("power", 1.0)))
+		if t == "spot":
+			var s := SpotLight3D.new()
+			s.spot_range = maxf(float(l.get("range", 8.0)), 1.0)
+			s.spot_angle = clampf(rad_to_deg(float(l.get("cone_outer", 1.0))) * 0.5, 5.0, 89.0)
+			energy *= 1.5
+			o = s
+		else:
+			var p := OmniLight3D.new()
+			p.omni_range = maxf(float(l.get("range", 8.0)), 1.0)
+			o = p
+		o.name = nm.validate_node_name()
+		o.light_color = Color(l["color"][0], l["color"][1], l["color"][2])
+		o.light_energy = energy
+		carrier.add_child(o)
+		o.global_transform = Transform3D(Basis(_quat(l["world_rot"])), _vec(l["world_pos"]))
+		runtime.register_actor(nm, o)
 
 
 func _build_lights(lights: Array) -> void:
