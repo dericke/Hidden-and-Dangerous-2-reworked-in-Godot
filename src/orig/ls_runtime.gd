@@ -902,7 +902,8 @@ func call_api(vm: LsVM, fname: String, args: Array):
 				_cam_frame = cf
 				_cut_cam.global_transform = cf.global_transform
 				_cut_cam.current = true
-				_cam_target = null
+				# das Blickziel bleibt beim Kamerawechsel (Original: Zustand des Kameramoduls); die Skripte lösen
+				# es selbst mit FRM_SetCameraFrame(null)
 			return null
 		"FRM_WATCHTRACK", "FRM_WATCHTRACKWITHPARENT":
 			if extras and args.size() >= 2:
