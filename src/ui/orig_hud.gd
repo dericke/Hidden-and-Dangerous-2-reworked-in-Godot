@@ -139,6 +139,7 @@ func setup(m: Mission) -> void:
 		ammo_labels[key] = al
 	_ammo = ammo_labels["hands"]
 	_build_extras(spec)
+	member_cards = OrigMemberCards.new(self)
 	Events.soldier_damaged.connect(_on_soldier_damaged)
 	Events.noise_emitted.connect(_on_noise)
 	resized.connect(_layout)
@@ -236,6 +237,7 @@ func _layout() -> void:
 		n.pivot_offset = rr.size * 0.5
 		e["screen"] = rr
 	_layout_extras()
+	member_cards.layout()
 	if elements.has("tabl02") and OrigFonts.available():
 		_layout_ammo_orig(elements["tabl02"]["screen"])
 	elif elements.has("tabl02"):
@@ -345,6 +347,9 @@ var _b039 := PerfTuning.b039()
 var _wp_sig: Array = []
 
 
+var member_cards: OrigMemberCards   ## Text und Zeichen der Truppfelder
+
+
 func _update_squad_bar(active: Soldier) -> void:
 	var sq := mission.squad
 	for i in 6:
@@ -358,10 +363,10 @@ func _update_squad_bar(active: Soldier) -> void:
 			sig = [m.get_instance_id(), m == active, m.alive, sq.is_selected(m), roundi(m.health / m.max_health * 512.0),
 				roundi(m.stamina * 5.12), m.disguised, b.order if b else -1, b.roe if b else -1,
 				w.get_instance_id() if w else 0, m.heal_time_left > 0.0, m.get_meta("sas", -1)]
-		if _bar_sig[i] == sig and _b039:
-			continue
-		_bar_sig[i] = sig
-		_update_squad_slot(i, m, active)
+		if _bar_sig[i] != sig or not _b039:
+			_bar_sig[i] = sig
+			_update_squad_slot(i, m, active)
+		member_cards.update(i, m, active)
 
 
 func _update_squad_slot(i: int, m: Soldier, active: Soldier) -> void:
@@ -375,8 +380,7 @@ func _update_squad_slot(i: int, m: Soldier, active: Soldier) -> void:
 		# grau hinterlegtes Feld = markierter Kamerad (Einzelauswahl 1–4, B-012; Frame select* aus gameinterface.4ds)
 		_show_el("select" + sfx if i > 0 else "select", used and m.alive and m != active and sq.is_selected(m))
 		_show_el("AImode" + sfx, used and m.alive and m != active)
-		for nm in ["ear", "healthcr"]:
-			_show_el(nm + sfx, false)
+		_show_el("healthcr" + sfx, false)
 		_update_state_icons(i, m, m == active)
 		_show_el("healthbar" + (sfx if i > 0 else ""), false)
 		_show_el("staminabar" + sfx if i > 0 else "staminabar", false)
@@ -921,7 +925,7 @@ func _set_tex(nm: String, file: String) -> void:
 func _update_state_icons(i: int, m: Soldier, is_active: bool) -> void:
 	var sfx := "%02d" % i
 	if m == null:
-		for nm in ["command", "mind", "silence", "medic"]:
+		for nm in ["command", "mind"]:
 			_show_el(nm + sfx, false)
 		return
 	var b: SquadBrain = mission.squad.brain_of(m) if mission and mission.squad else null
@@ -931,9 +935,6 @@ func _update_state_icons(i: int, m: Soldier, is_active: bool) -> void:
 	if show:
 		_set_tex("command" + sfx, String(COMMAND_ICONS.get(b.order, "textures/i_guard.png")))
 		_set_tex("mind" + sfx, String(MIND_ICONS.get(b.roe, "textures/i_defens.png")))
-	var w := m.current_weapon() if m.alive else null
-	_show_el("silence" + sfx, m.alive and w != null and CommandMenu.has_silenced(m) and w.data.noise_radius < 20.0)
-	_show_el("medic" + sfx, m.alive and m.heal_time_left > 0.0)
 
 
 ## Richtungssektor 0–7 relativ zur Blickrichtung: aus der Lage der Sektorgrafiken um die Kompassmitte (Bildwinkel).
