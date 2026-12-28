@@ -78,6 +78,7 @@ $suites = @(
   @{ name = "test_tactical"; args = "--headless -- --mission=m01_funkfeuer --autoplay=test_tactical" },
   @{ name = "test_movies";   args = "--headless -- --autoplay=test_movies --profiles_dir=user://test_movies --noimport" },
   @{ name = "test_movie_skip"; args = "--headless -- --autoplay=test_movie_skip --profiles_dir=user://test_movie_skip --noimport" },
+  @{ name = "test_cutscene_riders"; args = "--headless -- --mission=a1_blizzard --autoplay=test_cutscene_riders" },
   @{ name = "test_interactive"; args = "--headless -- --mission=a1_blizzard --autoplay=test_interactive" },
   @{ name = "test_b0108";    args = "--headless -- --mission=al1_waldgeister --autoplay=test_b0108" },
   @{ name = "test_cutscene_cameras"; args = "--headless -- --mission=a1_blizzard --autoplay=test_cutscene_cameras" },
