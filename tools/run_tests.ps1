@@ -52,6 +52,7 @@ $suites = @(
   @{ name = "test_orig_save_a2"; args = "--headless -- --mission=a2_erkundung --autoplay=test_orig_save --phase=a2" },
   @{ name = "test_orig_cmds"; args = "--headless -- --mission=a1_blizzard --autoplay=test_orig_cmds" },
   @{ name = "test_b028";     args = "--headless -- --mission=a2_erkundung --autoplay=test_b028" },   # B-028 Partikel/Sequenzende/Fässer/stumm
+  @{ name = "test_indoor_camera"; args = "--headless -- --mission=a2_erkundung --autoplay=test_indoor_camera" },
   @{ name = "test_b035";     args = "--headless -- --mission=no1_leuchtturm --autoplay=test_b035" },   # B-035 Leuchtturm/Lightmaps/Gesichter/Wetter
   @{ name = "test_cutscene_subtitles"; args = "--headless -- --mission=a1_blizzard --autoplay=test_cutscene_subtitles" },
   @{ name = "test_difficulty"; args = "--headless -- --mission=a1_blizzard --autoplay=test_difficulty" },
