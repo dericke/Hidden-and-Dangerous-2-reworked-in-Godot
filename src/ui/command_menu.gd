@@ -181,7 +181,7 @@ func key_labels() -> Array:
 	var sq := _squad()
 	for n in range(1, 7):
 		var idx := key_member(n)
-		out.append([sq.members[idx].soldier_name if idx >= 0 else "", idx >= 0])
+		out.append([sq.members[idx].soldier_name if idx >= 0 else "", idx >= 0 and sq.in_order_range(sq.members[idx])])
 	return out
 
 
@@ -197,9 +197,10 @@ func open_for(i: int) -> bool:
 	if sq == null or not is_instance_valid(controller.active) or not controller.active.alive:
 		return false
 	if i >= 0:
-		if i >= sq.members.size() or not sq.members[i].alive or sq.members[i] == sq.leader():
+		if i >= sq.members.size() or not sq.members[i].alive or sq.members[i] == sq.leader() \
+				or not sq.in_order_range(sq.members[i]):
 			return false
-	elif sq.alive_members().size() < 2:
+	elif sq.order_recipients().is_empty():    # niemand in Befehlsreichweite
 		return false
 	controller.close_selection()
 	target_index = i
@@ -313,7 +314,8 @@ func recipients() -> Array[Soldier]:
 	if sq == null:
 		return r
 	if target_index >= 0:
-		if target_index < sq.members.size() and sq.members[target_index].alive and sq.members[target_index] != sq.leader():
+		if target_index < sq.members.size() and sq.members[target_index].alive and sq.members[target_index] != sq.leader() \
+				and sq.in_order_range(sq.members[target_index]):
 			r.append(sq.members[target_index])
 		return r
 	return sq.order_recipients()    # markierte Kameraden (Einzelauswahl 1–4), sonst alle

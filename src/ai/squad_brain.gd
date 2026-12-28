@@ -179,6 +179,25 @@ func _track_leader_fire(leader: Soldier, delta: float) -> void:
 		_lead_fire_window = 3.0
 
 
+## Haltung nach Sicht (OpenHD2 squad_controller.cpp UpdateIdle): nur wer folgt; unter 15 m immer, 15 bis unter 35 m nur
+## bei Sicht auf den Anführer, sonst gar nicht. Je Update Chance 1:10, damit nicht alle gleichzeitig reagieren.
+const COPY_NEAR := 15.0
+const COPY_FAR := 35.0
+const COPY_CHANCE := 0.1
+const COPY_UPDATE_HZ := 30.0      ## Updates/s des Originals unbekannt [E], wie OrigDisguise.UPDATE_HZ
+var _kept_stance: int = Soldier.Stance.STAND   ## zuletzt abgeschaute bzw. befohlene Haltung
+
+
+func _copy_stance(leader: Soldier, delta: float) -> void:
+	if leader == null or order != Order.FOLLOW or leader.stance == _kept_stance:
+		return
+	var d := distance_to(leader.global_position)
+	if d >= COPY_FAR or randf() >= 1.0 - pow(1.0 - COPY_CHANCE, delta * COPY_UPDATE_HZ):
+		return
+	if d < COPY_NEAR or _clear_line(soldier.eye_position(), leader.eye_position()):
+		_kept_stance = leader.stance
+
+
 ## Aufgaben aus dem Befehlsmenü abbrechen (Neu sammeln, neuer Befehl).
 func clear_tasks() -> void:
 	grenade_target = Vector3.INF
@@ -207,12 +226,12 @@ func _physics_process(delta: float) -> void:
 	var leader := squad.leader() if squad else null
 	_track_leader_fire(leader, delta)
 
-	# Haltung: Befehl oder wie der Anführer
-	var want_stance := stance_override
-	if want_stance < 0 and leader:
-		want_stance = leader.stance
-	if want_stance < 0:
-		want_stance = Soldier.Stance.STAND
+	# Haltung: Befehl oder (als Folgender) vom Anführer abgeschaut, sonst die bisherige behalten
+	if stance_override >= 0:
+		_kept_stance = stance_override
+	else:
+		_copy_stance(leader, delta)
+	var want_stance := _kept_stance
 	if is_quiet() and want_stance == Soldier.Stance.STAND:
 		want_stance = Soldier.Stance.CROUCH    # 0.10.7: leiser Befehl -> geduckt
 
@@ -825,7 +844,7 @@ func order_name() -> String:
 
 func serialize() -> Dictionary:
 	return {"order": order, "roe": roe, "hold": [hold_pos.x, hold_pos.y, hold_pos.z], "stance": stance_override,
-		"quiet": quiet, "quiet_fire": quiet_fire, "strict": strict_hold, "plan": plan, "paused": plan_paused, "await": awaiting_order}
+		"kept_stance": _kept_stance, "quiet": quiet, "quiet_fire": quiet_fire, "strict": strict_hold, "plan": plan, "paused": plan_paused, "await": awaiting_order}
 
 
 func deserialize(d: Dictionary) -> void:
@@ -838,6 +857,7 @@ func deserialize(d: Dictionary) -> void:
 	plan = bool(d.get("plan", false))
 	plan_paused = bool(d.get("paused", false))
 	stance_override = int(d.get("stance", -1))
+	_kept_stance = int(d.get("kept_stance", Soldier.Stance.STAND))
 	var h: Array = d.get("hold", [0, 0, 0])
 	hold_pos = Vector3(h[0], h[1], h[2])
 	awaiting_order = bool(d.get("await", false))   # nach roe-Setter setzen

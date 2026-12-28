@@ -317,6 +317,14 @@ func _run() -> void:
 		if mm.alive and m.squad.brain_of(mm).order == SquadBrain.Order.HOLD:
 			stayed = maxf(stayed, mm.global_position.distance_to(mate_start[mm]))
 	check(stayed < 2.0, "Haltende Kameraden bleiben ohne Folgen-Befehl stehen", "max %.1f m" % stayed)
+	# Befehle reichen nur 40 m: Kameraden hinter den Anführer holen
+	var behind := 1
+	for mm in mate_start:
+		if mm.alive:
+			var p := hale.global_position - hale.forward() * 3.0 * behind
+			mm.global_position = m.lb.ground(p.x, p.z, 0.3)
+			m.squad.brain_of(mm).set_order(SquadBrain.Order.HOLD)
+			behind += 1
 	await tap("order_follow")
 	var target_pos := hale.global_position + hale.forward() * 25.0
 	Input.action_press("run")

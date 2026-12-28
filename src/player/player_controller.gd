@@ -330,33 +330,33 @@ func _unhandled_input(event: InputEvent) -> void:
 		_on_select_soldier(_select_key(event))
 	elif _equip_key(event) >= 0:
 		_on_equip(_equip_key(event))
-	elif event.is_action_pressed("order_move"):
+	elif event.is_action_pressed("order_move") and not squad.order_recipients().is_empty():
 		var p := rig.crosshair_point(150.0)
 		squad.order_all(SquadBrain.Order.MOVE, p)
 		Events.say("Befehl: Dorthin bewegen (%d m)" % int(active.global_position.distance_to(p)), 2.0)
-	elif event.is_action_pressed("order_grenade"):
+	elif event.is_action_pressed("order_grenade") and not squad.order_recipients().is_empty():
 		var gp := rig.crosshair_point(60.0)
 		var thrower := squad.order_grenade(gp)
 		if thrower:
 			Events.say("Befehl: %s, Granate dorthin (%d m)" % [thrower.soldier_name, int(thrower.global_position.distance_to(gp))], 2.0)
 		else:
 			Events.say("Niemand im Trupp hat noch Granaten.", 2.0)
-	elif event.is_action_pressed("order_follow"):
+	elif event.is_action_pressed("order_follow") and not squad.order_recipients().is_empty():
 		squad.order_all(SquadBrain.Order.FOLLOW)
 		Events.say("Befehl: Mir folgen", 2.0)
-	elif event.is_action_pressed("order_hold"):
+	elif event.is_action_pressed("order_hold") and not squad.order_recipients().is_empty():
 		squad.order_all(SquadBrain.Order.HOLD)
 		Events.say("Befehl: Position halten", 2.0)
-	elif event.is_action_pressed("order_roe"):
+	elif event.is_action_pressed("order_roe") and not squad.order_recipients().is_empty():
 		var r := squad.toggle_roe()
 		Events.say("Befehl: %s" % ("Feuer frei" if r == SquadBrain.ROE.FIRE_AT_WILL else "Feuer halten"), 2.0)
 	elif event.is_action_pressed("order_formation"):
 		Events.say("Formation: %s" % squad.cycle_formation(), 2.0)
-	elif event.is_action_pressed("order_stance"):
+	elif event.is_action_pressed("order_stance") and not squad.order_recipients().is_empty():
 		var st := active.stance
 		for m in squad.members:
 			var b := squad.brain_of(m)
-			if b and m != active:
+			if b and m != active and squad.in_order_range(m):
 				b.stance_override = st if b.stance_override != st else -1
 		Events.say("Befehl: Haltung %s" % ["Stehen", "Hocken", "Liegen"][st], 2.0)
 
