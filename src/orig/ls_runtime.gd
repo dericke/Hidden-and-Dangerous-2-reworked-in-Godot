@@ -1903,6 +1903,42 @@ func _duplicate_human(src: Node3D, nm: String) -> Node3D:
 	return dup
 
 
+## FRM_TeleportNearFrame mit 3. Argument „anhängen“ (Original: LinkTo(Ziel) und Blickrichtung des Ziels [B
+## script_vm]): in Zwischensequenzen fährt das Versetzte mit (ARCTIC1: Trupp und Ausbilder im fliegenden Flugzeug).
+## Echte Soldaten und Fahrzeuge bleiben, wo sie sind.
+var _riders: Array = []
+
+
+func _ride(who: Node3D, to: Node3D) -> void:
+	if not in_cutscene or who is Soldier or who is Vehicle or who == to or who.is_ancestor_of(to):
+		return
+	if not who.has_meta("ride_home"):
+		who.set_meta("ride_home", who.get_parent())
+		_riders.append(who)
+	var size := who.global_basis.get_scale()
+	who.global_basis = to.global_basis.orthonormalized().scaled_local(size)
+	who.reparent(to, true)
+
+
+func _unride(who: Node) -> void:
+	if not who.has_meta("ride_home"):
+		return
+	var home = who.get_meta("ride_home")
+	who.remove_meta("ride_home")
+	_riders.erase(who)
+	if is_instance_valid(home):
+		who.reparent(home, true)
+
+
+## Alles, was (mittelbar) an „carrier“ hängt, zurück an seinen Platz; null = alles.
+func _unride_all(carrier: Node = null) -> void:
+	for who in _riders.duplicate():
+		if not is_instance_valid(who):
+			_riders.erase(who)
+		elif carrier == null or carrier.is_ancestor_of(who):
+			_unride(who)
+
+
 ## Gewitter (THUNDERSTORM_SetOn): Blitze schalten das Lichtframe kurz ein, Donner aus der Klangtabelle
 func _thunder_tick(delta: float) -> void:
 	if not _thunder_on or not is_instance_valid(_thunder_light):
@@ -2107,42 +2143,6 @@ func speak(who: Node3D, id) -> float:
 		subtitle.emit(t, dur + 0.5)
 		Events.say(t, dur + 0.5)
 	return dur
-
-
-## FRM_TeleportNearFrame mit 3. Argument „anhängen“ (Original: LinkTo(Ziel) und Blickrichtung des Ziels [B
-## script_vm]): in Zwischensequenzen fährt das Versetzte mit (ARCTIC1: Trupp und Ausbilder im fliegenden Flugzeug).
-## Echte Soldaten und Fahrzeuge bleiben, wo sie sind.
-var _riders: Array = []
-
-
-func _ride(who: Node3D, to: Node3D) -> void:
-	if not in_cutscene or who is Soldier or who is Vehicle or who == to or who.is_ancestor_of(to):
-		return
-	if not who.has_meta("ride_home"):
-		who.set_meta("ride_home", who.get_parent())
-		_riders.append(who)
-	var size := who.global_basis.get_scale()
-	who.global_basis = to.global_basis.orthonormalized().scaled_local(size)
-	who.reparent(to, true)
-
-
-func _unride(who: Node) -> void:
-	if not who.has_meta("ride_home"):
-		return
-	var home = who.get_meta("ride_home")
-	who.remove_meta("ride_home")
-	_riders.erase(who)
-	if is_instance_valid(home):
-		who.reparent(home, true)
-
-
-## Alles, was (mittelbar) an „carrier“ hängt, zurück an seinen Platz; null = alles.
-func _unride_all(carrier: Node = null) -> void:
-	for who in _riders.duplicate():
-		if not is_instance_valid(who):
-			_riders.erase(who)
-		elif carrier == null or carrier.is_ancestor_of(who):
-			_unride(who)
 
 
 ## HUMAN_BoardVehicle: Fahrzeug (Vehicle) besteigen, MG-Stellung (Akteurtyp 21) besetzen;
