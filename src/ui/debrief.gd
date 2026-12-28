@@ -74,7 +74,7 @@ func show_debrief() -> void:
 	# rechts: Status
 	text_at("text_status", _t(2760, "Status:"), 15)
 	var mtitle := String(Game.MISSIONS.get(String(r.get("mission", "")), {}).get("title", ""))
-	text_at("text_mission status", "%s%s" % [mtitle, _t(2915 if success() else 2916, " -- ERFOLG" if success() else " -- GESCHEITERT")],
+	text_at("text_mission status", "%s%s" % [mtitle, _t(2915 if success() else 2916, tr(" -- ERFOLG") if success() else tr(" -- GESCHEITERT"))],
 		16, HORIZONTAL_ALIGNMENT_LEFT, INK if success() else INK_RED, true).name = "MissionStatus"
 	text_at("text_objectives", _objectives_text(), 14, HORIZONTAL_ALIGNMENT_LEFT, INK, true).name = "Objectives"
 	orig_button("bretry immediately", _t(2764, "ERNEUT VERSUCHEN"), retry, true, "Retry")
@@ -95,7 +95,7 @@ func _objectives_text() -> String:
 		if st == Objective.State.INACTIVE:
 			continue
 		var tid: int = {Objective.State.DONE: 2915, Objective.State.FAILED: 2916}.get(st, 2917)
-		lines.append("%s%s%s" % [tr(String(o[0])), " (optional)" if bool(o[2]) else "", _t(tid, "")])
+		lines.append("%s%s%s" % [tr(String(o[0])), tr(" (optional)") if bool(o[2]) else "", _t(tid, "")])
 	if lines.is_empty() and reason != "":
 		lines.append(tr(reason))
 	return "\n".join(lines)

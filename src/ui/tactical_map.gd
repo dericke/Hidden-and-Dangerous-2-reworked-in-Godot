@@ -717,4 +717,4 @@ func _draw_overlay() -> void:
 			_overlay.draw_circle(tp, 3.0, col)
 	var info_y: float = (_help.position.y + _help.get_combined_minimum_size().y + 20.0) if _help.visible else 30.0
 	_overlay.draw_string(font, Vector2(16, info_y), tr("Kamera %s · %d m Bildhöhe%s") % [["1×", "2×", "4×", "8×", "16×"][_zoom_i],
-		int(ZOOMS[_zoom_i]), " · ECHTZEIT" if realtime else ""], HORIZONTAL_ALIGNMENT_LEFT, -1, 14, Color(0.95, 0.9, 0.7))
+		int(ZOOMS[_zoom_i]), tr(" · ECHTZEIT") if realtime else ""], HORIZONTAL_ALIGNMENT_LEFT, -1, 14, Color(0.95, 0.9, 0.7))

@@ -393,13 +393,13 @@ func _process(_delta: float) -> void:
 		_weapon_label.text = "unbewaffnet"
 		_ammo_label.text = ""
 		_mode_label.text = ""
-	var stance_txt: String = ["Stehend", "Hockend", "Liegend"][s.stance]
-	var move_txt: String = ["Gehen", "Sprint", "Schleichen", "Laufen"][s.move_mode]
-	var cam_txt := "1. Person" if mission.rig.mode == CameraRig.Mode.FIRST else "3. Person"
+	var stance_txt: String = [tr("Stehend"), tr("Hockend"), tr("Liegend")][s.stance]
+	var move_txt: String = [tr("Gehen"), tr("Sprint"), tr("Schleichen"), tr("Laufen")][s.move_mode]
+	var cam_txt := tr("1. Person") if mission.rig.mode == CameraRig.Mode.FIRST else tr("3. Person")
 	if s.using_binoculars:
 		cam_txt = "Fernglas"
 	if s.disguised:
-		cam_txt += " · GETARNT" if s.seconds_since_shot() > 6.0 else " · TARNUNG AUFGEFLOGEN"
+		cam_txt += tr(" · GETARNT") if s.seconds_since_shot() > 6.0 else tr(" · TARNUNG AUFGEFLOGEN")
 	_stance_label.text = "%s · %s · %s" % [s.soldier_name, stance_txt, move_txt] + "   [%s]" % cam_txt
 	if s.vehicle != null:
 		var v: Vehicle = s.vehicle
@@ -569,7 +569,7 @@ func _update_team() -> void:
 
 
 func _refresh_objectives() -> void:
-	var lines := ["MISSIONSZIELE"]
+	var lines := [tr("MISSIONSZIELE")]
 	for o in mission.objectives:
 		if o.state == Objective.State.INACTIVE:
 			continue
@@ -578,7 +578,7 @@ func _refresh_objectives() -> void:
 			mark = "[x]"
 		elif o.state == Objective.State.FAILED:
 			mark = "[-]"
-		lines.append("%s %s%s" % [mark, tr(o.text), " (optional)" if o.optional else ""])
+		lines.append("%s %s%s" % [mark, tr(o.text), tr(" (optional)") if o.optional else ""])
 	lines.append(tr("Formation: %s") % tr(SquadManager.FORMATION_NAMES[mission.squad.formation]))
 	_obj_label.text = "\n".join(lines)
 

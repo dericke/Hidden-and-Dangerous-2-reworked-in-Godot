@@ -163,7 +163,7 @@ func _build_saves() -> void:
 	var rows := save_entries()
 	var y := tr.position.y
 	if saves_mode == "save":
-		_row(Rect2(tr.position.x, y, tr.size.x, 26), "— " + ("NEUER SPIELSTAND") + " —", "", "SaveNew")
+		_row(Rect2(tr.position.x, y, tr.size.x, 26), "— " + (tr("NEUER SPIELSTAND")) + " —", "", "SaveNew")
 		y += 28.0
 	for e in rows:
 		if y + 26.0 > tr.end.y - 50.0:
