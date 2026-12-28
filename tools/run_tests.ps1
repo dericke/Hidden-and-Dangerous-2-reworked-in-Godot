@@ -28,6 +28,7 @@ $suites = @(
   @{ name = "test_intro_cover"; args = "--headless -- --mission=a1_blizzard --autoplay=test_intro_cover" },
   @{ name = "test_a1";       args = "--headless -- --mission=a1_blizzard --autoplay=test_a1" },
   @{ name = "test_cutscene_camera_follow"; args = "--headless -- --mission=a1_blizzard --autoplay=test_cutscene_camera_follow" },
+  @{ name = "test_find_child_frame"; args = "--headless -- --mission=a1_blizzard --autoplay=test_find_child_frame" },
   @{ name = "test_audio";    args = "--headless -- --mission=a1_blizzard --autoplay=test_audio" },
   @{ name = "test_cutscene_audio"; args = "--headless -- --mission=a1_blizzard --autoplay=test_cutscene_audio" },
   @{ name = "test_ai";       args = "--headless -- --mission=a1_blizzard --autoplay=test_ai" },
