@@ -45,7 +45,7 @@ theme/default_font_generate_mipmaps=true
 [internationalization]
 
 locale/translations=PackedStringArray("res://locale/ui_texts.de.translation", "res://locale/ui_texts.en.translation", "res://locale/ui_texts.fr.translation", "res://locale/ui_texts.it.translation", "res://locale/ui_texts.es.translation", "res://locale/ui_texts.cs.translation")
-locale/fallback="de"
+locale/fallback="en"
 
 [layer_names]
 
