@@ -2601,6 +2601,7 @@ func _process(_delta: float) -> void:
 		_cutscene_auto_end(_delta)
 	_turn_camera(_delta)
 	follow_script_camera()
+	_wrap_snow()
 	if _snow and mission.rig and mission.rig.camera:
 		var cam := _cut_cam if in_cutscene or (fake_cutscene and is_instance_valid(_cam_frame)) else mission.rig.camera
 		_snow.global_position = cam.global_position + Vector3.UP * 8.0
@@ -2772,10 +2773,8 @@ func _apply_snow_mode() -> void:
 		_snow.process_material = pm
 		var q := QuadMesh.new()
 		q.size = Vector2(0.07, 0.07)
-		var m := StandardMaterial3D.new()
-		m.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
-		m.billboard_mode = BaseMaterial3D.BILLBOARD_PARTICLES
-		m.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+		var m := ShaderMaterial.new()
+		m.shader = preload("res://src/orig/snow_wrap.gdshader")
 		var g := GradientTexture2D.new()
 		g.width = 32
 		g.height = 32
@@ -2785,15 +2784,23 @@ func _apply_snow_mode() -> void:
 		var gr := Gradient.new()
 		gr.colors = PackedColorArray([Color(1, 1, 1, 0.95), Color(1, 1, 1, 0.0)])
 		g.gradient = gr
-		m.albedo_texture = g
-		m.albedo_color = Color(0.95, 0.97, 1.0, 0.9)
-		m.proximity_fade_enabled = true
-		m.proximity_fade_distance = 0.4
+		m.set_shader_parameter("albedo_texture", g)
 		q.material = m
 		_snow.draw_pass_1 = q
 		add_child(_snow)
 		_weather_mode_built = 1
 	_snow.amount_ratio = weather_quality_factor()
+
+
+## Führt ein Skript die Kamera, füllt der Schnee einen Kasten um sie (WEATHER_SetSpace; ohne Angabe 30 × 15 m).
+## Im Spiel bleibt alles wie zuvor, sonst schneite es auch mehr in Räume hinein.
+func _wrap_snow() -> void:
+	if _snow == null or _weather_mode_built != 1:
+		return
+	var m := (_snow.draw_pass_1 as QuadMesh).material as ShaderMaterial
+	var sp: Vector2 = weather.space
+	m.set_shader_parameter("wrap", script_camera_active())
+	m.set_shader_parameter("wrap_half", Vector3(sp.x, sp.y, sp.x) if sp.x > 0.0 else Vector3(30.0, 15.0, 30.0))
 
 
 ## B-040: Wetterpartikel je Grafikstufe 0–4 (Settings.quality): 0,4 / 0,6 / 1 / 1 / 1
