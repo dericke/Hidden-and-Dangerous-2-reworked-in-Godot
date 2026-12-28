@@ -1730,7 +1730,7 @@ func _build_loadout(parent: Control) -> void:
 		prim.custom_minimum_size.x = 300
 		for i in Game.ALLIED_PRIMARIES.size():
 			var wd := WeaponDB.get_weapon(StringName(Game.ALLIED_PRIMARIES[i]))
-			prim.add_item(tr("%s  (%s, %d Schuss)") % [wd.display_name, wd.caliber, wd.magazine_size], i)
+			prim.add_item(tr("%s  (%s, %d Schuss)") % [tr(wd.display_name), wd.caliber, wd.magazine_size], i)
 			if Game.ALLIED_PRIMARIES[i] == lo[0]:
 				prim.select(i)
 		g.add_child(prim)

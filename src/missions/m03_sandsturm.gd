@@ -197,7 +197,7 @@ func _spawn_actors() -> void:
 func _setup_objectives() -> void:
 	for i in flak_sites.size():
 		var id := StringName("flak_%d" % i)
-		add_objective(id, "%s sprengen" % flak_sites[i].target_name)
+		add_objective(id, tr("%s sprengen") % flak_sites[i].target_name)
 		flak_sites[i].destroyed.connect(complete_objective.bind(id))
 	add_objective(&"plans", "Lagepläne aus dem Stabsquartier sichern")
 	add_objective(&"extract", "Sammelpunkt in der Wüste (Südwest) erreichen")

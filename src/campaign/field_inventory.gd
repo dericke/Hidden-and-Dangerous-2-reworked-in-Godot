@@ -607,7 +607,7 @@ static func move(src: Node, from: String, id: int, dst: Node, to: String) -> Str
 	# Traglast nur für Kadersoldaten (Kraft aus HumanStore.def); Übungs-/MP-Figuren haben keinen Kraftwert [P]
 	if not same and dst.has_meta("sas") and SAS.inv_weight(b) > strength(dst) + 0.001 \
 			and SAS.inv_weight(b) > SAS.inv_weight(before) + 0.001:
-		return "Zu schwer (Traglast %d kg)" % int(strength(dst))
+		return String(TranslationServer.translate("Zu schwer (Traglast %d kg)")) % int(strength(dst))
 	var pool := weapon_pool(src)
 	if not same:
 		pool.append_array(weapon_pool(dst))

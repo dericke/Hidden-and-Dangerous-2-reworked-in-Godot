@@ -695,9 +695,9 @@ func _update_weapon_panel(s: Soldier) -> void:
 	elif w:
 		hand = weapon_item(w, s.team)
 		hand_txt = ammo_text(w)
-		name_txt = SAS.item_label(hand) if hand >= 0 and SAS.available() else w.data.display_name
+		name_txt = SAS.item_label(hand) if hand >= 0 and SAS.available() else tr(w.data.display_name)
 		if name_txt == "" or name_txt.begins_with("#"):
-			name_txt = w.data.display_name
+			name_txt = tr(w.data.display_name)
 	var sw := shoulder_weapon(s)
 	hands_item = hand
 	shoulder_item = weapon_item(sw, s.team)

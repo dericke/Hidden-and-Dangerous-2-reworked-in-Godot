@@ -664,7 +664,7 @@ class OrigDoor extends Interactable:
 			if key_item >= 0 and OrigInteractive.has_item(s, key_item):
 				locked = false
 				_snd("unlock")
-				Events.say("%s aufgeschlossen." % label, 2.0)
+				Events.say(tr("%s aufgeschlossen.") % label, 2.0)
 			elif lockpickable:
 				# Dauer aus der Fertigkeit Schlösser (Original: Getter 8, Text 7073)
 				_picker = s
@@ -2077,7 +2077,7 @@ class OrigEmplacement extends Interactable:
 		ammo_mags = maxi((e.get("inventory", []) as Array).size(), 2)
 		global_position = frame.global_position + Vector3.UP * 0.5
 		frame.set_meta("actor_state", 3)
-		prompt = "%s: %s" % [data.display_name, OrigInteractive.text(TXT_USE, "Benutzen")]
+		prompt = "%s: %s" % [tr(data.display_name), OrigInteractive.text(TXT_USE, "Benutzen")]
 		add_to_group("emplacements")
 		_pose_nodes()        # Ruhelage der Seitenrichtung vor dem ersten Schwenk merken
 
@@ -2130,7 +2130,7 @@ class OrigEmplacement extends Interactable:
 		s.stance_request = stance
 		s._on_weapon_switched()
 		_pose_begin(s)
-		prompt = "%s: verlassen" % data.display_name
+		prompt = tr("%s: verlassen") % tr(data.display_name)
 
 	func dismount() -> void:
 		if gunner == null:
@@ -2147,7 +2147,7 @@ class OrigEmplacement extends Interactable:
 		s.mounted = null
 		s._on_weapon_switched()
 		gunner = null
-		prompt = "%s: %s" % [data.display_name, OrigInteractive.text(TXT_USE, "Benutzen")]
+		prompt = "%s: %s" % [tr(data.display_name), OrigInteractive.text(TXT_USE, "Benutzen")]
 
 	func _physics_process(delta: float) -> void:
 		_kick = move_toward(_kick, 0.0, delta * 12.0)
@@ -2293,7 +2293,7 @@ class OrigWorldItem extends Interactable:
 
 	func interact(s: Soldier) -> void:
 		var nm := OrigInteractive.give_item(s, item)
-		Events.say("%s aufgehoben: %s" % [s.soldier_name, nm], 2.5)
+		Events.say(tr("%s aufgehoben: %s") % [s.soldier_name, nm], 2.5)
 		enabled = false
 		visible = false
 		super.interact(s)

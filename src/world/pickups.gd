@@ -13,7 +13,7 @@ class Item extends Interactable:
 
 	func _ready() -> void:
 		super._ready()
-		prompt = "%s aufnehmen" % item_name
+		prompt = tr("%s aufnehmen") % item_name
 		_mesh = MeshInstance3D.new()
 		var b := BoxMesh.new()
 		b.size = mesh_size
@@ -29,7 +29,7 @@ class Item extends Interactable:
 			return
 		enabled = false
 		_mesh.visible = false
-		Events.say("%s aufgenommen." % item_name, 2.5)
+		Events.say(tr("%s aufgenommen.") % item_name, 2.5)
 		super.interact(s)
 
 	func deserialize(d: Dictionary) -> void:
