@@ -40,6 +40,7 @@ $suites = @(
   @{ name = "test_orig_cmds"; args = "--headless -- --mission=a1_blizzard --autoplay=test_orig_cmds" },
   @{ name = "test_b028";     args = "--headless -- --mission=a2_erkundung --autoplay=test_b028" },   # B-028 Partikel/Sequenzende/Fässer/stumm
   @{ name = "test_b035";     args = "--headless -- --mission=no1_leuchtturm --autoplay=test_b035" },   # B-035 Leuchtturm/Lightmaps/Gesichter/Wetter
+  @{ name = "test_cutscene_subtitles"; args = "--headless -- --mission=a1_blizzard --autoplay=test_cutscene_subtitles" },
   @{ name = "test_difficulty"; args = "--headless -- --mission=a1_blizzard --autoplay=test_difficulty" },
   @{ name = "test_re1"; args = "--headless -- --mission=a1_blizzard --autoplay=test_re1" },
   @{ name = "test_snd1"; args = "--headless -- --mission=a1_blizzard --autoplay=test_snd1" },
@@ -118,7 +119,6 @@ $suites = @(
   @{ name = "test_fix0103_no2"; args = "--headless -- --mission=no2_schwerttaenzer --autoplay=probe_gap_drive --strict=1 --goal_r=3.5 --veh=Hakl --goals=Hakl_4,Hakl_5 --sig=r_n2_wave2_1:1@3;r_n2_wave2_1:10@6 --dur=90 --speed=1 --test_timeout=900"; timeout = 1200 },   # Halbkette bis Hakl_5
   @{ name = "test_commands"; args = "--headless -- --mission=m01_funkfeuer --autoplay=test_commands" },
   @{ name = "test_squad_rules"; args = "--headless -- --mission=m01_funkfeuer --autoplay=test_squad_rules" },   # 40 m Befehlsreichweite, Haltung nach Sicht
-  @{ name = "test_cutscene_subtitles"; args = "--headless -- --mission=a1_blizzard --autoplay=test_cutscene_subtitles" },
   @{ name = "test_cutscene_audio"; args = "--headless -- --mission=a1_blizzard --autoplay=test_cutscene_audio" },
   @{ name = "test_cutscene_riders"; args = "--headless -- --mission=a1_blizzard --autoplay=test_cutscene_riders" },
   @{ name = "test_cutscene_tracks"; args = "--headless -- --mission=a1_blizzard --autoplay=test_cutscene_tracks" },
