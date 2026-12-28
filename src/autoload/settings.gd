@@ -167,7 +167,9 @@ func _ready() -> void:
 			AudioServer.add_bus()
 			AudioServer.set_bus_name(AudioServer.bus_count - 1, bus)
 			AudioServer.set_bus_send(AudioServer.bus_count - 1, "Master")
-	load_settings()
+	if not "--autoplay" in " ".join(OS.get_cmdline_user_args()):   # Tests bleiben deutsch
+		language = system_language(OS.get_locale(), available_languages())
+	load_settings()                  # eine gespeicherte Wahl geht vor
 	for a in OS.get_cmdline_user_args():
 		if a.begins_with("--fps"):
 			show_fps = a != "--fps=0"                  # --fps[=1] (Kommandozeile, nicht gespeichert)
@@ -349,6 +351,17 @@ func available_languages() -> PackedStringArray:
 
 static func texts_path(lang: String) -> String:
 	return OrigLevel.cache_root() + "/texts_%s.json" % lang.to_lower()
+
+
+## Vorgabe ohne gespeicherte Wahl: Sprache des Systems (Locale wie "en_US"), sonst Englisch, sonst Deutsch.
+static func system_language(locale: String, available: PackedStringArray) -> String:
+	var code := locale.get_slice("_", 0).to_lower()
+	var english := ["EnglishUS", "english"] if locale.begins_with("en_US") else ["english", "EnglishUS"]
+	var wanted: Array = {"de": ["german"], "fr": ["french"], "it": ["italian"], "es": ["spanish"], "cs": ["czech"]}.get(code, [])
+	for lang in wanted + english:
+		if available.has(lang):
+			return lang
+	return "german"
 
 
 func language_name(lang := "") -> String:
