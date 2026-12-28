@@ -25,7 +25,8 @@ $suites = @(
   # O-018: Mindestzahl Originalskripte (alle Missionen im Cache)
   @{ name = "test_ls_compiler"; args = "--headless -- --autoplay=test_ls_compiler --scripts=res://orig_cache --min_scripts=2000" },   # 30.10.2026: 3040 gefunden
   @{ name = "test_a1";       args = "--headless -- --mission=a1_blizzard --autoplay=test_a1" },
-  @{ name = "test_original_lighting"; args = "--headless -- --mission=a1_blizzard --autoplay=test_original_lighting" },
+  @{ name = "test_original_lighting"; args = "--headless -- --mission=a1_blizzard --autoplay=test_original_lighting --remake_lighting=0" },
+  @{ name = "test_remake_lighting";   args = "--headless -- --mission=a1_blizzard --autoplay=test_original_lighting" },
   @{ name = "test_audio";    args = "--headless -- --mission=a1_blizzard --autoplay=test_audio" },
   @{ name = "test_ai";       args = "--headless -- --mission=a1_blizzard --autoplay=test_ai" },
   @{ name = "test_ai_fsm";   args = "--headless -- --mission=a1_blizzard --autoplay=test_ai --phase=fsm" },

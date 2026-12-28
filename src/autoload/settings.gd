@@ -92,23 +92,21 @@ const PROFILE_KEYS := {
 	"controls": ["mouse_sensitivity", "invert_y"],
 	"game": ["subtitles", "crosshair", "show_fps", "show_names", "hit_feedback", "hurt_feedback", "kill_cam", "objective_markers", "ragdoll", "fpv_body"],
 	"multiplayer": ["voice_enabled", "voice_volume", "connection_type"],
-	"improvements": ["gunshot_cone", "darker_lamps", "original_lighting"],
+	"improvements": ["gunshot_cone", "remake_lighting"],
 }
-## Changes to the behaviour of the original game. Each can be switched in the menu; off = as in the original.
+## Changes to the behaviour of the original game. Each can be switched in the menu; off = as in the original,
+## on = the change the remake (upstream or this fork) makes.
 ## A new one needs: a variable of this name, its name in PROFILE_KEYS above, an entry here (it then shows in both options
 ## menus), its texts in locale/ui_texts.csv, and Settings.improvement("<name>") where it takes effect.
 ## "needs": works only together with this other one.
 const IMPROVEMENTS := {
 	"gunshot_cone": {"label": "SCHÜSSE NUR UNGEFÄHR ORTEN",
 		"hint": "Wer beschossen wird oder einen Schuss hört, kennt Richtung und Entfernung nur ungefähr. Aus: genaue Stelle, wie im Original."},
-	"darker_lamps": {"label": "GEDÄMPFTE LAMPEN",
-		"hint": "Lampen in Originalmissionen leuchten schwächer, Räume überstrahlen nicht. Wirkt ab dem nächsten Laden. Aus: helle Lampen."},
-	"original_lighting": {"label": "ORIGINAL-BELEUCHTUNG",
-		"hint": "Himmel, Umgebungslicht und Mond wie im Original, Nächte sind dunkel. Wirkt ab dem nächsten Laden. Aus: helleres Licht."},
+	"remake_lighting": {"label": "REMAKE-BELEUCHTUNG",
+		"hint": "Hellerer Himmel, hellere Nächte und Lampen nach Wahl des Remakes. Wirkt ab dem nächsten Laden. Aus: näher am Original, noch unfertig."},
 }
 var gunshot_cone := true      ## src/ai/heard_cone.gd
-var darker_lamps := true      ## src/orig/orig_extras.gd (lamp_boost_on)
-var original_lighting := true ## src/orig/orig_light.gd
+var remake_lighting := true   ## src/orig/orig_light.gd; on = upstream's lighting
 ## Original „MEHRSPIELER-SPIEL-EINSTELLUNGEN“ (T2409): Voice-Chat ermöglichen (T2431, Original-Standard aus),
 ## Voice-Chat-Lautstärke (T2432, Standard 50 %), Verbindungsart (T2875–2879; Standard DSL = Annahme).
 var voice_enabled := false
