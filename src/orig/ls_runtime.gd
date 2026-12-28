@@ -340,6 +340,8 @@ func call_api(vm: LsVM, fname: String, args: Array):
 			# zbran) [P aus Skripten]. Früher als „eigenen Akteur zum Frame“ gedeutet → ARCTIC1: der Spieler (Skriptbesitzer)
 			# landete nach dem Intro beim Fallschirm im Flugzeug (y ≈ 391).
 			var back := _frame_arg(vm, args[0]) if args.size() > 0 else null
+			if back:
+				_unride(back)
 			if back and back.has_meta("tnf_back"):
 				back.global_transform = back.get_meta("tnf_back")
 				back.remove_meta("tnf_back")
@@ -353,6 +355,10 @@ func call_api(vm: LsVM, fname: String, args: Array):
 					who.set_meta("tnf_back", who.global_transform)
 				who.global_position = to.global_position
 				who.set_meta("tnf_to", to)      # B-035: Hand-Frame für FRM_SetTarget
+				if args.size() > 2 and LsVM._truthy(vm.value(args[2])):
+					_ride(who, to)
+				else:
+					_unride(who)
 			return null
 		"SCRIPTASSIGN":
 			var sf2 := _frame_arg(vm, args[0])
@@ -662,6 +668,7 @@ func call_api(vm: LsVM, fname: String, args: Array):
 			var dh := _frame_arg(vm, args[0]) if args.size() > 0 else null
 			if dh and dh.has_meta("csc_duplicate"):
 				actors.erase(String(dh.get_meta("csc_duplicate")).to_upper())
+				_unride_all(dh)      # sonst verschwände z. B. der angehängte Fallschirm mit
 				dh.queue_free()
 			return null
 		"CSC_FREEHANDS", "CSC_FREEBACKPACK":
@@ -2102,6 +2109,42 @@ func speak(who: Node3D, id) -> float:
 	return dur
 
 
+## FRM_TeleportNearFrame mit 3. Argument „anhängen“ (Original: LinkTo(Ziel) und Blickrichtung des Ziels [B
+## script_vm]): in Zwischensequenzen fährt das Versetzte mit (ARCTIC1: Trupp und Ausbilder im fliegenden Flugzeug).
+## Echte Soldaten und Fahrzeuge bleiben, wo sie sind.
+var _riders: Array = []
+
+
+func _ride(who: Node3D, to: Node3D) -> void:
+	if not in_cutscene or who is Soldier or who is Vehicle or who == to or who.is_ancestor_of(to):
+		return
+	if not who.has_meta("ride_home"):
+		who.set_meta("ride_home", who.get_parent())
+		_riders.append(who)
+	var size := who.global_basis.get_scale()
+	who.global_basis = to.global_basis.orthonormalized().scaled_local(size)
+	who.reparent(to, true)
+
+
+func _unride(who: Node) -> void:
+	if not who.has_meta("ride_home"):
+		return
+	var home = who.get_meta("ride_home")
+	who.remove_meta("ride_home")
+	_riders.erase(who)
+	if is_instance_valid(home):
+		who.reparent(home, true)
+
+
+## Alles, was (mittelbar) an „carrier“ hängt, zurück an seinen Platz; null = alles.
+func _unride_all(carrier: Node = null) -> void:
+	for who in _riders.duplicate():
+		if not is_instance_valid(who):
+			_riders.erase(who)
+		elif carrier == null or carrier.is_ancestor_of(who):
+			_unride(who)
+
+
 ## HUMAN_BoardVehicle: Fahrzeug (Vehicle) besteigen, MG-Stellung (Akteurtyp 21) besetzen;
 ## leerer Name = aussteigen bzw. Stellung verlassen.
 func _board(vm: LsVM, target_name: String, seat := -1):
@@ -2461,6 +2504,7 @@ func end_cutscene() -> void:
 			v._run()
 		v.atomic = false
 	_cutscene_vms.clear()
+	_unride_all()
 	for v in vms:
 		v.fire("ONCUTSCENEDONE:%d" % cutscene_id)
 	mission.controller.input_enabled = true
