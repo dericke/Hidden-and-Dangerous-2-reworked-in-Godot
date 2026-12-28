@@ -464,7 +464,7 @@ General_Steps() {
   printf '%s\t%s\t%s\n' dabing "$(L "Gesichtsdaten der Sprache" "Lip-sync face data")" fmt_dabing.py
   printf '%s\t%s\t%s\t%s\n' characters_morph "$(L "Alle Figuren mit Gesichtsanimation" "All characters with facial animation")" export_characters.py --all
   printf '%s\t%s\t%s\t%s\t%s\n' blood "$(L "Bluttexturen" "Blood textures")" fmt_blood.py "$o" "$c"
-  printf '%s\t%s\t%s\n' particles "$(L "Partikeleffekte" "Particle effects")" fmt_particles.py
+  printf '%s\t%s\t%s\n' particles2 "$(L "Partikeleffekte" "Particle effects")" fmt_particles.py
   printf '%s\t%s\t%s\n' humanzones "$(L "Trefferzonen" "Hit zones")" fmt_humanzones.py
   printf '%s\t%s\t%s\n' gamedata "$(L "Missionsdatenbank" "Mission database")" fmt_gamedata.py
   printf '%s\t%s\t%s\n' roster "$(L "Soldaten und Ausrüstung" "Soldiers and equipment")" fmt_roster.py
