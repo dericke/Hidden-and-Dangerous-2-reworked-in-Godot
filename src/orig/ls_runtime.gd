@@ -1256,7 +1256,8 @@ func call_api(vm: LsVM, fname: String, args: Array):
 		# --- Sprache: Original-Aufnahme + Untertitel (Lippenbewegung: Platzhalter) ---
 		"FRM_MORPHSPEECH", "FRM_MORPHSPEECHDELAYED":
 			var spk := _frame_arg(vm, args[0])
-			var dur := speak(spk, vm.value(args[1]))
+			var dur := speak(spk, vm.value(args[1]), float(vm.value(args[2])) if args.size() > 2 else 0.0,
+				float(vm.value(args[3])) if args.size() > 3 else 0.0)
 			return {"wait": dur} if fname == "FRM_MORPHSPEECHDELAYED" else null
 		"PLAYSOUND":
 			if args.size() > 0:
@@ -2084,7 +2085,10 @@ class HitProxy extends Node:
 
 ## Satz sprechen: Original-Aufnahme (orig_cache/sounds/<id>.wav) am Sprecher abspielen und
 ## Untertitel zeigen. Gibt die Dauer in Sekunden zurück (für FRM_MorphSpeechDelayed).
-func speak(who: Node3D, id) -> float:
+## near/far: Reichweite aus dem Skript (FRM_MorphSpeech). In Zwischensequenzen gilt sie, wenn sie über die üblichen
+## 60 m hinausgeht – die Kamera steht dort oft weit vom Sprecher (ARCTIC1-Prolog: 1000 m, sonst unhörbar). Außerhalb
+## bleibt es bei 6/60 m.
+func speak(who: Node3D, id, near := 0.0, far := 0.0) -> float:
 	var key := "%08d" % int(id)
 	var t := text(id)
 	var dur := clampf(t.length() * 0.07, 1.5, 8.0)
@@ -2092,6 +2096,8 @@ func speak(who: Node3D, id) -> float:
 	var at: Vector3 = who.global_position if is_instance_valid(who) and who.is_inside_tree() else Vector3.ZERO
 	var p := OrigAudio.play_file(key + ".wav", at, 6.0, 60.0, 1.0, who if is_instance_valid(who) else self,
 		false, &"Voice")
+	if p and far > 60.0 and script_camera_active():
+		_carry_voice(p, near, far)
 	if p:
 		dur = p.stream.get_length()
 		if is_instance_valid(who):
@@ -2100,6 +2106,15 @@ func speak(who: Node3D, id) -> float:
 		subtitle.emit(t, dur + 0.5)
 		Events.say(t, dur + 0.5)
 	return dur
+
+
+## near ≥ far (Skript: 1000,1000) = bis dahin volle Lautstärke: ohne Abfall; ab 1000 m überall hörbar.
+static func _carry_voice(p: AudioStreamPlayer3D, near: float, far: float) -> void:
+	p.unit_size = maxf(near, 6.0)
+	p.max_distance = far
+	if near >= far:
+		p.attenuation_model = AudioStreamPlayer3D.ATTENUATION_DISABLED
+		p.max_distance = 0.0 if far >= 1000.0 else far * 2.0
 
 
 ## HUMAN_BoardVehicle: Fahrzeug (Vehicle) besteigen, MG-Stellung (Akteurtyp 21) besetzen;
