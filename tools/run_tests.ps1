@@ -30,6 +30,7 @@ $suites = @(
   @{ name = "test_cutscene_frame"; args = "--headless -- --mission=a1_blizzard --autoplay=test_cutscene_frame" },
   @{ name = "test_cutscene_length"; args = "--headless -- --mission=a1_blizzard --autoplay=test_cutscene_length" },
   @{ name = "test_audio";    args = "--headless -- --mission=a1_blizzard --autoplay=test_audio" },
+  @{ name = "test_cutscene_audio"; args = "--headless -- --mission=a1_blizzard --autoplay=test_cutscene_audio" },
   @{ name = "test_ai";       args = "--headless -- --mission=a1_blizzard --autoplay=test_ai" },
   @{ name = "test_ai_fsm";   args = "--headless -- --mission=a1_blizzard --autoplay=test_ai --phase=fsm" },
   @{ name = "test_ai_aim";   args = "--headless -- --mission=a1_blizzard --autoplay=test_ai --phase=aim" },   # 0.11.7 KI-Zielfehler 0x5722B0
