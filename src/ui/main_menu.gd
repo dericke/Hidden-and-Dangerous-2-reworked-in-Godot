@@ -652,7 +652,7 @@ func _mission_list(kind: String) -> void:
 		var title: String = Game.MISSIONS[id]["title"]
 		if Game.PRACTICE_MISSIONS.has(id):
 			title = tr("Übung: ") + tr(title)
-		var label := "%d. %s%s" % [n, title, "  ✓" if done else ""] if unlocked else "%d. — gesperrt —" % n
+		var label := "%d. %s%s" % [n, title, "  ✓" if done else ""] if unlocked else tr("%d. — gesperrt —") % n
 		var b := Button.new()
 		b.text = label
 		b.set_meta("mission", id)
@@ -1742,7 +1742,7 @@ func _build_loadout(parent: Control) -> void:
 		var pid: String = r["pid"]
 		var lo: Array = Game.loadout_for(pid).duplicate()
 		var name_l := Label.new()
-		name_l.text = r["name"] + ("  (Ersatz)" if Game.RESERVE.has(r) else "")
+		name_l.text = r["name"] + (tr("  (Ersatz)") if Game.RESERVE.has(r) else "")
 		name_l.custom_minimum_size.x = 180
 		g.add_child(name_l)
 		var prim := OptionButton.new()

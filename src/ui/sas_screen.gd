@@ -724,7 +724,7 @@ func save_user_preset(j: int) -> void:
 	if focus_idx < 0:
 		return
 	var st: Dictionary = Game.sas_states().get(str(focus_idx), {})
-	UserPresets.store_sp(j, Game.sas_inventory(focus_idx), "Vorlage %d – %s" % [j + 1,
+	UserPresets.store_sp(j, Game.sas_inventory(focus_idx), tr("Vorlage %d – %s") % [j + 1,
 		SAS.short_name(focus_idx, int(st.get("rank", 0)))])
 	_say(tr("Vorlage %d gespeichert (user_presets_orig.def).") % (j + 1))
 
