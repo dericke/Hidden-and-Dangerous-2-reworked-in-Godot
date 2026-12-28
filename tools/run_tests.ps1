@@ -73,6 +73,7 @@ $suites = @(
   @{ name = "test_movie_skip"; args = "--headless -- --autoplay=test_movie_skip --profiles_dir=user://test_movie_skip --noimport" },
   @{ name = "test_interactive"; args = "--headless -- --mission=a1_blizzard --autoplay=test_interactive" },
   @{ name = "test_b0108";    args = "--headless -- --mission=al1_waldgeister --autoplay=test_b0108" },
+  @{ name = "test_cutscene_cameras"; args = "--headless -- --mission=a1_blizzard --autoplay=test_cutscene_cameras" },
   @{ name = "test_b0109_cz1"; args = "--headless -- --mission=cz1_eintrittsgeld --autoplay=test_b0109" },
   @{ name = "test_b0109_no1"; args = "--headless -- --mission=no1_leuchtturm --autoplay=test_b0109" },
   @{ name = "test_b0112_fauna_af5"; args = "--headless -- --mission=af5_whiskey_bar --autoplay=test_b0112_fauna" },   # B-053 Uhren
