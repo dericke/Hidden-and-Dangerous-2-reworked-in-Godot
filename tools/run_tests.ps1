@@ -64,6 +64,7 @@ $suites = @(
   @{ name = "test_sas_values"; args = "--headless -- --mission=m01_funkfeuer --autoplay=test_sas_values" },
   @{ name = "test_mp_classes"; args = "--headless -- --mission=m01_funkfeuer --autoplay=test_mp_classes" },
   @{ name = "test_ui_flow";  args = "--headless -- --autoplay=test_ui_flow --profiles_dir=user://test_ui_flow --noimport" },
+  @{ name = "test_squad_cards"; args = "--headless -- --mission=a1_blizzard --autoplay=test_squad_cards" },
   @{ name = "test_range_menu"; args = "--headless -- --autoplay=test_range_menu --profiles_dir=user://test_range_menu --noimport"; timeout = 600 },   # 0.11.8 Schiessstand im SP-Menue
   @{ name = "test_custom_maps"; args = "--headless -- --autoplay=test_custom_maps --custom_maps_dir=user://test_custom_maps --profiles_dir=user://test_custom_maps_p --noimport"; timeout = 600 },   # Eigene Karten (.pck): Vorlage, Manifest, Menue, Pruefsumme
   @{ name = "test_language"; args = "--headless -- --autoplay=test_language --profiles_dir=user://test_language --noimport" },
