@@ -100,7 +100,7 @@ const PROFILE_KEYS := {
 ## "needs": works only together with this other one.
 const IMPROVEMENTS := {
 	"gunshot_cone": {"label": "SCHÜSSE NUR UNGEFÄHR ORTEN",
-		"hint": "Wer einen Schuss nur hört, kennt Richtung und Entfernung ungefähr. Aus: genaue Stelle, wie im Original."},
+		"hint": "Wer beschossen wird oder einen Schuss hört, kennt Richtung und Entfernung nur ungefähr. Aus: genaue Stelle, wie im Original."},
 }
 var gunshot_cone := true      ## src/ai/heard_cone.gd
 ## Original „MEHRSPIELER-SPIEL-EINSTELLUNGEN“ (T2409): Voice-Chat ermöglichen (T2431, Original-Standard aus),

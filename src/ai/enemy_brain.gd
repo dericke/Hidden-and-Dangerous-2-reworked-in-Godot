@@ -853,7 +853,7 @@ func set_state(s: int) -> void:
 		return
 	# Original-Skriptereignisse: OnAlarm beim Eintritt in den Kampf, OnAlarmDone bei Beruhigung
 	if s == State.COMBAT:
-		_script_alarm(_stimulus, target.global_position if is_instance_valid(target) else soldier.global_position)
+		_script_alarm(_stimulus, believed_place(target) if is_instance_valid(target) else soldier.global_position)
 	elif (s == State.GUARD or s == State.PATROL) and _alarm_notified:
 		_alarm_done()
 	# Original-Missionsmusik: Action, solange mindestens ein Gegner im Kampf ist (hd2.exe 0x5832F0 -> 0x69E920)
@@ -1283,6 +1283,13 @@ func _search(delta: float) -> void:
 		set_state(_calm_state())
 
 
+## Where he believes an enemy to be: the real place if he sees him or has nothing else to go by.
+func believed_place(t: Soldier) -> Vector3:
+	if not perception.cones_on or perception.visible_now.get(t, false):
+		return t.global_position
+	return perception.last_known.get(t, t.global_position)
+
+
 ## B-044: Korrekturen gegen Stillstand (nur Originalmissionen offline; `--b044=0` = Stand davor, Messvergleich).
 static func b044_switch() -> bool:
 	return String(Game.cli.get("b044", "1")) != "0"
@@ -1435,14 +1442,14 @@ func _on_detected(t: Soldier) -> void:
 	if suspended:
 		if stimuli_registered and arc1_on():
 			target = t
-		_suspended_stimulus(AL_SEE, t.global_position)
+		_suspended_stimulus(AL_SEE, believed_place(t))
 		return
 	if _unregistered():
 		return
 	if script_control:
 		# Zombie-Modus: das Skript entscheidet (OnAlarm), die KI greift nicht selbst ein
 		target = t
-		_script_alarm(AL_SEE, t.global_position)
+		_script_alarm(AL_SEE, believed_place(t))
 		if not (zombie_mode and hear_alarm_fix()):
 			return
 		# AF1-Verteidiger (0.10.3): Modus 0x400 ist im Original ein KI-Modus mit eigener Leine min(Sicht/3; 25) m und
@@ -1453,7 +1460,7 @@ func _on_detected(t: Soldier) -> void:
 		if state != State.COMBAT:
 			set_state(State.COMBAT)
 			alert_level = 1.0
-			_shout(t.global_position)
+			_shout(believed_place(t))
 		return
 	# ARC-7/NO2-4 [B] 0x5900E0: gesperrte Alarmart Sicht → kein OnAlarm, keine Übergabe an die KI, also kein Kampf
 	if _orig_rules() and no2a_on() and (alarm_mask & AL_SEE) == 0 and state != State.COMBAT:
@@ -1465,7 +1472,7 @@ func _on_detected(t: Soldier) -> void:
 		alert_level = 1.0
 		if not (_orig_rules() and no2a_on()):      # ARC-2/NO2-3: Originalmissionen behalten die Skriptsicht (keine eigene Anhebung)
 			perception.sight_range = maxf(_base_sight, 120.0)
-		_shout(t.global_position)
+		_shout(believed_place(t))
 
 
 func _on_suspicious(pos: Vector3) -> void:
@@ -1656,15 +1663,18 @@ func _on_damaged(_amount: float, zone: StringName) -> void:
 	if a and is_instance_valid(a):
 		var same := a.team == soldier.team
 		_stimulus = AL_FRIENDLY if same else AL_HURT
+		var place := a.global_position
+		if perception.cones_on and not same:
+			place = perception.place_after_hit(a)      # a hit tells no more than a shot that misses
 		if suspended and not script_control and arc1_on():
-			_suspended_stimulus(_stimulus, a.global_position)   # ARC-4
+			_suspended_stimulus(_stimulus, place)   # ARC-4
 			return
 		if script_control:
-			_script_alarm(_stimulus, a.global_position)
+			_script_alarm(_stimulus, place)
 		if same:
 			return
 		perception.awareness[a] = 1.0
-		perception.last_known[a] = a.global_position
+		perception.last_known[a] = place
 		if script_control and not zombie_mode and hit1_on() and _orig_rules():
 			if not suspended or stimuli_registered:
 				target = a
