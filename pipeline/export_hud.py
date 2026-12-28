@@ -155,6 +155,26 @@ def anchor_of(r):
     return v + "_" + h
 
 
+def export_portraits():
+    """Soldier portraits MAPS\\X_F_nnn.BMP and the fallen icon -> faces/*.png (read by HUD, team and debrief screens)."""
+    out = os.path.join(OUT, "faces")
+    os.makedirs(out, exist_ok=True)
+    names = {"x_f_%03d" % i for i in range(1, 7)} | {"x_fc_death"}   # HUD fallback for squads without a roster entry
+    roster = os.path.join(cm.CACHE, "roster.json")                   # written by fmt_roster.py, which runs before
+    if os.path.exists(roster):
+        for s in json.load(open(roster, encoding="utf-8"))["soldiers"]:
+            if s.get("portrait_id"):
+                names.add("x_f_%s" % s["portrait_id"])
+    missing = []
+    for n in sorted(names):
+        raw = cm.read_tex(n.upper() + ".BMP")
+        if raw is None:
+            missing.append(n)
+            continue
+        Image.open(io.BytesIO(raw)).convert("RGB").save(os.path.join(out, n + ".png"))
+    print("Portraits:", len(names) - len(missing), "fehlend:", missing)
+
+
 def main():
     os.makedirs(os.path.join(OUT, "textures"), exist_ok=True)
     os.makedirs(os.path.join(OUT, "crops"), exist_ok=True)
@@ -252,6 +272,8 @@ def main():
                 crop.save(os.path.join(OUT, cfn))
                 el["crop"] = cfn
         elements.append(el)
+
+    export_portraits()
 
     spec = {
         "source": "MODELS\\gameinterface.4ds (Models.dta, HD2 v1.12)",
