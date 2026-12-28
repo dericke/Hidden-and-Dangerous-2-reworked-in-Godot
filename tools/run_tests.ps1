@@ -20,6 +20,7 @@ $suites = @(
   @{ name = "test_campaign"; args = "--headless -- --autoplay=test_campaign" },
   @{ name = "test_campaign_end"; args = "--headless -- --autoplay=test_campaign_end --profiles_dir=user://test_campaign_end --noimport" },
   @{ name = "test_menu";     args = "--headless -- --autoplay=test_menu --profiles_dir=user://test_profiles --noimport" },
+  @{ name = "test_translations"; args = "--headless -- --autoplay=test_translations" },
   @{ name = "test_profile_import"; args = "--headless -- --autoplay=test_profile_import --profiles_dir=user://test_import" },
   @{ name = "test_vehicles"; args = "--headless -- --mission=m01_funkfeuer --autoplay=test_vehicles" },
   # O-018: Mindestzahl Originalskripte (alle Missionen im Cache)
