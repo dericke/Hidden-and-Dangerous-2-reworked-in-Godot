@@ -84,7 +84,7 @@ func start(t: Soldier) -> void:
 	finished = false
 	history.clear()
 	if t != null:
-		target_pos = brain.believed_place(t) if brain else t.global_position
+		target_pos = t.global_position
 		_enter(S_OPEN)
 	else:
 		_enter(S_SEARCH)
@@ -553,7 +553,7 @@ func _st_search() -> void:
 	if not target_pos.is_finite():
 		_enter(S_LOST, _rand_ms(LOST_MS))
 		return
-	_go(target_pos, Soldier.Stance.STAND, Soldier.MoveMode.JOG if brain.urgency > EnemyBrain.URGENT else Soldier.MoveMode.WALK)
+	_go(target_pos, Soldier.Stance.STAND, Soldier.MoveMode.WALK)
 	_enter(S_SEARCH_ARRIVED)
 
 

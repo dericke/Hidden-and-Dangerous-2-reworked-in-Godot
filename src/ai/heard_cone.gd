@@ -83,14 +83,6 @@ func heard(from: Vector3, at: Vector3, now: float, map := RID()) -> Vector3:
 	return guess
 
 
-## Hit by the shooter without seeing him. That hurts, but tells no more than he knew: the guess and the cone stay as they
-## are. Only one who has no idea yet, or an outdated one, gets a new cone, as wide as after one shot.
-func hit(from: Vector3, at: Vector3, now: float, map := RID()) -> Vector3:
-	if guess.is_finite() and _real.distance_to(at) <= MOVED_M:
-		return guess
-	return heard(from, at, now, map)
-
-
 ## He sees the shooter: what he hears next is about there, unless the shooter has moved.
 func saw(from: Vector3, at: Vector3, now: float) -> void:
 	if not _real.is_finite():
