@@ -76,6 +76,7 @@ $suites = @(
   @{ name = "test_movie_skip"; args = "--headless -- --autoplay=test_movie_skip --profiles_dir=user://test_movie_skip --noimport" },
   @{ name = "test_interactive"; args = "--headless -- --mission=a1_blizzard --autoplay=test_interactive" },
   @{ name = "test_b0108";    args = "--headless -- --mission=al1_waldgeister --autoplay=test_b0108" },
+  @{ name = "test_cutscene_cameras"; args = "--headless -- --mission=a1_blizzard --autoplay=test_cutscene_cameras" },
   @{ name = "test_b0109_cz1"; args = "--headless -- --mission=cz1_eintrittsgeld --autoplay=test_b0109" },
   @{ name = "test_b0109_no1"; args = "--headless -- --mission=no1_leuchtturm --autoplay=test_b0109" },
   @{ name = "test_b0112_fauna_af5"; args = "--headless -- --mission=af5_whiskey_bar --autoplay=test_b0112_fauna" },   # B-053 Uhren
@@ -117,7 +118,6 @@ $suites = @(
   @{ name = "test_fix0103_no2"; args = "--headless -- --mission=no2_schwerttaenzer --autoplay=probe_gap_drive --strict=1 --goal_r=3.5 --veh=Hakl --goals=Hakl_4,Hakl_5 --sig=r_n2_wave2_1:1@3;r_n2_wave2_1:10@6 --dur=90 --speed=1 --test_timeout=900"; timeout = 1200 },   # Halbkette bis Hakl_5
   @{ name = "test_commands"; args = "--headless -- --mission=m01_funkfeuer --autoplay=test_commands" },
   @{ name = "test_squad_rules"; args = "--headless -- --mission=m01_funkfeuer --autoplay=test_squad_rules" },   # 40 m Befehlsreichweite, Haltung nach Sicht
-  @{ name = "test_cutscene_cameras"; args = "--headless -- --mission=a1_blizzard --autoplay=test_cutscene_cameras" },
   @{ name = "test_cutscene_subtitles"; args = "--headless -- --mission=a1_blizzard --autoplay=test_cutscene_subtitles" },
   @{ name = "test_cutscene_audio"; args = "--headless -- --mission=a1_blizzard --autoplay=test_cutscene_audio" },
   @{ name = "test_cutscene_riders"; args = "--headless -- --mission=a1_blizzard --autoplay=test_cutscene_riders" },
