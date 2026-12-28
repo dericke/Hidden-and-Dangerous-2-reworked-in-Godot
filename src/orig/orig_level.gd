@@ -1400,13 +1400,14 @@ func _place_objects(collide := true) -> void:
 			nodes[String(o.get("name", ""))] = n
 		if t == OBJ_DUMMY:
 			dummies[String(o.get("name", ""))] = n
+	var carriers := _camera_carriers(created)
 	for pair in created:
 		var n: Node3D = pair[0]
 		var parent_name: String = pair[1].get("parent", "")
 		var parent: Node3D = nodes.get(parent_name) if parent_name != "" and parent_name != "Primary sector" else null
 		if parent == null and parent_name.contains(".") and String(Game.cli.get("model_child_parent", "1")) != "0" \
 				and not String(n.name) in String(Game.cli.get("mcp_skip", "")).split(","):
-			parent = _model_child_parent(parent_name)
+			parent = _model_child_parent(parent_name, carriers.has(n))
 			if parent and Game.cli.has("mcp_debug"):
 				print("MCP ", n.name, " -> ", parent.get_path(), " welt ", parent.global_position if parent.is_inside_tree() else Vector3.INF)
 		if parent == null or parent == n:
@@ -1425,9 +1426,9 @@ func _place_objects(collide := true) -> void:
 ## Elternangabe „Objekt.Frame“ (scene2.bin): Frame im Modell eines anderen Objekts, z. B. ARCTIC2 m_A1_balza_2 →
 ## „g_A1_pol08.Box07“ (Regalboden), m_bed63 → „k_paletta21.deska02“. Vorher nicht aufgelöst → Objekt lag relativ zum
 ## Weltursprung (b0110_a2_tuer). Erst der längste bekannte Objektname vor einem Punkt, dann der Frame darin.
-func _model_child_parent(parent_name: String) -> Node3D:
+func _model_child_parent(parent_name: String, carries_camera := false) -> Node3D:
 	# Zwischensequenz-Requisiten an Darsteller-Gelenken („CUTit6.Reye“) bleiben wie bisher (LsAnim führt sie)
-	if parent_name.to_upper().begins_with("CUT"):
+	if parent_name.to_upper().begins_with("CUT") and not carries_camera:
 		return null
 	var i := parent_name.rfind(".")
 	while i > 0:
@@ -1439,6 +1440,26 @@ func _model_child_parent(parent_name: String) -> Node3D:
 				return c
 		i = parent_name.rfind(".", i - 1)
 	return null
+
+
+## Kameras und alles, woran sie hängen (Kameraboxen): sie folgen auch „CUT…“-Eltern. Sonst bleiben z. B. die sieben
+## Innenkameras der ARCTIC1-Absetzsequenz („CUT#camerabox_.camerabox“) am Weltursprung, während das Flugzeug davonfliegt.
+func _camera_carriers(created: Array) -> Dictionary:
+	var by_name := {}
+	for pair in created:
+		by_name[String(pair[1].get("name", ""))] = pair
+	var out := {}
+	for pair in created:
+		if int(pair[1].get("type", -1)) != OBJ_CAMERA:
+			continue
+		var cur: Array = pair
+		while not cur.is_empty() and not out.has(cur[0]):
+			out[cur[0]] = true
+			var parent_name := String(cur[1].get("parent", ""))
+			while not by_name.has(parent_name) and parent_name.contains("."):
+				parent_name = parent_name.substr(0, parent_name.rfind("."))
+			cur = by_name.get(parent_name, [])
+	return out
 
 
 func actor(name: String) -> Dictionary:
