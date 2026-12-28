@@ -65,6 +65,7 @@ $suites = @(
   @{ name = "test_sas_values"; args = "--headless -- --mission=m01_funkfeuer --autoplay=test_sas_values" },
   @{ name = "test_mp_classes"; args = "--headless -- --mission=m01_funkfeuer --autoplay=test_mp_classes" },
   @{ name = "test_ui_flow";  args = "--headless -- --autoplay=test_ui_flow --profiles_dir=user://test_ui_flow --noimport" },
+  @{ name = "test_squad_cards"; args = "--headless -- --mission=a1_blizzard --autoplay=test_squad_cards" },
   @{ name = "test_range_menu"; args = "--headless -- --autoplay=test_range_menu --profiles_dir=user://test_range_menu --noimport"; timeout = 600 },   # 0.11.8 Schiessstand im SP-Menue
   @{ name = "test_custom_maps"; args = "--headless -- --autoplay=test_custom_maps --custom_maps_dir=user://test_custom_maps --profiles_dir=user://test_custom_maps_p --noimport"; timeout = 600 },   # Eigene Karten (.pck): Vorlage, Manifest, Menue, Pruefsumme
   @{ name = "test_system_language"; args = "--headless -- --autoplay=test_system_language" },
@@ -116,7 +117,6 @@ $suites = @(
   @{ name = "test_fix0103_no2"; args = "--headless -- --mission=no2_schwerttaenzer --autoplay=probe_gap_drive --strict=1 --goal_r=3.5 --veh=Hakl --goals=Hakl_4,Hakl_5 --sig=r_n2_wave2_1:1@3;r_n2_wave2_1:10@6 --dur=90 --speed=1 --test_timeout=900"; timeout = 1200 },   # Halbkette bis Hakl_5
   @{ name = "test_commands"; args = "--headless -- --mission=m01_funkfeuer --autoplay=test_commands" },
   @{ name = "test_squad_rules"; args = "--headless -- --mission=m01_funkfeuer --autoplay=test_squad_rules" },   # 40 m Befehlsreichweite, Haltung nach Sicht
-  @{ name = "test_squad_cards"; args = "--headless -- --mission=a1_blizzard --autoplay=test_squad_cards" },
   @{ name = "test_cutscene_cameras"; args = "--headless -- --mission=a1_blizzard --autoplay=test_cutscene_cameras" },
   @{ name = "test_cutscene_subtitles"; args = "--headless -- --mission=a1_blizzard --autoplay=test_cutscene_subtitles" },
   @{ name = "test_cutscene_audio"; args = "--headless -- --mission=a1_blizzard --autoplay=test_cutscene_audio" },
