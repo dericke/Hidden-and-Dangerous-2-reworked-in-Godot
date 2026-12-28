@@ -145,6 +145,7 @@ func start_scripts(extra: Dictionary = {}) -> int:
 	# player1assign.scr u. a. bestehen nur aus OnUse(){ ScriptAssign(player, …) }) [P: Auslösezeitpunkt per Skripttext]
 	for v in spawn_vms:
 		(v as LsVM).fire("ONUSE")
+	IntroCover.attach_if_needed(self)
 	return n
 
 
