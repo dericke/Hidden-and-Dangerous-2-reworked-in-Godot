@@ -223,7 +223,7 @@ func _physics_process(delta: float) -> void:
 			if distance_to(v.global_position) < 3.5:
 				if not v.board(soldier):
 					set_order(Order.HOLD)   # kein Platz mehr: zurückbleiben
-					Events.say("%s: \"Kein Platz – ich halte hier.\"" % soldier.soldier_name, 2.0)
+					Events.say(tr("%s: \"Kein Platz – ich halte hier.\"") % soldier.soldier_name, 2.0)
 			elif distance_to(v.global_position) < 40.0:
 				move_to(v.global_position, Soldier.MoveMode.RUN)
 				update_movement(delta, true)
@@ -265,7 +265,7 @@ func _physics_process(delta: float) -> void:
 			Events.say("%s: \"Granate!\"" % soldier.soldier_name, 2.0)
 			grenade_target = Vector3.INF
 		elif soldier.grenade_cooldown <= 0.0:
-			Events.say("%s: \"Kein Wurf möglich!\"" % soldier.soldier_name, 2.0)
+			Events.say(tr("%s: \"Kein Wurf möglich!\"") % soldier.soldier_name, 2.0)
 			grenade_target = Vector3.INF
 		return
 
@@ -666,7 +666,7 @@ func _do_action(delta: float) -> bool:
 					"search":
 						if eb.capture_action:
 							eb.capture_action.set("searched", true)
-						Events.say("Durchsucht: %s" % eb.search(soldier), 2.5)
+						Events.say(tr("Durchsucht: %s") % eb.search(soldier), 2.5)
 					"uniform":
 						eb.give_uniform(soldier)
 			elif kind == "search" and target is Soldier:
@@ -801,7 +801,7 @@ func _on_detected(t: Soldier) -> void:
 	_report_cooldown = 8.0
 	var dir := t.global_position - soldier.global_position
 	var bearing := int(round(fposmod(rad_to_deg(atan2(dir.x, -dir.z)), 360.0) / 10.0)) * 10
-	Events.say("%s: Feind gesichtet, %d°, %d m!" % [soldier.soldier_name, bearing, int(dir.length())], 3.0)
+	Events.say(tr("%s: Feind gesichtet, %d°, %d m!") % [soldier.soldier_name, bearing, int(dir.length())], 3.0)
 	if dir.length() < CONTACT_CLOSE and snd1_on():
 		_radio(OrigAudio.EV_ENEMY_CONTACT, 2.0)
 		return

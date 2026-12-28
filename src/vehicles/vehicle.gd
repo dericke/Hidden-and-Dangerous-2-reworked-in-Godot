@@ -788,8 +788,8 @@ func switch_seat(s: Soldier, idx: int) -> bool:
 func seat_name(idx: int) -> String:
 	var w := seat_weapon(idx)
 	if w:
-		return w.data.display_name
-	return "Fahrer" if idx == 0 else ("Beifahrer" if idx == 1 else "Rücksitz %d" % (idx - 1))
+		return tr(w.data.display_name)
+	return tr("Fahrer") if idx == 0 else (tr("Beifahrer") if idx == 1 else tr("Rücksitz %d") % (idx - 1))
 
 
 func leave_all() -> void:
@@ -1604,5 +1604,5 @@ class VehicleEntry extends Interactable:
 		if not can_interact(s):
 			return
 		if vehicle.board(s, true):
-			Events.say("%s fährt den %s." % [s.soldier_name, vehicle.vehicle_name], 2.0)
+			Events.say(tr("%s fährt den %s.") % [s.soldier_name, tr(vehicle.vehicle_name)], 2.0)
 		super.interact(s)

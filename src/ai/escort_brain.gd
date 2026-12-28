@@ -20,7 +20,7 @@ func release() -> void:
 		return
 	released = true
 	soldier.add_to_group("team_%d" % soldier.team)
-	Events.say("%s: \"Danke! Ich folge Ihnen.\"" % soldier.soldier_name, 3.0)
+	Events.say(tr("%s: \"Danke! Ich folge Ihnen.\"") % soldier.soldier_name, 3.0)
 
 
 func _physics_process(delta: float) -> void:

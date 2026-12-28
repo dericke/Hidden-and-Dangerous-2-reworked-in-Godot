@@ -724,9 +724,9 @@ func save_user_preset(j: int) -> void:
 	if focus_idx < 0:
 		return
 	var st: Dictionary = Game.sas_states().get(str(focus_idx), {})
-	UserPresets.store_sp(j, Game.sas_inventory(focus_idx), "Vorlage %d – %s" % [j + 1,
+	UserPresets.store_sp(j, Game.sas_inventory(focus_idx), tr("Vorlage %d – %s") % [j + 1,
 		SAS.short_name(focus_idx, int(st.get("rank", 0)))])
-	_say("Vorlage %d gespeichert (user_presets_orig.def)." % (j + 1))
+	_say(tr("Vorlage %d gespeichert (user_presets_orig.def).") % (j + 1))
 
 
 ## Eigene Vorlage anwenden: Gegenstände aus dem Lager, soweit vorhanden (fehlende: Hinweis 9522)
@@ -799,20 +799,20 @@ func give(idx: int, id: int, count := -1, want := "") -> bool:
 	elif slot == "hands" and want == "" and int(inv.get("hands", -1)) >= 0 and int(inv.get("shoulder", -1)) < 0:
 		slot = "shoulder"
 	if want in SLOT_FRAMES and want != slot:
-		_say("%s → %s: nicht möglich." % [SAS.item_label(id), _t(SAS.SLOT_TEXT[want], want)])
+		_say(tr("%s → %s: nicht möglich.") % [SAS.item_label(id), _t(SAS.SLOT_TEXT[want], want)])
 		return false
 	if slot != "":
 		var old := int(inv.get(slot, -1))
 		var w: float = SAS.inv_weight(inv) + SAS.weight(id) - (SAS.weight(old) if old >= 0 else 0.0)
 		if w > _strength(idx) + 0.001:
-			_say("Zu schwer für %s." % SAS.display_name(idx))
+			_say(tr("Zu schwer für %s.") % SAS.display_name(idx))
 			return false
 		if slot == "back":
 			# Original 0x6A3080: Rucksacktausch nur, wenn der neue den bisherigen Inhalt fasst (B-014)
 			var trial := inv.duplicate(true)
 			trial["back"] = id
 			if not SAS.fits(trial):
-				_say("%s: Inhalt passt nicht." % SAS.item_label(id))
+				_say(tr("%s: Inhalt passt nicht.") % SAS.item_label(id))
 				return false
 		SAS.remove_item(store, id, 1)
 		if old >= 0:

@@ -964,7 +964,7 @@ func _bridge_width(space: PhysicsDirectSpaceState3D, a: Vector3, b: Vector3) -> 
 				var hit := space.intersect_ray(PhysicsRayQueryParameters3D.create(c, c + side * sg * reach, mask))
 				w += c.distance_to(hit.position) if not hit.is_empty() else reach
 			if w < BRIDGE_MIN_WIDTH:
-				return "Spalt zu schmal (%.2f m)" % w
+				return tr("Spalt zu schmal (%.2f m)") % w
 	return ""
 
 
@@ -1238,7 +1238,7 @@ func spawn_squad_member(pos: Vector3, yaw: float, sname: String, loadout: Array,
 func spawn_enemy(pos: Vector3, yaw: float, loadout: Array, pid: String, opts := {}) -> Soldier:
 	var officer: bool = opts.get("officer", false)
 	var uni: Color = opts.get("uniform", enemy_uniform)
-	var s := spawn_soldier(pos, yaw, Soldier.TEAM_AXIS, "Offizier" if officer else "Soldat",
+	var s := spawn_soldier(pos, yaw, Soldier.TEAM_AXIS, tr("Offizier") if officer else tr("Soldat"),
 		loadout, uni if not officer else uni.darkened(0.1),
 		"cap" if officer else opts.get("helmet", "stahlhelm"), pid)
 	var per: Perception = s.get_node("Perception")
@@ -1281,7 +1281,7 @@ func complete_objective(id: StringName) -> void:
 	var o := objective(id)
 	if o and (o.state == Objective.State.ACTIVE or o.state == Objective.State.INACTIVE):
 		o.state = Objective.State.DONE
-		Events.say("Ziel erfüllt: %s" % o.text, 4.0)
+		Events.say(tr("Ziel erfüllt: %s") % tr(o.text), 4.0)
 		Events.objective_updated.emit(id)
 
 
@@ -1289,7 +1289,7 @@ func fail_objective(id: StringName) -> void:
 	var o := objective(id)
 	if o and o.state == Objective.State.ACTIVE:
 		o.state = Objective.State.FAILED
-		Events.say("Ziel verfehlt: %s" % o.text, 4.0)
+		Events.say(tr("Ziel verfehlt: %s") % tr(o.text), 4.0)
 		Events.objective_updated.emit(id)
 
 

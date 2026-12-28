@@ -408,7 +408,7 @@ func toggle_roe() -> int:
 
 
 func _on_member_died(s: Soldier) -> void:
-	Events.say("%s ist gefallen!" % s.soldier_name, 4.0)
+	Events.say(tr("%s ist gefallen!") % s.soldier_name, 4.0)
 	if s == leader():
 		# Steuerung automatisch an den nächsten Lebenden übergeben
 		for k in range(1, members.size()):

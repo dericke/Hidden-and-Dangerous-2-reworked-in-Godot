@@ -89,8 +89,8 @@ func setup(m: Mission) -> void:
 	_overlay.add_child(_bar)
 	_help = Label.new()
 	_help.name = "TacticalHelp"
-	_help.text = ("TAKTISCHE KARTE · LMT Soldat wählen / Wegpunkt setzen (mehrere je Soldat) · Shift mehrere · RMT Auswahl aufheben" +
-		" · Rad Kamera 1×–16× · WASD verschieben · %s folgen · %s halten · M schließen") % [
+	_help.text = (tr("TAKTISCHE KARTE · LMT Soldat wählen / Wegpunkt setzen (mehrere je Soldat) · Shift mehrere · RMT Auswahl aufheben") +
+		tr(" · Rad Kamera 1×–16× · WASD verschieben · %s folgen · %s halten · M schließen")) % [
 		InputSetup.binding_text("order_follow"), InputSetup.binding_text("order_hold")]
 	_help.add_theme_font_size_override("font_size", 14)
 	_help.add_theme_color_override("font_color", Color(0.95, 0.9, 0.7))
@@ -459,7 +459,7 @@ func _click(screen: Vector2, additive: bool) -> void:
 		if not additive:
 			selected.clear()
 		if hit == mission.squad.leader():
-			Events.say("%s wird direkt gesteuert." % hit.soldier_name, 2.0)
+			Events.say(tr("%s wird direkt gesteuert.") % hit.soldier_name, 2.0)
 		elif selected.has(hit):
 			selected.erase(hit)
 		else:
@@ -486,7 +486,7 @@ func _click(screen: Vector2, additive: bool) -> void:
 		var off := Vector3(cos(i * 2.1), 0, sin(i * 2.1)) * (1.5 if i > 0 else 0.0)
 		add_waypoint(s, pos + off)
 		i += 1
-	Events.say("Plan: %d Soldat(en), Wegpunkt gesetzt" % selected.size(), 2.0)
+	Events.say(tr("Plan: %d Soldat(en), Wegpunkt gesetzt") % selected.size(), 2.0)
 
 
 func _order(o: int) -> void:
@@ -494,7 +494,7 @@ func _order(o: int) -> void:
 	for s in targets:
 		clear_plan(s)
 		mission.squad.order_one(s, o)
-	Events.say("Befehl: %s" % SquadBrain.ORDER_NAMES[o], 2.0)
+	Events.say(tr("Befehl: %s") % tr(SquadBrain.ORDER_NAMES[o]), 2.0)
 
 
 # --- Pläne (mehrere Wegpunkte je Soldat) -------------------------------------------------------------
@@ -716,5 +716,5 @@ func _draw_overlay() -> void:
 			_overlay.draw_dashed_line(sp, tp, col, 1.5, 6.0)
 			_overlay.draw_circle(tp, 3.0, col)
 	var info_y: float = (_help.position.y + _help.get_combined_minimum_size().y + 20.0) if _help.visible else 30.0
-	_overlay.draw_string(font, Vector2(16, info_y), "Kamera %s · %d m Bildhöhe%s" % [["1×", "2×", "4×", "8×", "16×"][_zoom_i],
-		int(ZOOMS[_zoom_i]), " · ECHTZEIT" if realtime else ""], HORIZONTAL_ALIGNMENT_LEFT, -1, 14, Color(0.95, 0.9, 0.7))
+	_overlay.draw_string(font, Vector2(16, info_y), tr("Kamera %s · %d m Bildhöhe%s") % [["1×", "2×", "4×", "8×", "16×"][_zoom_i],
+		int(ZOOMS[_zoom_i]), tr(" · ECHTZEIT") if realtime else ""], HORIZONTAL_ALIGNMENT_LEFT, -1, 14, Color(0.95, 0.9, 0.7))

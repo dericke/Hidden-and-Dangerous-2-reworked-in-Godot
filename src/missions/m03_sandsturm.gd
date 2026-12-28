@@ -197,7 +197,7 @@ func _spawn_actors() -> void:
 func _setup_objectives() -> void:
 	for i in flak_sites.size():
 		var id := StringName("flak_%d" % i)
-		add_objective(id, "%s sprengen" % flak_sites[i].target_name)
+		add_objective(id, tr("%s sprengen") % flak_sites[i].target_name)
 		flak_sites[i].destroyed.connect(complete_objective.bind(id))
 	add_objective(&"plans", "Lagepläne aus dem Stabsquartier sichern")
 	add_objective(&"extract", "Sammelpunkt in der Wüste (Südwest) erreichen")
@@ -224,4 +224,4 @@ func _on_tick(_delta: float) -> void:
 			complete_objective(&"extract")
 			if objective(&"stealth").state == Objective.State.ACTIVE:
 				complete_objective(&"stealth")
-			finish(true, "Flak ausgeschaltet, Pläne gesichert. %d von %d Männern zurück." % [alive.size(), squad.members.size()])
+			finish(true, tr("Flak ausgeschaltet, Pläne gesichert. %d von %d Männern zurück.") % [alive.size(), squad.members.size()])

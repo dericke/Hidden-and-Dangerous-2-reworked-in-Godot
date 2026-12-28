@@ -725,7 +725,7 @@ func _allowed_items() -> void:
 			lines.append("%s : %d" % [_t(2731, "Anzahl der Kugeln im Magazin"), int(wd.get("magazine", 0))])
 			lines.append("%s : %.2f m/s" % [_t(2732, "Schussgeschwindigkeit"), float(wd.get("muzzle_velocity", 0.0))])
 		if not al.is_empty():
-			lines.append("Lager : %d" % maxi(MpLoadout.remaining(inv, al, ui_team(), sel_item), 0))
+			lines.append(tr("Lager : %d") % maxi(MpLoadout.remaining(inv, al, ui_team(), sel_item), 0))
 		text_at("text_weapons info", "\n".join(lines), 12, HORIZONTAL_ALIGNMENT_LEFT, INK, true)
 	elif user_sel < 0:
 		text_at("text_weapons info", MpClasses.description(cls), 11, HORIZONTAL_ALIGNMENT_LEFT, INK, true).name = "ClassDesc"

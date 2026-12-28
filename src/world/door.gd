@@ -70,7 +70,7 @@ func set_open(o: bool, instant := false) -> void:
 
 
 func _update_prompt() -> void:
-	prompt = "Tür schließen" if is_open else "Tür öffnen"
+	prompt = tr("Tür schließen") if is_open else tr("Tür öffnen")
 
 
 func serialize() -> Dictionary:

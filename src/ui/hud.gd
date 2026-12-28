@@ -164,7 +164,7 @@ func show_selection(title: String, items: Array, index: int) -> void:
 		_sel_panel.add_child(_sel_box)
 	for c in _sel_box.get_children():
 		c.queue_free()
-	_sel_box.add_child(_label(title.to_upper() + "   (Linksklick: wählen)", 15, C_TEXT))
+	_sel_box.add_child(_label(title.to_upper() + tr("   (Linksklick: wählen)"), 15, C_TEXT))
 	for i in items.size():
 		var it: Dictionary = items[i]
 		var cnt := int(it.get("count", -1))
@@ -387,24 +387,24 @@ func _process(_delta: float) -> void:
 			_ammo_label.text = "%d" % w.total_ammo()
 		else:
 			_ammo_label.text = "%d / %d" % [w.in_mag, w.reserve]
-		_mode_label.text = "NACHLADEN…" if w.is_reloading() else w.fire_mode_text()
-		_mode_label.text += "  ·  Verband: %d" % s.medkits
+		_mode_label.text = tr("NACHLADEN…") if w.is_reloading() else w.fire_mode_text()
+		_mode_label.text += tr("  ·  Verband: %d") % s.medkits
 	else:
 		_weapon_label.text = "unbewaffnet"
 		_ammo_label.text = ""
 		_mode_label.text = ""
-	var stance_txt: String = ["Stehend", "Hockend", "Liegend"][s.stance]
-	var move_txt: String = ["Gehen", "Sprint", "Schleichen", "Laufen"][s.move_mode]
-	var cam_txt := "1. Person" if mission.rig.mode == CameraRig.Mode.FIRST else "3. Person"
+	var stance_txt: String = [tr("Stehend"), tr("Hockend"), tr("Liegend")][s.stance]
+	var move_txt: String = [tr("Gehen"), tr("Sprint"), tr("Schleichen"), tr("Laufen")][s.move_mode]
+	var cam_txt := tr("1. Person") if mission.rig.mode == CameraRig.Mode.FIRST else tr("3. Person")
 	if s.using_binoculars:
 		cam_txt = "Fernglas"
 	if s.disguised:
-		cam_txt += " · GETARNT" if s.seconds_since_shot() > 6.0 else " · TARNUNG AUFGEFLOGEN"
+		cam_txt += tr(" · GETARNT") if s.seconds_since_shot() > 6.0 else tr(" · TARNUNG AUFGEFLOGEN")
 	_stance_label.text = "%s · %s · %s" % [s.soldier_name, stance_txt, move_txt] + "   [%s]" % cam_txt
 	if s.vehicle != null:
 		var v: Vehicle = s.vehicle
-		_stance_label.text = "%s · %s (%s) · %d km/h · Zustand %d %%" % [s.soldier_name, v.vehicle_name,
-			"Fahrer" if s.seat_index == 0 else "Mitfahrer", int(v.speed_kmh()), int(100.0 * v.health / v.max_health)]
+		_stance_label.text = tr("%s · %s (%s) · %d km/h · Zustand %d %%") % [s.soldier_name, tr(v.vehicle_name),
+			tr("Fahrer") if s.seat_index == 0 else tr("Mitfahrer"), int(v.speed_kmh()), int(100.0 * v.health / v.max_health)]
 	_health_bar.value = s.health
 	_stamina_bar.value = s.stamina
 	# Entdeckungsanzeige: höchste Aufmerksamkeit eines Gegners auf den Spieler
@@ -414,7 +414,7 @@ func _process(_delta: float) -> void:
 			var per: Perception = e.get_node("Perception")
 			vis = maxf(vis, per.awareness.get(s, 0.0))
 	_vis_bar.value = vis * 100.0
-	_vis_label.text = "ENTDECKT" if vis >= 1.0 else "Entdeckung"
+	_vis_label.text = tr("ENTDECKT") if vis >= 1.0 else tr("Entdeckung")
 	var deg := int(round(fposmod(rad_to_deg(-s.look_yaw), 360.0)))
 	var dirs := ["N", "NO", "O", "SO", "S", "SW", "W", "NW"]
 	_compass.text = "%s  %03d°" % [dirs[int(round(deg / 45.0)) % 8], deg]
@@ -425,18 +425,18 @@ func _process(_delta: float) -> void:
 		_compass.visible = not Net.minimap_enabled()
 	_alarm_label.visible = mission.alarm_raised
 	var it := mission.controller.interact_target
-	_prompt.text = "[%s] %s" % [InputSetup.binding_text("interact"), it.prompt] if it else ""
+	_prompt.text = "[%s] %s" % [InputSetup.binding_text("interact"), tr(it.prompt)] if it else ""
 	var orig_bar := orig_hud != null and orig_hud.has_progress_bar()
 	if (s.heal_time_left > 0.0 or (s.work_left > 0.0 and s.work_total > 0.0)) and orig_bar:
 		_prompt.text = ""   # Original-Fortschrittsbalken (B-003) zeigt Arbeit/Verband – keine doppelte Zeile
 	elif s.heal_time_left > 0.0:
-		_prompt.text = "Verband wird angelegt … %.1f s" % s.heal_time_left
+		_prompt.text = tr("Verband wird angelegt … %.1f s") % s.heal_time_left
 	elif s.work_left > 0.0 and s.work_total > 0.0:
 		# Fortschritt einer Arbeit (Entschärfen): Balken aus 10 Feldern + Restzeit
 		var k := clampi(int((1.0 - s.work_left / s.work_total) * 10.0), 0, 10)
 		_prompt.text = "%s  [%s%s]  %.1f s" % [s.work_label, "|".repeat(k), ".".repeat(10 - k), s.work_left]
 	elif s.vehicle != null:
-		_prompt.text = "[%s] Aussteigen" % InputSetup.binding_text("interact")
+		_prompt.text = tr("[%s] Aussteigen") % InputSetup.binding_text("interact")
 	var optic: int = mission.rig.optic_overlay() if mission.rig else (4 if s.using_binoculars else -1)
 	_update_optic(optic)
 	_update_vehicle_sight(mission.rig != null and mission.rig.has_method("vehicle_sight_active") and mission.rig.vehicle_sight_active())
@@ -564,12 +564,12 @@ func _update_team() -> void:
 		elif active:
 			row[2].text = "◄ gesteuert"
 		else:
-			var roe := "Feuer frei" if b.roe == SquadBrain.ROE.FIRE_AT_WILL else "Feuer halten"
-			row[2].text = "%s · %s" % [b.order_name(), roe]
+			var roe := tr("Feuer frei") if b.roe == SquadBrain.ROE.FIRE_AT_WILL else tr("Feuer halten")
+			row[2].text = "%s · %s" % [tr(b.order_name()), roe]
 
 
 func _refresh_objectives() -> void:
-	var lines := ["MISSIONSZIELE"]
+	var lines := [tr("MISSIONSZIELE")]
 	for o in mission.objectives:
 		if o.state == Objective.State.INACTIVE:
 			continue
@@ -578,8 +578,8 @@ func _refresh_objectives() -> void:
 			mark = "[x]"
 		elif o.state == Objective.State.FAILED:
 			mark = "[-]"
-		lines.append("%s %s%s" % [mark, o.text, " (optional)" if o.optional else ""])
-	lines.append("Formation: %s" % SquadManager.FORMATION_NAMES[mission.squad.formation])
+		lines.append("%s %s%s" % [mark, tr(o.text), tr(" (optional)") if o.optional else ""])
+	lines.append(tr("Formation: %s") % tr(SquadManager.FORMATION_NAMES[mission.squad.formation]))
 	_obj_label.text = "\n".join(lines)
 
 
@@ -609,5 +609,5 @@ func _on_message(text: String, seconds: float) -> void:
 
 
 func _on_finished(success: bool, reason: String) -> void:
-	_center_label.text = ("AUFTRAG ERFÜLLT" if success else "AUFTRAG GESCHEITERT") + "\n" + reason
+	_center_label.text = (tr("AUFTRAG ERFÜLLT") if success else tr("AUFTRAG GESCHEITERT")) + "\n" + tr(reason)
 	_center_label.add_theme_color_override("font_color", Color(0.8, 0.9, 0.6) if success else C_ALERT)

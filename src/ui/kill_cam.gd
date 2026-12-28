@@ -90,12 +90,12 @@ func info_text() -> String:
 	if not is_instance_valid(k):
 		return ""
 	var w: Weapon = k.current_weapon()
-	var wname: String = w.data.display_name if w and w.data else ""
+	var wname: String = tr(w.data.display_name) if w and w.data else ""
 	if cause != "":
 		var wd: WeaponData = WeaponDB.get_weapon(StringName(cause))
 		if wd:
-			wname = wd.display_name
-	return "KILL-CAM\n%s   –   %s\n%.0f m   –   %d LP\n(Feuer/Leertaste: überspringen)" % [String(k.soldier_name), wname,
+			wname = tr(wd.display_name)
+	return tr("KILL-CAM\n%s   –   %s\n%.0f m   –   %d LP\n(Feuer/Leertaste: überspringen)") % [String(k.soldier_name), wname,
 		k.global_position.distance_to(_corpse), int(ceil(maxf(k.health, 0.0)))]
 
 

@@ -33,7 +33,7 @@ func selection_items() -> Array:
 		var out: Array = []
 		for i in mini(v.seats.size(), v.occupants.size()):
 			var occ = v.occupants[i]
-			var who := "" if not is_instance_valid(occ) else (" (du)" if occ == active else " – %s" % occ.soldier_name)
+			var who := "" if not is_instance_valid(occ) else (tr(" (du)") if occ == active else " – %s" % occ.soldier_name)
 			out.append({"key": "seat:%d" % i, "label": v.seat_name(i) + who, "count": -1,
 				"enabled": not is_instance_valid(occ) or occ == active})
 		return out
@@ -87,7 +87,7 @@ func close_selection() -> void:
 func _show_selection(items: Array) -> void:
 	var hud = mission.get("hud") if mission else null
 	if hud and hud.has_method("show_selection"):
-		hud.show_selection("Sitzplatz" if active.vehicle != null else "Ausrüstung", items, selection_index)
+		hud.show_selection(tr("Sitzplatz") if active.vehicle != null else tr("Ausrüstung"), items, selection_index)
 
 
 func _process(delta: float) -> void:
@@ -297,7 +297,7 @@ func _unhandled_input(event: InputEvent) -> void:
 	elif event.is_action_pressed("fire_mode"):
 		var w := active.current_weapon()
 		if w and w.toggle_fire_mode():
-			Events.say("Feuermodus: %s" % w.fire_mode_text(), 1.5)
+			Events.say(tr("Feuermodus: %s") % w.fire_mode_text(), 1.5)
 	elif event.is_action_pressed("interact"):
 		if active.ladder_dismount():
 			return                                         # erneutes Benutzen auf der Leiter: absteigen
@@ -333,12 +333,12 @@ func _unhandled_input(event: InputEvent) -> void:
 	elif event.is_action_pressed("order_move"):
 		var p := rig.crosshair_point(150.0)
 		squad.order_all(SquadBrain.Order.MOVE, p)
-		Events.say("Befehl: Dorthin bewegen (%d m)" % int(active.global_position.distance_to(p)), 2.0)
+		Events.say(tr("Befehl: Dorthin bewegen (%d m)") % int(active.global_position.distance_to(p)), 2.0)
 	elif event.is_action_pressed("order_grenade"):
 		var gp := rig.crosshair_point(60.0)
 		var thrower := squad.order_grenade(gp)
 		if thrower:
-			Events.say("Befehl: %s, Granate dorthin (%d m)" % [thrower.soldier_name, int(thrower.global_position.distance_to(gp))], 2.0)
+			Events.say(tr("Befehl: %s, Granate dorthin (%d m)") % [thrower.soldier_name, int(thrower.global_position.distance_to(gp))], 2.0)
 		else:
 			Events.say("Niemand im Trupp hat noch Granaten.", 2.0)
 	elif event.is_action_pressed("order_follow"):
@@ -349,16 +349,16 @@ func _unhandled_input(event: InputEvent) -> void:
 		Events.say("Befehl: Position halten", 2.0)
 	elif event.is_action_pressed("order_roe"):
 		var r := squad.toggle_roe()
-		Events.say("Befehl: %s" % ("Feuer frei" if r == SquadBrain.ROE.FIRE_AT_WILL else "Feuer halten"), 2.0)
+		Events.say(tr("Befehl: %s") % (tr("Feuer frei") if r == SquadBrain.ROE.FIRE_AT_WILL else tr("Feuer halten")), 2.0)
 	elif event.is_action_pressed("order_formation"):
-		Events.say("Formation: %s" % squad.cycle_formation(), 2.0)
+		Events.say(tr("Formation: %s") % tr(squad.cycle_formation()), 2.0)
 	elif event.is_action_pressed("order_stance"):
 		var st := active.stance
 		for m in squad.members:
 			var b := squad.brain_of(m)
 			if b and m != active:
 				b.stance_override = st if b.stance_override != st else -1
-		Events.say("Befehl: Haltung %s" % ["Stehen", "Hocken", "Liegen"][st], 2.0)
+		Events.say(tr("Befehl: Haltung %s") % [tr("Stehen"), tr("Hocken"), tr("Liegen")][st], 2.0)
 
 
 ## B-015: Grundgangart des gesteuerten Soldaten (Original GESCHW. ERHÖHEN/VERRING.). Standard Laufschritt (Vorgabe
@@ -371,7 +371,7 @@ var gait: int = Soldier.MoveMode.JOG
 func _step_gait(dir: int) -> void:
 	var i := clampi(GAIT_STEPS.find(gait) + dir, 0, GAIT_STEPS.size() - 1)
 	gait = GAIT_STEPS[i]
-	Events.say("Gangart: %s" % GAIT_NAMES[i], 1.2)
+	Events.say(tr("Gangart: %s") % tr(GAIT_NAMES[i]), 1.2)
 
 
 ## „SOLDAT n WÄHLEN“ (F1–F4, [D] 24.10.2026), zusammengeführt mit dem Soldatenwechsel:
@@ -395,13 +395,13 @@ func _on_select_soldier(i: int) -> void:
 	if i == _last_select and gap <= DOUBLE_TAP:
 		_last_select = -1
 		if squad.set_active(i):              # entfernt auch die Markierung des Übernommenen
-			Events.say("Übernommen: %s" % s.soldier_name, 1.5)
+			Events.say(tr("Übernommen: %s") % s.soldier_name, 1.5)
 		return
 	_last_select = i
 	_last_select_t = now
 	_last_select_f = frame
 	if squad.toggle_select(i):
-		Events.say("%s %s" % [s.soldier_name, "markiert" if squad.is_selected(s) else "nicht mehr markiert"], 1.5)
+		Events.say("%s %s" % [s.soldier_name, tr("markiert") if squad.is_selected(s) else tr("nicht mehr markiert")], 1.5)
 
 
 ## Ausrüstungstasten 4–8 (equip_4…8): Teamplatz-unabhängige Auswahl wie in der Mausrad-Liste.

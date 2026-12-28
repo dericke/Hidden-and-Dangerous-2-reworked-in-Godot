@@ -279,7 +279,7 @@ func _physics_process(delta: float) -> void:
 			# 0.12.1: Rückmeldung statt stillem Ausbleiben (Regel an, aber Karte eng/überdacht bzw. Wartezeit)
 			if Net.is_online and multiplayer.is_server() and int(Net.rule("support_strike")) > 0:
 				if map_open:
-					Net._announce("Funk-Unterstützung: Funkgerät wird in %d min abgeworfen." % maxi(1, ceili(interval_s() / 60.0)))
+					Net._announce(tr("Funk-Unterstützung: Funkgerät wird in %d min abgeworfen.") % maxi(1, ceili(interval_s() / 60.0)))
 				else:
 					Net._announce("Funk-Unterstützung auf dieser Karte nicht verfügbar (kein offenes Gelände).")
 	_update_view()
@@ -331,9 +331,9 @@ func server_spawn() -> bool:
 		return false
 	_set_radio(1, kind, g + Vector3.UP * 0.05, 0)
 	if map_spots:
-		Net._announce("Funkgerät (%s) abgeworfen." % NAME[kind])
+		Net._announce(tr("Funkgerät (%s) abgeworfen.") % tr(NAME[kind]))
 	else:
-		Net._announce("Funkgerät (%s) in der Kartenmitte abgeworfen." % NAME[kind])
+		Net._announce(tr("Funkgerät (%s) in der Kartenmitte abgeworfen.") % tr(NAME[kind]))
 	_log("spawn")
 	return true
 
@@ -374,7 +374,7 @@ func server_call(id: int, kind: int, pos: Vector3) -> String:
 	var plane_dir := Vector3(cos(randf() * TAU), 0.0, 0.0)
 	plane_dir.z = sqrt(maxf(1.0 - plane_dir.x * plane_dir.x, 0.0)) * (1.0 if randf() < 0.5 else -1.0)
 	Net._sup_strike.rpc(kind, pos, id, DELAY_S, plane_dir)
-	Net._announce("%s von %s angefordert!" % [NAME[kind], String(Net.players.get(id, {}).get("name", "?"))])
+	Net._announce(tr("%s von %s angefordert!") % [tr(NAME[kind]), String(Net.players.get(id, {}).get("name", "?"))])
 	_log("call")
 	return ""
 
@@ -492,7 +492,7 @@ func apply_radio(state: int, kind: int, pos: Vector3, who: int) -> void:
 	radio_pos = pos
 	carrier = who
 	if state == 2 and who == Net.my_id():
-		Events.say("%s aufgenommen – Ziffernblock 0: %s" % [SAS.text(1243 + kind, "Funkgerät"), Net.tx(7208, "Unterst. anf.")], 4.0)
+		Events.say(tr("%s aufgenommen – Ziffernblock 0: %s") % [SAS.text(1243 + kind, "Funkgerät"), Net.tx(7208, "Unterst. anf.")], 4.0)
 	if state != 2 or who != Net.my_id():
 		menu_open = false
 		_end_targeting()
@@ -582,7 +582,7 @@ func show_strike(kind: int, pos: Vector3, caller: int, delay: float, plane_dir: 
 	markers_shown += 1
 	var mk := _ring(pos, float(RADIUS[kind]), Color(1.0, 0.15, 0.1))
 	_markers.append([mk, Time.get_ticks_msec() + int((delay + float(WAVES[kind]) * float(WAVE_GAP_S[kind]) + 1.0) * 1000.0)])
-	_strike_label = "%s in %%d s" % NAME[kind]
+	_strike_label = tr("%s in %%d s") % tr(NAME[kind])
 	_strike_label_until = Time.get_ticks_msec() + int(delay * 1000.0)
 	if kind == KIND_AIR:
 		_fly_plane(pos, delay, plane_dir)
@@ -859,9 +859,9 @@ func _update_view() -> void:
 			_preview.visible = false
 	_hint.visible = carrying()
 	if targeting >= 0:
-		_hint.text = "%s: Ziel anvisieren – Linksklick bestätigt, Rechtsklick bricht ab" % NAME[targeting]
+		_hint.text = tr("%s: Ziel anvisieren – Linksklick bestätigt, Rechtsklick bricht ab") % tr(NAME[targeting])
 	else:
-		_hint.text = "%s – Ziffernblock 0: %s" % [SAS.text(1243 + radio_kind, "Funkgerät"), Net.tx(7208, "Unterst. anf.")]
+		_hint.text = tr("%s – Ziffernblock 0: %s") % [SAS.text(1243 + radio_kind, "Funkgerät"), Net.tx(7208, "Unterst. anf.")]
 	_menu.visible = menu_open
 	if menu_open:
 		_menu.text = "\n".join(menu_lines())
@@ -880,7 +880,7 @@ class RadioItem extends Interactable:
 	func _ready() -> void:
 		super._ready()
 		persistent_id = "support_radio"
-		prompt = "%s: Aufheben" % SAS.text(1243 + kind, "Funkgerät")
+		prompt = tr("%s: Aufheben") % SAS.text(1243 + kind, "Funkgerät")
 
 	func can_interact(s: Soldier) -> bool:
 		return enabled and visible and is_instance_valid(host) and host.radio_state == 1 \

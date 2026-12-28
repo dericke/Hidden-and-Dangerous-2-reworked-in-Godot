@@ -657,14 +657,14 @@ class OrigDoor extends Interactable:
 		elif locked:
 			prompt = "%s: %s" % [label, OrigInteractive.text(TXT_PICK if lockpickable else TXT_UNLOCK, "Aufschließen")]
 		else:
-			prompt = "%s: %s" % [label, OrigInteractive.text(TXT_CLOSE if is_open else TXT_OPEN, "Schließen" if is_open else "Öffnen")]
+			prompt = "%s: %s" % [label, OrigInteractive.text(TXT_CLOSE if is_open else TXT_OPEN, "Schließen" if is_open else tr("Öffnen"))]
 
 	func interact(s: Soldier) -> void:
 		if locked:
 			if key_item >= 0 and OrigInteractive.has_item(s, key_item):
 				locked = false
 				_snd("unlock")
-				Events.say("%s aufgeschlossen." % label, 2.0)
+				Events.say(tr("%s aufgeschlossen.") % label, 2.0)
 			elif lockpickable:
 				# Dauer aus der Fertigkeit Schlösser (Original: Getter 8, Text 7073)
 				_picker = s
@@ -675,7 +675,7 @@ class OrigDoor extends Interactable:
 				if _snd("lockpick") == null:
 					OrigAudio.play_group(OrigAudio.CAT_MISC, OrigAudio.MISC_LOCKPICK, global_position, self)
 			else:
-				Events.say("%s ist verschlossen." % label, 2.0)
+				Events.say(tr("%s ist verschlossen.") % label, 2.0)
 				if _snd("locked_rattle") == null:
 					_snd("wrong_key")
 				Events.emit_noise(global_position, 6.0, s, s.team, &"door")
@@ -850,7 +850,7 @@ func _ladder(e: Dictionary) -> void:
 		var fd: Array = e.get("facing_dir_world_?", [])
 		if fd.size() == 3:
 			l.facing = Vector3(fd[0], fd[1], fd[2])
-		l.prompt = "%s: %s" % [label, text(TXT_USE, "Benutzen")]
+		l.prompt = "%s: %s" % [label, text(TXT_USE, tr("Benutzen"))]
 		mission.dynamic_root.add_child(l)
 		l.global_position = top if at_top else bottom
 	stats.ladders += 1
@@ -944,7 +944,7 @@ class OrigSwitch extends Interactable:
 		state = clampi(int(p.get("initial_state", 1)), 1, 3) if not radio else int(p.get("state", 1))
 		required_item = int(p.get("required_item", -1))
 		global_position = OrigInteractive.world_aabb(frame).get_center()
-		prompt = "%s: %s" % [OrigInteractive.text(int(p.get("label_text", 7155 if not radio else -1)), "Funkgerät" if radio else "Schalter"),
+		prompt = "%s: %s" % [OrigInteractive.text(int(p.get("label_text", 7155 if not radio else -1)), tr("Funkgerät") if radio else tr("Schalter")),
 			OrigInteractive.text(TXT_USE, "Benutzen")]
 		_show()
 
@@ -1071,7 +1071,7 @@ class OrigExplosive extends Interactable:
 					if _work_kind == "plant":
 						OrigInteractive.take_item(_worker, required_item)
 						set_actor_state(1)
-						Events.say("%s: Ladung angebracht%s." % [label, " (%d s)" % int(timer) if has_timer else ""], 3.0)
+						Events.say(tr("%s: Ladung angebracht%s.") % [label, " (%d s)" % int(timer) if has_timer else ""], 3.0)
 					else:
 						set_actor_state(0)
 		if countdown > 0.0:
@@ -1367,7 +1367,7 @@ class OrigCrate extends Interactable:
 		stock = stock_initial
 		airdrop_delay = float(p.get("airdrop_delay_s", p.get("u134_?", -1)))
 		global_position = OrigInteractive.world_aabb(frame).get_center()
-		prompt = "%s: %s" % [OrigInteractive.text(int(p.get("label_text", 1305)), "Kiste"), OrigInteractive.text(TXT_AMMO, "Munition nehmen")]
+		prompt = "%s: %s" % [OrigInteractive.text(int(p.get("label_text", 1305)), tr("Kiste")), OrigInteractive.text(TXT_AMMO, "Munition nehmen")]
 		var flags := int(p.get("initial_flags", p.get("u120_?", 1)))
 		_apply_state(flags & 1)
 
@@ -1437,7 +1437,7 @@ class OrigCrate extends Interactable:
 			for it in lst:
 				if int(it) >= 0:
 					names.append(OrigInteractive.give_item(s, int(it)))
-			Events.say("Munition entnommen (%d Schuss)%s." % [got, (": " + ", ".join(names)) if not names.is_empty() else ""], 2.0)
+			Events.say(tr("Munition entnommen (%d Schuss)%s.") % [got, (": " + ", ".join(names)) if not names.is_empty() else ""], 2.0)
 		super.interact(s)
 
 	## Spielstand wie Original (0x5FD2EF/0x5FD763): Laufzeitbestand +0x130 und Zustand
@@ -1478,7 +1478,7 @@ class OrigPlace extends Interactable:
 		persistent_id = "oplace_" + String(e["name"])
 		var p: Dictionary = e.get("params", {})
 		global_position = OrigInteractive.world_aabb(frame).get_center()
-		prompt = "%s: %s" % [OrigInteractive.text(int(p.get("label_text", -1)), "Ziel"),
+		prompt = "%s: %s" % [OrigInteractive.text(int(p.get("label_text", -1)), tr("Ziel")),
 			OrigInteractive.text(action_text, "Dokumente platzieren" if documents else "Foto machen")]
 		frame.set_meta("actor_state", 0)
 
@@ -1493,7 +1493,7 @@ class OrigPlace extends Interactable:
 		state = 1
 		frame.set_meta("actor_state", 1)
 		host.runtime.notify(frame, "ONUSE")
-		Events.say("Erledigt: %s" % prompt, 2.5)
+		Events.say(tr("Erledigt: %s") % prompt, 2.5)
 		super.interact(s)
 
 	func set_actor_state(n: int) -> void:
@@ -2077,7 +2077,7 @@ class OrigEmplacement extends Interactable:
 		ammo_mags = maxi((e.get("inventory", []) as Array).size(), 2)
 		global_position = frame.global_position + Vector3.UP * 0.5
 		frame.set_meta("actor_state", 3)
-		prompt = "%s: %s" % [data.display_name, OrigInteractive.text(TXT_USE, "Benutzen")]
+		prompt = "%s: %s" % [tr(data.display_name), OrigInteractive.text(TXT_USE, "Benutzen")]
 		add_to_group("emplacements")
 		_pose_nodes()        # Ruhelage der Seitenrichtung vor dem ersten Schwenk merken
 
@@ -2130,7 +2130,7 @@ class OrigEmplacement extends Interactable:
 		s.stance_request = stance
 		s._on_weapon_switched()
 		_pose_begin(s)
-		prompt = "%s: verlassen" % data.display_name
+		prompt = tr("%s: verlassen") % tr(data.display_name)
 
 	func dismount() -> void:
 		if gunner == null:
@@ -2147,7 +2147,7 @@ class OrigEmplacement extends Interactable:
 		s.mounted = null
 		s._on_weapon_switched()
 		gunner = null
-		prompt = "%s: %s" % [data.display_name, OrigInteractive.text(TXT_USE, "Benutzen")]
+		prompt = "%s: %s" % [tr(data.display_name), OrigInteractive.text(TXT_USE, "Benutzen")]
 
 	func _physics_process(delta: float) -> void:
 		_kick = move_toward(_kick, 0.0, delta * 12.0)
@@ -2284,7 +2284,7 @@ class OrigWorldItem extends Interactable:
 			vis = mi
 		add_child(vis)
 		var txt := int(info.get("text_id", -1))
-		prompt = "%s: %s" % [OrigInteractive.text(txt, String(info.get("name", "Gegenstand"))), "Aufheben"]
+		prompt = "%s: %s" % [OrigInteractive.text(txt, String(info.get("name", tr("Gegenstand")))), tr("Aufheben")]
 		persistent_id = "oitem_%d_%d_%d" % [item, int(global_position.x * 10), int(global_position.z * 10)]
 		# Original: Frame trägt den Modellnamen (Skripte: FRM_FindFrame(x, "item_slozka3"); ITEM_Teleport)
 		if model != "":
@@ -2293,7 +2293,7 @@ class OrigWorldItem extends Interactable:
 
 	func interact(s: Soldier) -> void:
 		var nm := OrigInteractive.give_item(s, item)
-		Events.say("%s aufgehoben: %s" % [s.soldier_name, nm], 2.5)
+		Events.say(tr("%s aufgehoben: %s") % [s.soldier_name, nm], 2.5)
 		enabled = false
 		visible = false
 		super.interact(s)
