@@ -278,10 +278,14 @@ func watch_track(frame: Node3D, track_name: String, parent: Node3D = null) -> fl
 	if frame == null or keys.is_empty():
 		return 0.0
 	var tw := create_tween()
-	var start_parent := parent.global_position if parent else Vector3.ZERO
+	var first := _vec(keys[0]["pos"])
 	var total := 0.0
-	frame.global_position = _vec(keys[0]["pos"])
-	frame.quaternion = _quat(keys[0]["rot"])
+	if parent:
+		_track_step(0.0, frame, Transform3D(Basis(_quat(keys[0]["rot"])), first),
+			Transform3D(Basis(_quat(keys[0]["rot"])), first), parent, first)
+	else:
+		frame.global_position = first
+		frame.quaternion = _quat(keys[0]["rot"])
 	for i in range(1, keys.size()):
 		var a: Dictionary = keys[i - 1]
 		var b: Dictionary = keys[i]
@@ -290,14 +294,17 @@ func watch_track(frame: Node3D, track_name: String, parent: Node3D = null) -> fl
 		total += dur
 		var from := Transform3D(Basis(_quat(a["rot"])), _vec(a["pos"]))
 		var to := Transform3D(Basis(_quat(b["rot"])), _vec(b["pos"]))
-		tw.tween_method(_track_step.bind(frame, from, to, parent, start_parent), 0.0, 1.0, maxf(dur, 0.01))
+		tw.tween_method(_track_step.bind(frame, from, to, parent, first), 0.0, 1.0, maxf(dur, 0.01))
 	return total
 
 
-func _track_step(t: float, frame, from: Transform3D, to: Transform3D, parent, start_parent: Vector3) -> void:
+## Mit Eltern (FRM_WatchTrackWithParent) zählt die Spur ab ihrem ersten Punkt im Raum des Elternframes (Original
+## C_TrackPlayer::Update: (pos − Punkt 0) × Elternmatrix, Drehung ebenso) – ARCTIC1: Kamera im fliegenden Flugzeug.
+func _track_step(t: float, frame, from: Transform3D, to: Transform3D, parent, first: Vector3) -> void:
 	if not is_instance_valid(frame):
 		return
 	var x := from.interpolate_with(to, t)
 	if is_instance_valid(parent):
-		x.origin += (parent as Node3D).global_position - start_parent
+		x.origin -= first
+		x = (parent as Node3D).global_transform.orthonormalized() * x
 	(frame as Node3D).global_transform = x
