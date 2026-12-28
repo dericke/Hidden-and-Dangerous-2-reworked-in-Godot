@@ -2341,7 +2341,8 @@ var _skip_label: Label
 var _snow: GPUParticles3D
 var auto_skip := false          ## Tests: Zwischensequenzen sofort überspringen
 var _cutscene_vms: Array = []   ## Skripte mit OnCutscene(n) der laufenden Sequenz (Schnelldurchlauf beim Überspringen)
-const CUTSCENE_FALLBACK_S := 90.0
+const CUTSCENE_FALLBACK_S := 90.0   ## [E] so lange ohne Fortschritt (weder Kameraanimation noch laufendes Delay) → Ende
+var _cut_stall := 0.0
 const CUT_IDLE_AFTER_CAMERA := 0.5   ## [E] Nachlauf nach Ende der Kameraanimation + Skriptablauf
 const CUT_IDLE_NO_CAMERA := 3.0      ## [E] ohne Kameraanimation: Sequenzskripte untätig so lange → Ende
 var _cut_idle := 0.0
@@ -2356,13 +2357,25 @@ func _cutscene_auto_end(delta: float) -> void:
 	if int(cs["active"]) > 0:
 		_cut_cam_used = true
 		_cut_idle = 0.0
+		_cut_stall = 0.0
 		return
+	var blocked := false
 	# auch das aufrufende Skript (CSC_RunCutscene) zählt: viele Sequenzen laufen direkt in ihm weiter
 	for v in _cutscene_vms + ([_cutscene_vm] if _cutscene_vm else []):
 		var lv := v as LsVM
 		if lv and not lv.terminated and (not lv.ended or lv.wait > 0.0 or lv.wait_until.is_valid() or not lv.events.is_empty()):
 			_cut_idle = 0.0
-			return
+			if lv.wait > 0.0:
+				_cut_stall = 0.0
+				return
+			blocked = true
+	if blocked:
+		# nur blockiert (z. B. auf HUMAN_Move): hängt ein Skript, endet die Sequenz trotzdem
+		_cut_stall += delta
+		if _cut_stall >= CUTSCENE_FALLBACK_S:
+			cutscene_end_reason = "fallback"
+			end_cutscene()
+		return
 	_cut_idle += delta
 	if _cut_idle >= (CUT_IDLE_AFTER_CAMERA if _cut_cam_used else CUT_IDLE_NO_CAMERA):
 		cutscene_end_reason = "camera" if _cut_cam_used else "scripts_idle"
@@ -2397,17 +2410,13 @@ func run_cutscene(n: int, vm: LsVM) -> void:
 	cutscene_id = n
 	# B-028/O-008: Sequenzen ohne CSC_EndCutscene (z. B. CZECH1 cuttrebissky) enden mit ihrer Kameraanimation
 	# (ls_anim, Länge = letztes Bild / 25) bzw. mit dem Ende ihrer Skriptabläufe (_cutscene_auto_end, [E]);
-	# 90 s bleiben nur als Rückfall
-	var my_n := n
+	# 90 s ohne Fortschritt bleiben als Rückfall (eine laufende Sequenz darf länger sein: ARCTIC1 rund 104 s)
 	_cut_idle = 0.0
+	_cut_stall = 0.0
 	_cut_cam_used = false
 	cut_frame.start()
 	cut_frame.fit(_cut_cam)
 	cutscene_end_reason = ""
-	get_tree().create_timer(CUTSCENE_FALLBACK_S, false).timeout.connect(func():
-		if in_cutscene and cutscene_id == my_n:
-			cutscene_end_reason = "fallback"
-			end_cutscene())
 	_cutscene_vm = vm
 	mission.controller.input_enabled = false
 	if mission.hud:
