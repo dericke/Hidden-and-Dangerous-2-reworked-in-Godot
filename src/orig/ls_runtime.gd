@@ -671,6 +671,8 @@ func call_api(vm: LsVM, fname: String, args: Array):
 				for c in fh.find_children("*", "Node3D", true, false):
 					var cn := String(c.name).to_lower()
 					if (fname == "CSC_FREEHANDS" and cn.begins_with("w_")) or (fname == "CSC_FREEBACKPACK" and cn.begins_with("b_")):
+						if String(fh.get_path_to(c)).contains("HelmetMount"):
+							continue      # head items are named b_… too (B_en_helmPAR3); they stay on
 						(c as Node3D).visible = false
 			return null
 		"CSC_FRAMESETSHADOW":
