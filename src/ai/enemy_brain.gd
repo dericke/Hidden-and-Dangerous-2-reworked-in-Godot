@@ -741,9 +741,11 @@ func setup(s: Soldier) -> void:
 
 ## Menu switch "prone_stays" (this fork): after this long in a calm state a prone enemy may get up again.
 const PRONE_CALM_S := 5.0
+## Shorter ways than this are crawled: getting up for them looked like standing up for nothing.
+const PRONE_CRAWL_M := 3.0
 
 
-## A prone enemy gets up only to go somewhere (checked by the soldier), when he cannot see his target from the ground,
+## A prone enemy gets up only to go somewhere farther off, when he cannot see his target from the ground,
 ## or once he has been calm for a while. Cutscenes pose their own figures.
 func _keep_prone() -> bool:
 	if not Settings.improvement("prone_stays") or Net.is_online or soldier.stance != Soldier.Stance.PRONE:
@@ -751,6 +753,8 @@ func _keep_prone() -> bool:
 	if runtime != null and runtime.in_cutscene:
 		return false
 	if (state == State.GUARD or state == State.PATROL) and _state_time >= PRONE_CALM_S:
+		return false
+	if not arrived(PRONE_CRAWL_M):
 		return false
 	if not (is_instance_valid(target) and target.alive):
 		return true

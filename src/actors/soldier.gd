@@ -101,7 +101,7 @@ var model: SoldierModel
 var _shape: CollisionShape3D
 var _capsule: CapsuleShape3D
 var _stance_lock := 0.0
-## Menüschalter „prone_stays“ (dieser Fork): liegend bleiben, solange es nirgends hingeht (setzt EnemyBrain).
+## Menüschalter „prone_stays“ (dieser Fork): liegend bleiben (setzt EnemyBrain).
 var stay_prone := false
 var _recoil := Vector2.ZERO          ## (pitch, yaw) Grad, wird vom Controller verbraucht
 var _step_accum := 0.0
@@ -607,7 +607,7 @@ func _update_stance(delta: float) -> void:
 	if stance_request < stance and not _has_headroom(stance_request):
 		stance_request = stance
 		return
-	if stay_prone and stance == Stance.PRONE and stance_request < stance and move_input == Vector3.ZERO:
+	if stay_prone and stance == Stance.PRONE and stance_request < stance:
 		return
 	var from := stance
 	stance = stance_request

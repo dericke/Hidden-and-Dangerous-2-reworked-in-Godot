@@ -30,10 +30,15 @@ func _run() -> void:
 	check(s.stance == Soldier.Stance.PRONE, "searching, not going anywhere: stays prone", str(s.stance))
 	await _ask(s, Soldier.Stance.CROUCH, 1.0)
 	check(s.stance == Soldier.Stance.PRONE, "does not rise to a crouch for no reason", str(s.stance))
-	s.move_input = Vector3.FORWARD
+	brain.move_to(s.global_position + Vector3(1.5, 0, 0))
+	s.stay_prone = brain._keep_prone()
+	await _ask(s, Soldier.Stance.STAND, 1.0)
+	check(s.stance == Soldier.Stance.PRONE, "a short way: stays down", str(s.stance))
+	brain.move_to(s.global_position + Vector3(12, 0, 0))
+	s.stay_prone = brain._keep_prone()
 	await _ask(s, Soldier.Stance.STAND, 1.5)
 	check(s.stance == Soldier.Stance.STAND, "gets up to go somewhere", str(s.stance))
-	s.move_input = Vector3.ZERO
+	brain.stop_moving()
 	await _ask(s, Soldier.Stance.PRONE, 1.5)
 	brain.state = EnemyBrain.State.GUARD
 	brain._state_time = 0.5
