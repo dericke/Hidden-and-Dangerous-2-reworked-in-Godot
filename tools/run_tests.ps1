@@ -48,6 +48,7 @@ $suites = @(
   @{ name = "test_ai_aim";   args = "--headless -- --mission=a1_blizzard --autoplay=test_ai --phase=aim" },   # 0.11.7 KI-Zielfehler 0x5722B0
   @{ name = "test_ai_ap6";   args = "--headless -- --mission=a1_blizzard --autoplay=test_ai --phase=ap6" },
   @{ name = "test_ai_fight"; args = "--headless -- --mission=a1_blizzard --autoplay=test_ai --phase=fight" },   # 0.13 Gefecht 0x548840
+  @{ name = "test_suspended_hidden"; args = "--headless -- --mission=m01_funkfeuer --autoplay=test_suspended_hidden" },
   @{ name = "test_b044";     args = "--headless -- --mission=a1_blizzard --autoplay=test_b044" },   # B-044 Gegner-Stillstand
   @{ name = "test_prone_stays"; args = "--headless -- --mission=m01_funkfeuer --autoplay=test_prone_stays" },
   @{ name = "test_pace_display"; args = "--headless -- --mission=a1_blizzard --autoplay=test_pace_display" },
