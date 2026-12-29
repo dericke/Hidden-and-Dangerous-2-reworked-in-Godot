@@ -739,6 +739,27 @@ func setup(s: Soldier) -> void:
 		capture_action = ca
 
 
+## Menu switch "prone_stays" (this fork): after this long in a calm state a prone enemy may get up again.
+const PRONE_CALM_S := 5.0
+
+
+## A prone enemy gets up only to go somewhere (checked by the soldier), when he cannot see his target from the ground,
+## or once he has been calm for a while. Cutscenes pose their own figures.
+func _keep_prone() -> bool:
+	if not Settings.improvement("prone_stays") or Net.is_online or soldier.stance != Soldier.Stance.PRONE:
+		return false
+	if runtime != null and runtime.in_cutscene:
+		return false
+	if (state == State.GUARD or state == State.PATROL) and _state_time >= PRONE_CALM_S:
+		return false
+	if not (is_instance_valid(target) and target.alive):
+		return true
+	var seen_at: Vector3 = perception.last_known.get(target, target.global_position) if perception else target.global_position
+	var q := PhysicsRayQueryParameters3D.create(soldier.global_position + Vector3.UP * Soldier.EYE_HEIGHT[Soldier.Stance.PRONE],
+		seen_at + Vector3.UP * 1.5, 1)
+	return soldier.get_world_3d().direct_space_state.intersect_ray(q).is_empty()
+
+
 func _physics_process(delta: float) -> void:
 	if soldier == null:
 		return
@@ -748,6 +769,7 @@ func _physics_process(delta: float) -> void:
 		soldier.move_input = Vector3.ZERO
 		soldier.trigger = false
 		return
+	soldier.stay_prone = _keep_prone()
 	if perception:
 		perception.orig_formula = _orig_rules() or Perception.orig_everywhere()   # B-021; G-004 Option: Wahrnehmungsformel des Originals nur in Originalmissionen offline
 	path_follow_fix = b044_fix()    # B-044: Wegfolge-Korrektur/Fortschrittswächter (AIBrain)
