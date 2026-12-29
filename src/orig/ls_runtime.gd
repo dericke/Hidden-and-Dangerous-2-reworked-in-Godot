@@ -1772,7 +1772,11 @@ func _human_activity(vm, fname: String, args: Array):
 			var fr: Node3D = _frame_arg(vm, args[0]) if fname == "HUMAN_ACTIVITY_SIT" and args.size() > 0 else null
 			if fr:
 				# Sitzplatz-Frame: Figur dorthin, Blick wie der Frame (Frame-Vorderseite −Z) [E]
-				s.global_position = fr.global_position
+				# The marker is at seat height, but the sitting and slumped animations are made for feet on the floor.
+				var at := fr.global_position
+				if absf(at.y - s.global_position.y) < 1.0:
+					at.y = s.global_position.y
+				s.global_position = at
 				var fwd := -fr.global_basis.z
 				fwd.y = 0.0
 				if fwd.length() > 0.01:
