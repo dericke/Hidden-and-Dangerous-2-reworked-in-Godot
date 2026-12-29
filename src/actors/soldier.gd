@@ -101,6 +101,8 @@ var model: SoldierModel
 var _shape: CollisionShape3D
 var _capsule: CapsuleShape3D
 var _stance_lock := 0.0
+const TURN_RATE := 7.0                  ## rad/s, wie AIBrain.engage
+var turn_goal := NAN                    ## laufende Wendung (turn_to)
 var _recoil := Vector2.ZERO          ## (pitch, yaw) Grad, wird vom Controller verbraucht
 var _step_accum := 0.0
 var _hitbox_rids: Array[RID] = []
@@ -552,6 +554,10 @@ func _physics_process(delta: float) -> void:
 	if using_binoculars:
 		trigger = false
 		aiming = false
+	if is_finite(turn_goal):
+		look_yaw = rotate_toward(look_yaw, turn_goal, TURN_RATE * delta)
+		if absf(angle_difference(look_yaw, turn_goal)) < 0.01 or is_player_controlled:
+			turn_goal = NAN
 	_update_stance(delta)
 	_update_movement(delta)
 	_fall_track(delta)
@@ -632,6 +638,15 @@ func _has_headroom(s: int) -> bool:
 	params.collision_mask = 1
 	params.exclude = [get_rid()]
 	return get_world_3d().direct_space_state.intersect_shape(params, 1).is_empty()
+
+
+## Wendung einer KI-Figur auf eine neue Blickrichtung: mit Schalter "npc_turn_limit" über mehrere Bilder statt sofort.
+func turn_to(yaw: float) -> void:
+	if is_player_controlled or Net.is_online or not Settings.improvement("npc_turn_limit"):
+		turn_goal = NAN
+		look_yaw = yaw
+	else:
+		turn_goal = yaw
 
 
 func stance_transitioning() -> bool:

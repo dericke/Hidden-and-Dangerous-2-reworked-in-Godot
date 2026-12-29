@@ -684,7 +684,7 @@ func _do_action(delta: float) -> bool:
 		"silent_kill":
 			var t := target as Node3D
 			if t is Soldier and (t as Soldier).alive:
-				look_at_point((t as Soldier).global_position + Vector3.UP, 1.0, 50.0)
+				soldier.turn_to(atan2(-((t as Soldier).global_position.x - soldier.global_position.x), -((t as Soldier).global_position.z - soldier.global_position.z)))
 				if soldier.weapons.size() > WeaponData.Slot.MELEE and soldier.weapons[WeaponData.Slot.MELEE] != null:
 					soldier.select_slot(WeaponData.Slot.MELEE)
 					soldier.trigger = true

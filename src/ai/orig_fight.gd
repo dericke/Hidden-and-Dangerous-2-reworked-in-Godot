@@ -673,7 +673,9 @@ func _attack(delta: float) -> void:
 ## Nach Ankunft zum Ziel wenden (Laufrichtung ≠ Zielrichtung, Sichtkegel ±50°) [E: Original wendet über die Haltungswahl].
 func _face_target() -> void:
 	if target_pos.is_finite():
-		brain.look_at_point(target_pos + Vector3.UP * 1.3, 1.0, 100.0)
+		var to := target_pos + Vector3.UP * 1.3 - brain.soldier.eye_position()
+		brain.soldier.turn_to(atan2(-to.x, -to.z))
+		brain.soldier.look_pitch = atan2(to.y, Vector2(to.x, to.z).length())
 
 
 func _cease() -> void:
