@@ -49,7 +49,11 @@ const SPEEDS := [
 ]
 const EYE_HEIGHT := [1.62, 1.05, 0.32]
 const CAPSULE_HEIGHT := [1.8, 1.2, 0.6]
-const STANCE_TIME := [0.0, 0.35, 0.9]   ## Wechselzeit in Haltung X hinein
+const STANCE_TIME := [0.0, 0.35, 0.9]   ## Wechselzeit in Haltung X hinein (nur noch im Netz)
+## Wechselzeit "von nach" = Länge der Original-Übergangsclips (st_dr … le_st) [E: Original spielt sie in dieser Zeit]
+const TRANSITION_S := {"01": 1.0, "10": 1.0, "12": 1.4, "21": 1.4, "02": 1.4, "20": 2.28}
+## Schalter "quick_stance": schnellere Wechsel für die gespielte Figur
+const QUICK_S := {"01": 0.4, "10": 0.4, "12": 1.0, "21": 1.2, "02": 1.0, "20": 1.2}
 ## Schrittgeräusch-Radius in m [Stance][MoveMode]
 const STEP_NOISE := [[7.0, 20.0, 2.5, 11.0], [4.0, 9.0, 1.5, 2.5], [1.5, 2.5, 1.0, 1.2]]
 const JUMP_VELOCITY := 4.2
@@ -101,6 +105,8 @@ var model: SoldierModel
 var _shape: CollisionShape3D
 var _capsule: CapsuleShape3D
 var _stance_lock := 0.0
+var _stance_from := 0                   ## Haltung vor dem laufenden Wechsel
+var _stance_dur := 0.0                  ## dessen Gesamtzeit
 var _recoil := Vector2.ZERO          ## (pitch, yaw) Grad, wird vom Controller verbraucht
 var _step_accum := 0.0
 var _hitbox_rids: Array[RID] = []
@@ -600,14 +606,21 @@ func _update_stance(delta: float) -> void:
 		var cw := current_weapon()
 		if cw and not is_instance_valid(mounted) and vehicle == null:
 			stance_request = maxi(stance_request, 2 - fire_stance_max(cw.data))
-	if stance_request == stance or _stance_lock > 0.0:
+	# Schnelle Wechsel lassen sich umkehren: erneut die alte Haltung verlangen
+	var reversing := _stance_lock > 0.0 and stance_request == _stance_from and _quick_stance()
+	if stance_request == stance or (_stance_lock > 0.0 and not reversing):
 		return
 	if stance_request < stance and not _has_headroom(stance_request):
 		stance_request = stance
 		return
 	var from := stance
 	stance = stance_request
-	_stance_lock = maxf(STANCE_TIME[stance], STANCE_TIME[from] * 0.8)
+	var dur := stance_time(from, stance)
+	if reversing:
+		dur *= 1.0 - _stance_lock / _stance_dur     # nur den schon gegangenen Weg zurück
+	_stance_from = from
+	_stance_dur = dur
+	_stance_lock = dur
 	_apply_capsule(stance)
 	stance_changed.emit(stance)
 	# Original-Figurenklänge (hd2.exe 0x84E938, Ereignisse 4/5/6 aus der Haltungsänderung 0x779F65)
@@ -634,6 +647,16 @@ func _has_headroom(s: int) -> bool:
 	return get_world_3d().direct_space_state.intersect_shape(params, 1).is_empty()
 
 
+func _quick_stance() -> bool:
+	return is_player_controlled and not Net.is_online and Settings.improvement("quick_stance")
+
+
+func stance_time(from: int, to: int) -> float:
+	if Net.is_online:
+		return maxf(STANCE_TIME[to], STANCE_TIME[from] * 0.8)
+	return (QUICK_S if _quick_stance() else TRANSITION_S)["%d%d" % [from, to]]
+
+
 func stance_transitioning() -> bool:
 	return _stance_lock > 0.0
 
@@ -655,6 +678,8 @@ func _update_movement(delta: float) -> void:
 	swimming = false
 	var wish := move_input.limit_length(1.0)
 	var speed: float = SPEEDS[stance][mode]
+	if stance_transitioning() and _stance_from > stance and not Net.is_online:
+		speed = SPEEDS[_stance_from][mode]   # noch beim Aufstehen: so langsam wie aus der tieferen Haltung
 	if aiming:
 		speed *= 0.6
 	if health < max_health * 0.35:
