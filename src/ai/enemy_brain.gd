@@ -47,7 +47,12 @@ var move_fire_range := 35.0
 var runtime: Node                 ## LsRuntime, falls die Mission Originalskripte nutzt
 var script_control := false       ## HUMAN_SETAIMODE_Zombie: nur Skript, keine eigene Taktik
 var zombie_mode := false          ## B-021: Original-Modus 0x400 (Zombie): Leine min(Sicht/3; 25) m, Suche 7–12 s
-var suspended := false            ## HUMAN_Suspend(true)
+## HUMAN_Suspend(true): friert die KI ein und nimmt die Figur aus der Welt (Soldier.set_suspended_hidden).
+var suspended := false:
+	set(v):
+		suspended = v
+		if soldier:
+			soldier.set_suspended_hidden(v)
 var stimuli_registered := true    ## ARC-4: für Reize angemeldet (Suspend ab, SETEVENTS(True)/EndScript an)
 var script_alarm_enabled := true  ## SetAlarmType(…, true/false)
 var script_stance := -1
