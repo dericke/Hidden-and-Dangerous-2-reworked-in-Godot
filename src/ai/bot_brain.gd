@@ -872,7 +872,7 @@ func _medic(_delta: float) -> bool:
 		move_to(best.global_position, Soldier.MoveMode.RUN if soldier.stamina > 40.0 else Soldier.MoveMode.JOG)
 		return true
 	stop_moving()
-	soldier.look_yaw = atan2(-(best.global_position.x - soldier.global_position.x), -(best.global_position.z - soldier.global_position.z))
+	soldier.turn_to(atan2(-(best.global_position.x - soldier.global_position.x), -(best.global_position.z - soldier.global_position.z)))
 	soldier.start_heal([best])
 	return true
 

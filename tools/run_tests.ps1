@@ -13,6 +13,7 @@ New-Item -ItemType Directory -Force "$proj\test_output" | Out-Null
 $suites = @(
   @{ name = "check_scripts"; args = "--headless -- --autoplay=check_scripts" },
   @{ name = "test_gameplay"; args = "--headless -- --mission=m01_funkfeuer --autoplay=test_gameplay" },
+  @{ name = "test_npc_turn_limit"; args = "--headless -- --mission=m01_funkfeuer --autoplay=test_npc_turn_limit" },
   @{ name = "test_stance_timing"; args = "--headless -- --mission=m01_funkfeuer --autoplay=test_stance_timing" },
   @{ name = "test_graphics"; args = "--headless -- --mission=m01_funkfeuer --autoplay=test_graphics" },
   @{ name = "test_systems";  args = "--headless -- --mission=m01_funkfeuer --autoplay=test_systems" },

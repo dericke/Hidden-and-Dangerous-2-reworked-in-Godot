@@ -359,11 +359,13 @@ func _open_doors_ahead(delta: float, dir: Vector3) -> void:
 
 
 func _turn_towards_dir(dir: Vector3, delta: float, speed: float) -> void:
+	soldier.turn_goal = NAN     # wer selbst lenkt, ersetzt eine laufende Wendung
 	var want := atan2(-dir.x, -dir.z)
 	soldier.look_yaw = rotate_toward(soldier.look_yaw, want, speed * delta)
 
 
 func look_at_point(p: Vector3, delta: float, speed := 5.0) -> void:
+	soldier.turn_goal = NAN
 	var to := p - soldier.eye_position()
 	var want_yaw := atan2(-to.x, -to.z)
 	var want_pitch := atan2(to.y, Vector2(to.x, to.z).length())
@@ -548,7 +550,7 @@ func throw_grenade_at(target: Vector3) -> bool:
 	var angle := atan((v * v - sqrt(disc)) / (g * d))
 	var hdir := flat.normalized()
 	var vel := Vector3(hdir.x * cos(angle), sin(angle), hdir.y * cos(angle)) * v
-	soldier.look_yaw = atan2(-to.x, -to.z)
+	soldier.turn_to(atan2(-to.x, -to.z))
 	soldier.throw_grenade(w, vel)
 	if soldier.team == Soldier.TEAM_AXIS:
 		# Warnruf, für den Spieler nur in Hörweite sichtbar

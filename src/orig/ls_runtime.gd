@@ -1842,7 +1842,7 @@ func _human_activity(vm, fname: String, args: Array):
 			if pt:
 				var d := pt.global_position - s.global_position
 				if Vector2(d.x, d.z).length() > 0.1:
-					s.look_yaw = atan2(-d.x, -d.z)     # zum Ziel drehen [E]
+					s.turn_to(atan2(-d.x, -d.z))     # zum Ziel drehen [E]
 		"HUMAN_ACTIVITY_EAT", "HUMAN_ACTIVITY_PHONE", "HUMAN_ACTIVITY_TELEGRAPH", "HUMAN_ACTIVITY_READ":
 			id = ACTIVITY_STOP if int(a0) == 0 else {"HUMAN_ACTIVITY_EAT": 0x42, "HUMAN_ACTIVITY_PHONE": 0x43,
 					"HUMAN_ACTIVITY_TELEGRAPH": 0x44, "HUMAN_ACTIVITY_READ": 0x45}[fname]
